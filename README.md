@@ -2,10 +2,10 @@
 
 * **Học phần:** Công nghệ XML — Trường Đại học Sư phạm Kỹ thuật, Đại học Đà Nẵng
 * **Đề tài:** Xây dựng Website bán hàng điện tử
-* **Sinh viên thực hiện:** `[Họ tên SV]`
-* **Mã sinh viên:** `[Mã SV]`
-* **Lớp học phần:** `[Lớp]`
-* **Giảng viên hướng dẫn:** `[GVHD]`
+* **Sinh viên thực hiện:**
+  * **Nguyễn Đình Thắng** — MSSV: `23115141122119`
+  * **Phan Tuấn Đạt** — MSSV: `23115053122209`
+
 
 ## 1. Kiến trúc & Công nghệ
 * **Nền tảng Web:** ASP.NET Core MVC (`netcoreapp3.1`), Razor Views, Cookie Authentication (`TaiKhoan.xml`), CSRF Protection (`AutoValidateAntiforgeryTokenAttribute`), Session Cart.
