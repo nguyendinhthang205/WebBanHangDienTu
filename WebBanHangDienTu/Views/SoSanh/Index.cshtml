@@ -1,0 +1,77 @@
+@model CompareViewModel
+@{
+    ViewData["Title"] = "So sánh thông số sản phẩm";
+    var currentIds = Model.SelectedProducts.Select(s => s.MaSP).ToList();
+}
+
+<div class="page-header">
+    <div>
+        <h1>So sánh Cấu hình &amp; Giá bán Sản phẩm</h1>
+        <p>Đối chiếu trực quan tối đa 4 thiết bị cạnh nhau để lựa chọn cấu hình phù hợp nhu cầu</p>
+    </div>
+    <div class="toolbar">
+        <select id="addCompareSelect" class="form-control" style="max-width:290px;" data-current-ids="@string.Join(",", currentIds)">
+            <option value="">+ Thêm sản phẩm vào bảng so sánh...</option>
+            @foreach (var item in Model.AllProducts)
+            {
+                <option value="@item.MaSP">@item.MaSP — @item.TenSP (@VietnameseHelper.FormatMoney(item.DonGia))</option>
+            }
+        </select>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline">← Quay lại Cửa hàng</a>
+    </div>
+</div>
+
+@if (Model.SelectedProducts.Count == 0)
+{
+    <div class="alert alert-warn">Chưa có sản phẩm nào được chọn để so sánh.</div>
+}
+else
+{
+    <section class="card">
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th style="width:190px; background:#f8fafc;">Tiêu chí so sánh</th>
+                        @foreach (var sp in Model.SelectedProducts)
+                        {
+                            var remaining = string.Join(",", currentIds.Where(id => !string.Equals(id, sp.MaSP, StringComparison.OrdinalIgnoreCase)));
+                            <th style="min-width:220px; background:#fff; text-align:center; vertical-align:top;">
+                                <div style="position:relative; padding-top:4px;">
+                                    <a asp-controller="Home" asp-action="ChiTiet" asp-route-id="@sp.MaSP">
+                                        <img src="@sp.HinhAnh" alt="@sp.TenSP" style="width:120px; height:110px; object-fit:contain; display:block; margin:0 auto 8px;" />
+                                        <div style="font-size:14px; font-weight:800; color:#0b132b; white-space:normal;">@sp.TenSP</div>
+                                    </a>
+                                    <div style="color:#dc2626; font-weight:800; font-size:16px; margin:6px 0;">@VietnameseHelper.FormatMoney(sp.DonGia)</div>
+                                    <div class="toolbar" style="justify-content:center; margin-top:6px;">
+                                        <form asp-controller="GioHang" asp-action="Them" method="post" style="display:inline;">
+                                            <input type="hidden" name="maSP" value="@sp.MaSP" />
+                                            <input type="hidden" name="soLuong" value="1" />
+                                            <button type="submit" class="btn btn-primary btn-sm">+ Giỏ hàng</button>
+                                        </form>
+                                        @if (Model.SelectedProducts.Count > 1)
+                                        {
+                                            <a asp-action="Index" asp-route-ids="@remaining" class="btn btn-outline btn-sm">Bỏ chọn</a>
+                                        }
+                                    </div>
+                                </div>
+                            </th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in Model.SpecRows)
+                    {
+                        <tr>
+                            <td style="font-weight:700; color:#475569; background:#f8fafc;">@row.Label</td>
+                            @foreach (var val in row.Values)
+                            {
+                                <td>@val</td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+}

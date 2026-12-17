@@ -1,0 +1,86 @@
+@model CartViewModel
+@{
+    ViewData["Title"] = "Thanh toán & Đặt hàng trực tuyến";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Xác nhận Đặt hàng trực tuyến</h1>
+        <p>Hoàn tất thông tin giao nhận để NovaTech Store xử lý đơn hàng và bảo hành điện tử</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline">← Quay lại Giỏ hàng</a>
+</div>
+
+<div class="grid-2" style="align-items:start;">
+    <section class="card">
+        <div class="card-header"><h3>Thông tin Khách hàng &amp; Giao nhận</h3></div>
+        <form asp-action="DatHang" method="post">
+            <div class="form-group">
+                <label>Họ và tên người nhận *</label>
+                <input type="text" name="HoTen" class="form-control" required maxlength="100" placeholder="Nguyễn Văn A" />
+            </div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Số điện thoại * (0xxxxxxxxx)</label>
+                    <input type="text" name="SoDT" class="form-control" required maxlength="12" pattern="0[0-9]{8,11}" placeholder="0905123456" />
+                </div>
+                <div class="form-group">
+                    <label>Email nhận thông báo</label>
+                    <input type="email" name="Email" class="form-control" maxlength="100" placeholder="email@example.com" />
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Địa chỉ giao hàng chi tiết *</label>
+                <input type="text" name="DiaChiGiao" class="form-control" required maxlength="250" placeholder="48 Cao Thắng, Hải Châu, Đà Nẵng" />
+            </div>
+            <div class="form-group">
+                <label>Phương thức thanh toán</label>
+                <select name="PhuongThucTT" class="form-control">
+                    <option value="Chuyển khoản">Chuyển khoản ngân hàng (QR / Napas)</option>
+                    <option value="COD">Thanh toán khi nhận hàng (COD)</option>
+                    <option value="Ví MoMo">Ví điện tử MoMo</option>
+                    <option value="Thẻ tín dụng">Thẻ tín dụng / Trả góp 0%</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Ghi chú đơn hàng</label>
+                <textarea name="GhiChu" class="form-control" maxlength="300" placeholder="Giao giờ hành chính, xuất hóa đơn VAT..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" style="padding:11px; font-size:15px;">
+                Xác nhận Đặt hàng (@VietnameseHelper.FormatMoney(Model.TongTien))
+            </button>
+        </form>
+    </section>
+
+    <section class="card">
+        <div class="card-header"><h3>Tóm tắt Đơn hàng (@Model.TongSoLuong thiết bị)</h3></div>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Sản phẩm</th>
+                        <th class="num">SL</th>
+                        <th class="num">Thành tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var it in Model.Items)
+                    {
+                        <tr>
+                            <td>
+                                <strong>@it.TenSP</strong>
+                                <div style="font-size:12px; color:#64748b;">@VietnameseHelper.FormatMoney(it.DonGia) / chiếc</div>
+                            </td>
+                            <td class="num">@it.SoLuong</td>
+                            <td class="num" style="font-weight:700;">@VietnameseHelper.FormatMoney(it.ThanhTien)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div style="margin-top:14px; padding-top:12px; border-top:2px solid #e2e8f0; display:flex; justify-content:space-between; font-size:18px; font-weight:800;">
+            <span>Tổng cộng:</span>
+            <span style="color:#dc2626;">@VietnameseHelper.FormatMoney(Model.TongTien)</span>
+        </div>
+    </section>
+</div>

@@ -1,0 +1,127 @@
+@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Tổng quan Quản trị Hệ thống";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Bảng điều khiển Quản trị — NovaTech Store</h1>
+        <p>Theo dõi doanh thu, tồn kho sản phẩm, đơn hàng và trạng thái đồng bộ dữ liệu hệ thống</p>
+    </div>
+    <div class="toolbar">
+        <a asp-controller="SqlXml" asp-action="Index" class="btn btn-primary">Đồng bộ SQL &amp; XML</a>
+        @if (User.IsInRole("Admin"))
+        {
+            <form asp-action="ResetSeed" method="post" onsubmit="return confirm('Khôi phục dữ liệu gốc về trạng thái mặc định ban đầu?');">
+                <button type="submit" class="btn btn-warn">↺ Khôi phục dữ liệu gốc</button>
+            </form>
+        }
+    </div>
+</div>
+
+<div class="alert @(Model.SqlConnected ? "alert-success" : "alert-warn")">
+    @(Model.SqlConnected ? "✓ " : "⚠ ") @Model.SqlStatusMessage
+</div>
+
+<section class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-label">Tổng Doanh thu</div>
+        <div class="kpi-value" style="color:#dc2626;">@VietnameseHelper.FormatMoney(Model.TongDoanhThu)</div>
+        <div class="kpi-sub">@Model.TongHoaDon đơn hàng phát sinh</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">Sản phẩm Điện tử</div>
+        <div class="kpi-value">@Model.TongSanPham</div>
+        <div class="kpi-sub">@Model.TongDanhMuc danh mục • Tồn kho: @Model.TongTonKho</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">Khách hàng</div>
+        <div class="kpi-value">@Model.TongKhachHang</div>
+        <div class="kpi-sub">Khách hàng thành viên</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">Đội ngũ Nhân viên</div>
+        <div class="kpi-value">@Model.TongNhanVien</div>
+        <div class="kpi-sub">Nhân sự vận hành showroom</div>
+    </div>
+</section>
+
+<div class="grid-2">
+    <section class="card">
+        <div class="card-header">
+            <div>
+                <h3>Đơn hàng mới nhất</h3>
+                <p>Danh sách đơn hàng gần đây và nhân viên phụ trách xử lý</p>
+            </div>
+            <a asp-controller="HoaDon" asp-action="Index" class="btn btn-outline btn-sm">Quản lý HĐ →</a>
+        </div>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Mã HĐ</th>
+                        <th>Khách hàng</th>
+                        <th>Trạng thái</th>
+                        <th class="num">Tổng tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var hd in Model.HoaDonMoiNhat)
+                    {
+                        <tr>
+                            <td class="mono">@hd.MaHD</td>
+                            <td>
+                                <strong>@hd.TenKH</strong>
+                                <div style="font-size:11.5px; color:#64748b;">@hd.NgayLap • NV: @hd.TenNV</div>
+                            </td>
+                            <td>
+                                <span class="badge @(hd.TrangThai == "Hoàn thành" ? "badge-green" : hd.TrangThai == "Đang giao" ? "badge-blue" : hd.TrangThai == "Đã hủy" ? "badge-red" : "badge-yellow")">
+                                    @hd.TrangThai
+                                </span>
+                            </td>
+                            <td class="num" style="font-weight:700; color:#dc2626;">@VietnameseHelper.FormatMoney(hd.TongTien)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="card-header">
+            <div>
+                <h3>Sản phẩm sắp hết hàng</h3>
+                <p>Theo dõi tồn kho thời gian thực để chủ động nhập bổ sung</p>
+            </div>
+            <a asp-controller="SanPhamAdmin" asp-action="Index" class="btn btn-outline btn-sm">Quản lý SP →</a>
+        </div>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Mã SP</th>
+                        <th>Tên sản phẩm</th>
+                        <th class="num">Đơn giá</th>
+                        <th class="num">Tồn kho</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var sp in Model.SanPhamSapHet)
+                    {
+                        <tr>
+                            <td class="mono">@sp.MaSP</td>
+                            <td>
+                                <strong>@sp.TenSP</strong>
+                                <div style="font-size:11.5px; color:#64748b;">@sp.HangSX • @sp.TenDM</div>
+                            </td>
+                            <td class="num">@VietnameseHelper.FormatMoney(sp.DonGia)</td>
+                            <td class="num">
+                                <span class="badge @(sp.SoLuongTon <= 10 ? "badge-red" : "badge-blue")">@sp.SoLuongTon</span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>

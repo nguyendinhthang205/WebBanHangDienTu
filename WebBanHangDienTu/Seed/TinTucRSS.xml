@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachTinTuc>
+  <TinTuc MaTin="TT01" Loai="KhuyenMai">
+    <TieuDe>Siêu sale Laptop Gaming RTX 40 Series giảm ngay đến 3 triệu đồng</TieuDe>
+    <MoTa>Ưu đãi đặc biệt dành cho sinh viên công nghệ tại Đà Nẵng khi mua ASUS ROG Strix G16 và các dòng laptop đồ họa.</MoTa>
+    <DuongDan>/Home/ChiTiet/SP01</DuongDan>
+    <NgayDang>2026-03-22T09:00:00+07:00</NgayDang>
+    <TacGia>NovaTech Editorial</TacGia>
+  </TinTuc>
+  <TinTuc MaTin="TT02" Loai="SanPhamMoi">
+    <TieuDe>Mở bán iPhone 16 Pro Max Titan Sa Mạc chính hãng VN/A — Trả góp 0%</TieuDe>
+    <MoTa>Hỗ trợ thu cũ đổi mới trợ giá đến 2 triệu đồng, tặng kèm củ sạc nhanh USB-C 20W chính hãng.</MoTa>
+    <DuongDan>/Home/ChiTiet/SP04</DuongDan>
+    <NgayDang>2026-03-20T14:30:00+07:00</NgayDang>
+    <TacGia>NovaTech Editorial</TacGia>
+  </TinTuc>
+  <TinTuc MaTin="TT03" Loai="TuVan">
+    <TieuDe>Cách chọn màn hình 2K chuẩn màu cho sinh viên CNTT và Thiết kế đồ họa</TieuDe>
+    <MoTa>So sánh chi tiết tấm nền IPS Black trên Dell UltraSharp U2724D và màn hình 165Hz LG UltraGear.</MoTa>
+    <DuongDan>/Home/ChiTiet/SP08</DuongDan>
+    <NgayDang>2026-03-18T10:15:00+07:00</NgayDang>
+    <TacGia>Phạm Hoàng Nam</TacGia>
+  </TinTuc>
+  <TinTuc MaTin="TT04" Loai="KhuyenMai">
+    <TieuDe>Combo nâng cấp PC Workstation: RTX 4070 SUPER + SSD Samsung 990 PRO</TieuDe>
+    <MoTa>Giảm thêm 500.000đ khi mua kèm linh kiện PC, hỗ trợ lắp ráp miễn phí và cài đặt tối ưu tản nhiệt.</MoTa>
+    <DuongDan>/Home/ChiTiet/SP13</DuongDan>
+    <NgayDang>2026-03-15T16:45:00+07:00</NgayDang>
+    <TacGia>Võ Đình Khang</TacGia>
+  </TinTuc>
+  <TinTuc MaTin="TT05" Loai="SanPhamMoi">
+    <TieuDe>Đánh giá thực tế Tai nghe Sony WH-1000XM5 sau 30 ngày học tập &amp; làm việc</TieuDe>
+    <MoTa>Trải nghiệm khả năng chống ồn chủ động 8 micro và thời lượng pin 30 giờ liên tục của mẫu tai nghe quốc dân.</MoTa>
+    <DuongDan>/Home/ChiTiet/SP10</DuongDan>
+    <NgayDang>2026-03-12T08:20:00+07:00</NgayDang>
+    <TacGia>NovaTech Review Lab</TacGia>
+  </TinTuc>
+  <TinTuc MaTin="TT06" Loai="CongNghe">
+    <TieuDe>Khai trương Khu trải nghiệm AI PC &amp; Mac Studio chính hãng tại Đà Nẵng</TieuDe>
+    <MoTa>Khách hàng đến showroom NovaTech Store được trải nghiệm trực tiếp MacBook M3, RTX 40 Series và nhận voucher giảm 500.000đ.</MoTa>
+    <DuongDan>/Home/ChiTiet/SP02</DuongDan>
+    <NgayDang>2026-03-24T11:00:00+07:00</NgayDang>
+    <TacGia>NovaTech Editorial</TacGia>
+  </TinTuc>
+</DanhSachTinTuc>

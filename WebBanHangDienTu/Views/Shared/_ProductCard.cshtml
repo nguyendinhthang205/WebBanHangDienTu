@@ -1,0 +1,88 @@
+@model (SanPhamModel Sp, ProductCardMeta Meta, int? FlashSold, int? FlashQuota)
+@{
+    var sp = Model.Sp;
+    var meta = Model.Meta ?? new ProductCardMeta();
+    var hasQuota = Model.FlashSold.HasValue && Model.FlashQuota.HasValue && Model.FlashQuota.Value > 0;
+    int pct = hasQuota ? Math.Min(100, Model.FlashSold.Value * 100 / Model.FlashQuota.Value) : 0;
+}
+<article class="product-card" @(hasQuota ? "" : "")>
+    <a asp-controller="Home" asp-action="ChiTiet" asp-route-id="@sp.MaSP" class="product-thumb">
+        <img src="@sp.HinhAnh" alt="@sp.TenSP" />
+        @if (sp.PhanTramGiam > 0)
+        {
+            <span class="discount-tag">Giảm @sp.PhanTramGiam%</span>
+        }
+        @if (meta.ZeroInstallment)
+        {
+            <span class="installment-tag">Trả góp 0%</span>
+        }
+        @if (sp.NoiBat)
+        {
+            <span class="hot-tag">HOT</span>
+        }
+    </a>
+    <div class="product-body">
+        <div class="product-meta">
+            <span><strong>@sp.HangSX</strong></span>
+            <span>★ @sp.DiemTrungBinh.ToString("0.0") (@sp.DanhGias.Count)</span>
+        </div>
+        <h3 class="product-title">
+            <a asp-controller="Home" asp-action="ChiTiet" asp-route-id="@sp.MaSP">@sp.TenSP</a>
+        </h3>
+
+        @if (meta.SpecTags.Count > 0)
+        {
+            <div class="spec-pill-row">
+                @foreach (var tag in meta.SpecTags)
+                {
+                    <span class="spec-pill">@tag</span>
+                }
+            </div>
+        }
+
+        @if (meta.ColorHexes.Count > 1)
+        {
+            <div class="swatch-row">
+                @foreach (var hex in meta.ColorHexes)
+                {
+                    <span class="swatch-dot" style="background:@hex;" title="Màu phiên bản"></span>
+                }
+                <span style="font-size:11px; color:#64748b;">@meta.ColorHexes.Count màu</span>
+            </div>
+        }
+
+        <div class="price-row">
+            <span class="price-now">@VietnameseHelper.FormatMoney(sp.DonGia)</span>
+            @if (sp.GiaGoc > sp.DonGia)
+            {
+                <span class="price-old">@VietnameseHelper.FormatMoney(sp.GiaGoc)</span>
+            }
+        </div>
+
+        @if (!string.IsNullOrEmpty(meta.PromoNote))
+        {
+            <div class="card-promo-strip">@meta.PromoNote</div>
+        }
+
+        @if (hasQuota)
+        {
+            <div class="quota-bar" style="margin-bottom:9px;">
+                <div class="quota-fill" style="width:@(pct)%;"></div>
+                <div class="quota-text">🔥 Đã bán @Model.FlashSold / @Model.FlashQuota suất</div>
+            </div>
+        }
+
+        <div class="card-actions">
+            <button type="button" class="btn-tool" data-compare-code="@sp.MaSP" data-compare-name="@sp.TenSP">+ So sánh</button>
+            <button type="button" class="btn-tool" data-wish-code="@sp.MaSP" data-wish-name="@sp.TenSP" data-wish-price="@VietnameseHelper.FormatMoney(sp.DonGia)" data-wish-img="@sp.HinhAnh" title="Lưu yêu thích">♡</button>
+            <form asp-controller="GioHang" asp-action="Them" method="post" style="flex:1;">
+                <input type="hidden" name="maSP" value="@sp.MaSP" />
+                <input type="hidden" name="soLuong" value="1" />
+                <input type="hidden" name="returnUrl" value="@Context.Request.Path@Context.Request.QueryString" />
+                <button type="submit" class="btn btn-primary btn-sm btn-block" @(sp.SoLuongTon <= 0 ? "disabled" : "")>
+                    @(sp.SoLuongTon > 0 ? "+ Giỏ hàng" : "Hết hàng")
+                </button>
+            </form>
+        </div>
+    </div>
+</article>

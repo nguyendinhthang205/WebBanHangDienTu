@@ -1,0 +1,117 @@
+@model OrderLookupViewModel
+@{
+    ViewData["Title"] = "Tra cứu tình trạng Đơn hàng";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Tra cứu tình trạng Đơn hàng</h1>
+        <p>Kiểm tra tiến độ giao nhận và chi tiết hóa đơn điện tử bằng Mã đơn hàng cùng Số điện thoại đặt mua</p>
+    </div>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-outline">← Về Cửa hàng</a>
+</div>
+
+<section class="card" style="max-width:760px;">
+    <form asp-controller="TraCuuDonHang" asp-action="Index" method="get" class="form-grid" style="align-items:end;">
+        <div class="form-group" style="margin-bottom:0;">
+            <label>Mã đơn hàng *</label>
+            <input type="text" name="maHD" value="@Model.MaHD" class="form-control" required placeholder="Nhập mã đơn hàng (vd: HD001)" />
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+            <label>Số điện thoại đặt hàng *</label>
+            <input type="text" name="soDT" value="@Model.SoDT" class="form-control" required placeholder="Nhập số điện thoại nhận hàng" />
+        </div>
+        <div>
+            <button type="submit" class="btn btn-primary btn-block">Tra cứu đơn hàng</button>
+        </div>
+    </form>
+
+    <div class="toolbar" style="margin-top:12px;">
+        <span style="font-size:12px; color:#64748b;">Tra cứu thử nhanh:</span>
+        <a asp-action="Index" asp-route-maHD="HD001" asp-route-soDT="0914223344" class="btn btn-outline btn-sm">HD001 (Hoàn thành)</a>
+        <a asp-action="Index" asp-route-maHD="HD006" asp-route-soDT="0988778899" class="btn btn-outline btn-sm">HD006 (Đang giao)</a>
+        <a asp-action="Index" asp-route-maHD="HD007" asp-route-soDT="0977889900" class="btn btn-outline btn-sm">HD007 (Chờ xác nhận)</a>
+    </div>
+</section>
+
+@if (Model.Searched && !string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-error">⚠ @Model.ErrorMessage</div>
+}
+else if (Model.Order != null)
+{
+    var hd = Model.Order;
+    string st = hd.TrangThai ?? string.Empty;
+    bool step1Done = true;
+    bool step2Done = st == "Đang giao" || st == "Hoàn thành";
+    bool step3Done = st == "Hoàn thành";
+
+    <section class="card">
+        <div class="card-header">
+            <div>
+                <h3>Chi tiết Đơn hàng <span class="mono">@hd.MaHD</span></h3>
+                <p>Ngày lập: @hd.NgayLap • Phương thức: @hd.PhuongThucTT</p>
+            </div>
+            <span class="badge @(st == "Hoàn thành" ? "badge-green" : st == "Đang giao" ? "badge-blue" : st == "Đã hủy" ? "badge-red" : "badge-yellow")" style="font-size:13px; padding:5px 12px;">
+                @st
+            </span>
+        </div>
+
+        @if (st == "Đã hủy")
+        {
+            <div class="alert alert-error">Đơn hàng này đã bị hủy. Vui lòng liên hệ hotline 1900 6868 nếu cần hỗ trợ thêm.</div>
+        }
+        else
+        {
+            <div class="order-stepper">
+                <div class="step-box @(step1Done ? "done" : "")">1. Đã tiếp nhận &amp; Xác nhận</div>
+                <div class="step-box @(step3Done ? "done" : step2Done ? "current" : "")">2. Đang vận chuyển giao hàng</div>
+                <div class="step-box @(step3Done ? "done" : "")">3. Giao thành công &amp; Bảo hành</div>
+            </div>
+        }
+
+        <div class="grid-2" style="margin-bottom:16px; font-size:13.5px;">
+            <div>
+                <div><strong>Khách hàng:</strong> @hd.TenKH</div>
+                <div><strong>Nhân viên phụ trách:</strong> @hd.TenNV</div>
+            </div>
+            <div>
+                <div><strong>Địa chỉ giao nhận:</strong> @hd.DiaChiGiao</div>
+                <div><strong>Ghi chú:</strong> @hd.GhiChu</div>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Mã SP</th>
+                        <th>Sản phẩm</th>
+                        <th class="num">Số lượng</th>
+                        <th class="num">Đơn giá</th>
+                        <th class="num">Thành tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in hd.ChiTiets)
+                    {
+                        <tr>
+                            <td class="mono">@item.MaSP</td>
+                            <td><a asp-controller="Home" asp-action="ChiTiet" asp-route-id="@item.MaSP"><strong>@item.TenSP</strong></a></td>
+                            <td class="num">@item.SoLuong</td>
+                            <td class="num">@VietnameseHelper.FormatMoney(item.DonGiaBan)</td>
+                            <td class="num" style="font-weight:700;">@VietnameseHelper.FormatMoney(item.ThanhTien)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div style="margin-top:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div style="font-size:18px; font-weight:800;">
+                Tổng thanh toán: <span style="color:#dc2626;">@VietnameseHelper.FormatMoney(hd.TongTien)</span>
+            </div>
+            <a asp-controller="Xslt" asp-action="Index" asp-route-template="cthoadon" asp-route-maHD="@hd.MaHD" class="btn btn-outline btn-sm">Xem phiếu chi tiết hóa đơn →</a>
+        </div>
+    </section>
+}

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachCTHoaDon>
+  <CTHoaDon MaHD="HD001" MaSP="SP01">
+    <SoLuong>1</SoLuong>
+    <DonGiaBan>32990000</DonGiaBan>
+    <ThanhTien>32990000</ThanhTien>
+  </CTHoaDon>
+  <CTHoaDon MaHD="HD001" MaSP="SP14">
+    <SoLuong>1</SoLuong>
+    <DonGiaBan>4490000</DonGiaBan>
+    <ThanhTien>4490000</ThanhTien>
+  </CTHoaDon>
+  <CTHoaDon MaHD="HD002" MaSP="SP04">
+    <SoLuong>1</SoLuong>
+    <DonGiaBan>32490000</DonGiaBan>
+    <ThanhTien>32490000</ThanhTien>
+  </CTHoaDon>
+  <CTHoaDon MaHD="HD002" MaSP="SP11">
+    <SoLuong>1</SoLuong>
+    <DonGiaBan>5690000</DonGiaBan>
+    <ThanhTien>5690000</ThanhTien>
+  </CTHoaDon>
+  <CTHoaDon MaHD="HD003" MaSP="SP07">
+    <SoLuong>2</SoLuong>
+    <DonGiaBan>6490000</DonGiaBan>
+    <ThanhTien>12980000</ThanhTien>
+  </CTHoaDon>
+  <CTHoaDon MaHD="HD003" MaSP="SP15">
+    <SoLuong>1</SoLuong>
+    <DonGiaBan>4590000</DonGiaBan>
+    <ThanhTien>4590000</ThanhTien>
+  </CTHoaDon>
+  <CTHoaDon MaHD="HD003" MaSP="SP16">
+    <SoLuong>1</SoLuong>
+    <DonGiaBan>2390000</DonGiaBan>
+    <ThanhTien>2390000</ThanhTien>
+  </CTHoaDon>
+  <CTHoaDon MaHD="HD004" MaSP="SP02">
+    <SoLuong>1</SoLuong>
+    <DonGiaBan>29490000</DonGiaBan>
+    <ThanhTien>29490000</ThanhTien>
+  </CTHoaDon>
+  <CTHoaDon MaHD="HD004" MaSP="SP10">
+    <SoLuong>1</SoLuong>
+    <DonGiaBan>7490000</DonGiaBan>
+    <ThanhTien>7490000</ThanhTien>
+  </CTHoaDon>
+  <CTHoaDon MaHD="HD005" MaSP="SP05">
+    <SoLuong>1</SoLuong>
+    <DonGiaBan>29990000</DonGiaBan>
+    <ThanhTien>29990000</ThanhTien>
+  </CTHoaDon>
+  <CTHoaDon MaHD="HD005" MaSP="SP12">
+    <SoLuong>1</SoLuong>
+    <DonGiaBan>4290000</DonGiaBan>
+    <ThanhTien>4290000</ThanhTien>
+  </CTHoaDon>
+  <CTHoaDon MaHD="HD006" MaSP="SP13">
+    <SoLuong>1</SoLuong>
+    <DonGiaBan>17490000</DonGiaBan>
+    <ThanhTien>17490000</ThanhTien>
+  </CTHoaDon>
+  <CTHoaDon MaHD="HD006" MaSP="SP08">
+    <SoLuong>1</SoLuong>
+    <DonGiaBan>9890000</DonGiaBan>
+    <ThanhTien>9890000</ThanhTien>
+  </CTHoaDon>
+  <CTHoaDon MaHD="HD007" MaSP="SP06">
+    <SoLuong>1</SoLuong>
+    <DonGiaBan>15990000</DonGiaBan>
+    <ThanhTien>15990000</ThanhTien>
+  </CTHoaDon>
+  <CTHoaDon MaHD="HD007" MaSP="SP16">
+    <SoLuong>2</SoLuong>
+    <DonGiaBan>2390000</DonGiaBan>
+    <ThanhTien>4780000</ThanhTien>
+  </CTHoaDon>
+  <CTHoaDon MaHD="HD008" MaSP="SP03">
+    <SoLuong>1</SoLuong>
+    <DonGiaBan>38990000</DonGiaBan>
+    <ThanhTien>38990000</ThanhTien>
+  </CTHoaDon>
+</DanhSachCTHoaDon>

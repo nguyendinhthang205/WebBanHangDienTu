@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachKhachHang>
+  <KhachHang MaKH="KH01" HangThanhVien="VIP">
+    <HoTen>Nguyễn Minh Khôi</HoTen>
+    <SoDT>0914223344</SoDT>
+    <Email>khoi.nm@gmail.com</Email>
+    <DiaChi>48 Cao Thắng, Hải Châu, Đà Nẵng</DiaChi>
+    <NgayDangKy>2024-06-15</NgayDangKy>
+  </KhachHang>
+  <KhachHang MaKH="KH02" HangThanhVien="VIP">
+    <HoTen>Trần Thảo Vy</HoTen>
+    <SoDT>0914334455</SoDT>
+    <Email>vy.tranthao@gmail.com</Email>
+    <DiaChi>125 Nguyễn Văn Linh, Hải Châu, Đà Nẵng</DiaChi>
+    <NgayDangKy>2024-08-20</NgayDangKy>
+  </KhachHang>
+  <KhachHang MaKH="KH03" HangThanhVien="Thân thiết">
+    <HoTen>Lê Quang Vinh</HoTen>
+    <SoDT>0935445566</SoDT>
+    <Email>vinh.lq@gmail.com</Email>
+    <DiaChi>82 Tôn Đức Thắng, Liên Chiểu, Đà Nẵng</DiaChi>
+    <NgayDangKy>2025-01-12</NgayDangKy>
+  </KhachHang>
+  <KhachHang MaKH="KH04" HangThanhVien="Thân thiết">
+    <HoTen>Huỳnh Bảo Trâm</HoTen>
+    <SoDT>0935556677</SoDT>
+    <Email>tram.hb@gmail.com</Email>
+    <DiaChi>210 Phan Châu Trinh, Hải Châu, Đà Nẵng</DiaChi>
+    <NgayDangKy>2025-02-05</NgayDangKy>
+  </KhachHang>
+  <KhachHang MaKH="KH05" HangThanhVien="Thường">
+    <HoTen>Phan Đức Mạnh</HoTen>
+    <SoDT>0988667788</SoDT>
+    <Email>manh.pd@gmail.com</Email>
+    <DiaChi>19 Ngô Quyền, Sơn Trà, Đà Nẵng</DiaChi>
+    <NgayDangKy>2025-05-18</NgayDangKy>
+  </KhachHang>
+  <KhachHang MaKH="KH06" HangThanhVien="Thân thiết">
+    <HoTen>Đỗ Thị Lan Anh</HoTen>
+    <SoDT>0988778899</SoDT>
+    <Email>lananh.do@gmail.com</Email>
+    <DiaChi>64 Lê Duẩn, Thanh Khê, Đà Nẵng</DiaChi>
+    <NgayDangKy>2025-07-22</NgayDangKy>
+  </KhachHang>
+  <KhachHang MaKH="KH07" HangThanhVien="Thường">
+    <HoTen>Bùi Tuấn Kiệt</HoTen>
+    <SoDT>0977889900</SoDT>
+    <Email>kiet.bt@gmail.com</Email>
+    <DiaChi>305 Điện Biên Phủ, Thanh Khê, Đà Nẵng</DiaChi>
+    <NgayDangKy>2025-11-03</NgayDangKy>
+  </KhachHang>
+  <KhachHang MaKH="KH08" HangThanhVien="VIP">
+    <HoTen>Ngô Phương Linh</HoTen>
+    <SoDT>0977990011</SoDT>
+    <Email>linh.np@gmail.com</Email>
+    <DiaChi>14 Võ Nguyên Giáp, Ngũ Hành Sơn, Đà Nẵng</DiaChi>
+    <NgayDangKy>2026-01-09</NgayDangKy>
+  </KhachHang>
+</DanhSachKhachHang>

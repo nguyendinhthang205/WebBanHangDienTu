@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachDanhMuc>
+  <DanhMuc MaDM="DM01">
+    <TenDM>Laptop &amp; Máy tính xách tay</TenDM>
+    <MoTa>Laptop gaming, văn phòng, đồ họa mỏng nhẹ chính hãng</MoTa>
+    <Icon>laptop</Icon>
+  </DanhMuc>
+  <DanhMuc MaDM="DM02">
+    <TenDM>Điện thoại thông minh</TenDM>
+    <MoTa>Smartphone flagship 5G chính hãng Apple, Samsung, Xiaomi</MoTa>
+    <Icon>phone</Icon>
+  </DanhMuc>
+  <DanhMuc MaDM="DM03">
+    <TenDM>Màn hình máy tính</TenDM>
+    <MoTa>Màn hình gaming tần số quét cao và màn hình đồ họa chuẩn màu</MoTa>
+    <Icon>monitor</Icon>
+  </DanhMuc>
+  <DanhMuc MaDM="DM04">
+    <TenDM>Tai nghe &amp; Âm thanh</TenDM>
+    <MoTa>Tai nghe chống ồn chủ động ANC, True Wireless và loa Bluetooth</MoTa>
+    <Icon>audio</Icon>
+  </DanhMuc>
+  <DanhMuc MaDM="DM05">
+    <TenDM>Linh kiện PC</TenDM>
+    <MoTa>Card đồ họa RTX, ổ cứng SSD NVMe tốc độ cao, RAM DDR5</MoTa>
+    <Icon>gpu</Icon>
+  </DanhMuc>
+  <DanhMuc MaDM="DM06">
+    <TenDM>Phụ kiện thông minh</TenDM>
+    <MoTa>Bàn phím cơ custom, chuột công thái học, phụ kiện làm việc</MoTa>
+    <Icon>accessory</Icon>
+  </DanhMuc>
+</DanhSachDanhMuc>

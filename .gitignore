@@ -1,0 +1,27 @@
+# Visual Studio / Rider / VS Code
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# .NET Build artifacts
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+publish/
+*.nupkg
+*.snupkg
+
+# Runtime-generated XML & exports (auto-seeded from Seed/ on startup)
+WebBanHangDienTu/App_Data/
+WebBanHangDienTu/wwwroot/exports/
+
+# OS & Temp files
+Thumbs.db
+.DS_Store
+*.tmp
+*.log

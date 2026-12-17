@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachSanPham>
+  <SanPham MaSP="SP01" MaDM="DM01" NoiBat="true">
+    <TenSP>ASUS ROG Strix G16 RTX 4060</TenSP>
+    <HangSX>ASUS</HangSX>
+    <DonGia>32990000</DonGia>
+    <GiaGoc>35990000</GiaGoc>
+    <SoLuongTon>14</SoLuongTon>
+    <BaoHanhThang>24</BaoHanhThang>
+    <ThongSoKyThuat>Intel Core i7-13650HX | RAM 16GB DDR5 | SSD 512GB NVMe | RTX 4060 8GB | 16" FHD+ 165Hz</ThongSoKyThuat>
+    <MoTa>Laptop gaming hiệu năng cao với tản nhiệt 3 quạt ROG Intelligent Cooling, màn hình 165Hz chuẩn màu 100% sRGB.</MoTa>
+    <HinhAnh>/images/products/sp01.png</HinhAnh>
+    <DanhSachDanhGia>
+      <DanhGia Sao="5" Ngay="2026-03-12">
+        <NguoiDanhGia>Nguyễn Minh Khôi</NguoiDanhGia>
+        <NoiDung>Máy chạy rất mát, màn hình 165Hz sắc nét, render đồ họa và lập trình cực mượt.</NoiDung>
+      </DanhGia>
+      <DanhGia Sao="5" Ngay="2026-03-18">
+        <NguoiDanhGia>Lê Quang Vinh</NguoiDanhGia>
+        <NoiDung>Giao hàng nhanh trong 2h tại Đà Nẵng, đóng gói cẩn thận nguyên seal.</NoiDung>
+      </DanhGia>
+    </DanhSachDanhGia>
+  </SanPham>
+  <SanPham MaSP="SP02" MaDM="DM01" NoiBat="true">
+    <TenSP>MacBook Air M3 13 inch 16GB/512GB</TenSP>
+    <HangSX>Apple</HangSX>
+    <DonGia>29490000</DonGia>
+    <GiaGoc>31990000</GiaGoc>
+    <SoLuongTon>18</SoLuongTon>
+    <BaoHanhThang>12</BaoHanhThang>
+    <ThongSoKyThuat>Apple M3 8-Core CPU / 10-Core GPU | RAM 16GB | SSD 512GB | 13.6" Liquid Retina | Pin 18 giờ</ThongSoKyThuat>
+    <MoTa>Thiết kế vỏ nhôm nguyên khối siêu mỏng nhẹ 1.24kg, chạy mượt lập trình, đồ họa và làm việc cả ngày không cần sạc.</MoTa>
+    <HinhAnh>/images/products/sp02.png</HinhAnh>
+    <DanhSachDanhGia>
+      <DanhGia Sao="5" Ngay="2026-03-15">
+        <NguoiDanhGia>Huỳnh Bảo Trâm</NguoiDanhGia>
+        <NoiDung>Pin trâu dùng cả ngày học tập ở trường vẫn còn 40%, máy nhẹ dễ mang theo.</NoiDung>
+      </DanhGia>
+    </DanhSachDanhGia>
+  </SanPham>
+  <SanPham MaSP="SP03" MaDM="DM01" NoiBat="false">
+    <TenSP>Dell XPS 13 9340 Core Ultra 7</TenSP>
+    <HangSX>Dell</HangSX>
+    <DonGia>38990000</DonGia>
+    <GiaGoc>41990000</GiaGoc>
+    <SoLuongTon>8</SoLuongTon>
+    <BaoHanhThang>24</BaoHanhThang>
+    <ThongSoKyThuat>Intel Core Ultra 7 155H | RAM 16GB LPDDR5X | SSD 1TB NVMe | 13.4" 3K OLED Touch</ThongSoKyThuat>
+    <MoTa>Dòng ultrabook doanh nhân cao cấp với màn hình InfinityEdge OLED sắc nét và khung nhôm CNC sang trọng.</MoTa>
+    <HinhAnh>/images/products/sp03.png</HinhAnh>
+    <DanhSachDanhGia>
+      <DanhGia Sao="4" Ngay="2026-03-23">
+        <NguoiDanhGia>Nguyễn Minh Khôi</NguoiDanhGia>
+        <NoiDung>Màn hình OLED 3K quá đẹp, bàn phím êm, chỉ hơi ít cổng kết nối cần dùng hub.</NoiDung>
+      </DanhGia>
+    </DanhSachDanhGia>
+  </SanPham>
+  <SanPham MaSP="SP04" MaDM="DM02" NoiBat="true">
+    <TenSP>iPhone 16 Pro Max 256GB Titan Sa Mạc</TenSP>
+    <HangSX>Apple</HangSX>
+    <DonGia>32490000</DonGia>
+    <GiaGoc>34990000</GiaGoc>
+    <SoLuongTon>22</SoLuongTon>
+    <BaoHanhThang>12</BaoHanhThang>
+    <ThongSoKyThuat>Chip Apple A18 Pro | Màn hình 6.9" Super Retina XDR 120Hz | Camera 48MP Fusion | Nút Camera Control</ThongSoKyThuat>
+    <MoTa>Flagship cao cấp nhất với khung Titan cấp 5 siêu bền, quay phim 4K 120fps Dolby Vision và pin vượt trội.</MoTa>
+    <HinhAnh>/images/products/sp04.png</HinhAnh>
+    <DanhSachDanhGia>
+      <DanhGia Sao="5" Ngay="2026-03-10">
+        <NguoiDanhGia>Trần Thảo Vy</NguoiDanhGia>
+        <NoiDung>Màu Titan Sa Mạc bên ngoài cực kỳ sang, camera quay đêm đẹp xuất sắc.</NoiDung>
+      </DanhGia>
+    </DanhSachDanhGia>
+  </SanPham>
+  <SanPham MaSP="SP05" MaDM="DM02" NoiBat="true">
+    <TenSP>Samsung Galaxy S25 Ultra 5G 256GB</TenSP>
+    <HangSX>Samsung</HangSX>
+    <DonGia>29990000</DonGia>
+    <GiaGoc>33990000</GiaGoc>
+    <SoLuongTon>19</SoLuongTon>
+    <BaoHanhThang>12</BaoHanhThang>
+    <ThongSoKyThuat>Snapdragon 8 Elite | RAM 12GB | 256GB | 6.9" Dynamic AMOLED 2X | Camera 200MP | Bút S-Pen</ThongSoKyThuat>
+    <MoTa>Tích hợp trọn bộ Galaxy AI tiếng Việt, camera zoom quang 5x sắc nét cùng bút S-Pen ghi chú chuyên nghiệp.</MoTa>
+    <HinhAnh>/images/products/sp05.jpg</HinhAnh>
+    <DanhSachDanhGia>
+      <DanhGia Sao="5" Ngay="2026-03-19">
+        <NguoiDanhGia>Phan Đức Mạnh</NguoiDanhGia>
+        <NoiDung>Bút S-Pen ghi chú tiện lợi, màn hình chống chói ngoài nắng nhìn rất rõ.</NoiDung>
+      </DanhGia>
+    </DanhSachDanhGia>
+  </SanPham>
+  <SanPham MaSP="SP06" MaDM="DM02" NoiBat="false">
+    <TenSP>Xiaomi 14T Pro 5G 12GB/512GB</TenSP>
+    <HangSX>Xiaomi</HangSX>
+    <DonGia>15990000</DonGia>
+    <GiaGoc>17990000</GiaGoc>
+    <SoLuongTon>25</SoLuongTon>
+    <BaoHanhThang>18</BaoHanhThang>
+    <ThongSoKyThuat>Dimensity 9300+ | RAM 12GB | 512GB | 6.67" AMOLED 144Hz | Camera Leica 50MP | Sạc 120W</ThongSoKyThuat>
+    <MoTa>Cấu hình đỉnh cao trong tầm giá cận cao cấp, ống kính Leica Summilux chụp đêm xuất sắc và sạc siêu nhanh 120W.</MoTa>
+    <HinhAnh>/images/products/sp06.jpg</HinhAnh>
+    <DanhSachDanhGia />
+  </SanPham>
+  <SanPham MaSP="SP07" MaDM="DM03" NoiBat="true">
+    <TenSP>Màn hình LG UltraGear 27GR75Q 27" 2K 165Hz</TenSP>
+    <HangSX>LG</HangSX>
+    <DonGia>6490000</DonGia>
+    <GiaGoc>7690000</GiaGoc>
+    <SoLuongTon>16</SoLuongTon>
+    <BaoHanhThang>24</BaoHanhThang>
+    <ThongSoKyThuat>27 inch QHD (2560x1440) | Tấm nền IPS 1ms GtG | 165Hz | HDR10 | G-Sync &amp; FreeSync</ThongSoKyThuat>
+    <MoTa>Màn hình gaming 2K IPS mượt mà không bóng mờ, chân đế công thái học nâng hạ xoay dọc linh hoạt.</MoTa>
+    <HinhAnh>/images/products/sp07.webp</HinhAnh>
+    <DanhSachDanhGia>
+      <DanhGia Sao="5" Ngay="2026-03-13">
+        <NguoiDanhGia>Lê Quang Vinh</NguoiDanhGia>
+        <NoiDung>Mua liền 2 chiếc ghép dual-screen làm việc và chơi game quá đã, màu đẹp không hở sáng.</NoiDung>
+      </DanhGia>
+    </DanhSachDanhGia>
+  </SanPham>
+  <SanPham MaSP="SP08" MaDM="DM03" NoiBat="false">
+    <TenSP>Màn hình Dell UltraSharp U2724D 27" QHD 120Hz</TenSP>
+    <HangSX>Dell</HangSX>
+    <DonGia>9890000</DonGia>
+    <GiaGoc>10990000</GiaGoc>
+    <SoLuongTon>11</SoLuongTon>
+    <BaoHanhThang>36</BaoHanhThang>
+    <ThongSoKyThuat>27 inch QHD | IPS Black 2000:1 | 120Hz | 98% DCI-P3 | ComfortView Plus | USB-C Hub</ThongSoKyThuat>
+    <MoTa>Tấm nền IPS Black cho độ tương phản gấp đôi IPS thường, cực kỳ lý tưởng cho lập trình viên và nhà thiết kế.</MoTa>
+    <HinhAnh>/images/products/sp08.png</HinhAnh>
+    <DanhSachDanhGia />
+  </SanPham>
+  <SanPham MaSP="SP09" MaDM="DM03" NoiBat="false">
+    <TenSP>Màn hình ASUS ProArt PA278QV 27" 2K IPS</TenSP>
+    <HangSX>ASUS</HangSX>
+    <DonGia>7590000</DonGia>
+    <GiaGoc>8490000</GiaGoc>
+    <SoLuongTon>9</SoLuongTon>
+    <BaoHanhThang>36</BaoHanhThang>
+    <ThongSoKyThuat>27 inch WQHD | 100% sRGB &amp; Rec.709 | Delta E &lt; 2 | Calman Verified | DisplayPort/HDMI</ThongSoKyThuat>
+    <MoTa>Màn hình đồ họa chuyên dụng được cân màu sẵn tại nhà máy, đảm bảo độ chính xác màu sắc tuyệt đối.</MoTa>
+    <HinhAnh>/images/products/sp09.png</HinhAnh>
+    <DanhSachDanhGia />
+  </SanPham>
+  <SanPham MaSP="SP10" MaDM="DM04" NoiBat="true">
+    <TenSP>Tai nghe Sony WH-1000XM5 Chống ồn chủ động</TenSP>
+    <HangSX>Sony</HangSX>
+    <DonGia>7490000</DonGia>
+    <GiaGoc>8490000</GiaGoc>
+    <SoLuongTon>20</SoLuongTon>
+    <BaoHanhThang>12</BaoHanhThang>
+    <ThongSoKyThuat>8 Micro chống ồn ANC | Chip V1 + QN1 | LDAC Hi-Res Audio | Pin 30 giờ | Đa điểm Bluetooth 5.2</ThongSoKyThuat>
+    <MoTa>Khả năng chống ồn hàng đầu thị trường, trọng lượng nhẹ đeo êm tai cả ngày và chất âm chi tiết.</MoTa>
+    <HinhAnh>/images/products/sp10.webp</HinhAnh>
+    <DanhSachDanhGia>
+      <DanhGia Sao="5" Ngay="2026-03-16">
+        <NguoiDanhGia>Huỳnh Bảo Trâm</NguoiDanhGia>
+        <NoiDung>Đeo ngồi quán cà phê học bài không nghe tiếng ồn xung quanh luôn, đệm tai cực êm.</NoiDung>
+      </DanhGia>
+    </DanhSachDanhGia>
+  </SanPham>
+  <SanPham MaSP="SP11" MaDM="DM04" NoiBat="false">
+    <TenSP>Tai nghe Apple AirPods Pro 2 USB-C</TenSP>
+    <HangSX>Apple</HangSX>
+    <DonGia>5690000</DonGia>
+    <GiaGoc>6190000</GiaGoc>
+    <SoLuongTon>30</SoLuongTon>
+    <BaoHanhThang>12</BaoHanhThang>
+    <ThongSoKyThuat>Chip Apple H2 | Chống ồn thích ứng ANC | Âm thanh không gian | Hộp sạc MagSafe USB-C | IP54</ThongSoKyThuat>
+    <MoTa>Chuyển đổi mượt mà giữa iPhone, iPad và MacBook với tính năng Xuyên âm thông minh và tìm kiếm chính xác.</MoTa>
+    <HinhAnh>/images/products/sp11.png</HinhAnh>
+    <DanhSachDanhGia />
+  </SanPham>
+  <SanPham MaSP="SP12" MaDM="DM04" NoiBat="false">
+    <TenSP>Loa Bluetooth Marshall Emberton II</TenSP>
+    <HangSX>Marshall</HangSX>
+    <DonGia>4290000</DonGia>
+    <GiaGoc>4990000</GiaGoc>
+    <SoLuongTon>15</SoLuongTon>
+    <BaoHanhThang>12</BaoHanhThang>
+    <ThongSoKyThuat>Công suất 20W True Stereophonic 360° | Pin 30 giờ | Chống nước bụi IP67 | Bluetooth 5.1</ThongSoKyThuat>
+    <MoTa>Thiết kế cổ điển biểu tượng Marshall, âm thanh đa hướng giàu nội lực, gọn nhẹ mang đi mọi nơi.</MoTa>
+    <HinhAnh>/images/products/sp12.jpg</HinhAnh>
+    <DanhSachDanhGia />
+  </SanPham>
+  <SanPham MaSP="SP13" MaDM="DM05" NoiBat="true">
+    <TenSP>Card đồ họa ASUS Dual RTX 4070 SUPER 12GB</TenSP>
+    <HangSX>ASUS</HangSX>
+    <DonGia>17490000</DonGia>
+    <GiaGoc>18990000</GiaGoc>
+    <SoLuongTon>10</SoLuongTon>
+    <BaoHanhThang>36</BaoHanhThang>
+    <ThongSoKyThuat>NVIDIA GeForce RTX 4070 SUPER | 12GB GDDR6X | DLSS 3.5 | Ray Tracing | 2 quạt Axial-tech</ThongSoKyThuat>
+    <MoTa>Hiệu năng chiến game 2K/4K và xử lý AI, dựng phim Premiere/Blender vượt trội với mức điện năng tối ưu.</MoTa>
+    <HinhAnh>/images/products/sp13.png</HinhAnh>
+    <DanhSachDanhGia>
+      <DanhGia Sao="5" Ngay="2026-03-20">
+        <NguoiDanhGia>Đỗ Thị Lan Anh</NguoiDanhGia>
+        <NoiDung>Chạy ổn định dưới 65 độ, render video 4K nhanh gấp đôi card cũ.</NoiDung>
+      </DanhGia>
+    </DanhSachDanhGia>
+  </SanPham>
+  <SanPham MaSP="SP14" MaDM="DM05" NoiBat="false">
+    <TenSP>SSD Samsung 990 PRO 2TB PCIe 4.0 NVMe</TenSP>
+    <HangSX>Samsung</HangSX>
+    <DonGia>4490000</DonGia>
+    <GiaGoc>4990000</GiaGoc>
+    <SoLuongTon>35</SoLuongTon>
+    <BaoHanhThang>60</BaoHanhThang>
+    <ThongSoKyThuat>Dung lượng 2TB | Chuẩn M.2 2280 PCIe Gen4 x4 | Đọc 7450MB/s | Ghi 6900MB/s | TBW 1200TB</ThongSoKyThuat>
+    <MoTa>Ổ cứng SSD NVMe tốc độ dẫn đầu cho PC gaming, workstation và nâng cấp PlayStation 5.</MoTa>
+    <HinhAnh>/images/products/sp14.webp</HinhAnh>
+    <DanhSachDanhGia />
+  </SanPham>
+  <SanPham MaSP="SP15" MaDM="DM06" NoiBat="false">
+    <TenSP>Bàn phím cơ Keychron Q1 Pro QMK/VIA</TenSP>
+    <HangSX>Keychron</HangSX>
+    <DonGia>4590000</DonGia>
+    <GiaGoc>4990000</GiaGoc>
+    <SoLuongTon>17</SoLuongTon>
+    <BaoHanhThang>12</BaoHanhThang>
+    <ThongSoKyThuat>Layout 75% | Nhôm CNC nguyên khối | Gasket Mount | Hot-swap | Bluetooth 5.1 / Type-C | Switch Banana</ThongSoKyThuat>
+    <MoTa>Bàn phím cơ custom cao cấp hỗ trợ lập trình phím QMK/VIA, tương thích hoàn hảo Windows và macOS.</MoTa>
+    <HinhAnh>/images/products/sp15.jpg</HinhAnh>
+    <DanhSachDanhGia />
+  </SanPham>
+  <SanPham MaSP="SP16" MaDM="DM06" NoiBat="true">
+    <TenSP>Chuột không dây Logitech MX Master 3S</TenSP>
+    <HangSX>Logitech</HangSX>
+    <DonGia>2390000</DonGia>
+    <GiaGoc>2790000</GiaGoc>
+    <SoLuongTon>40</SoLuongTon>
+    <BaoHanhThang>12</BaoHanhThang>
+    <ThongSoKyThuat>Cảm biến 8000 DPI Darkfield | Cuộn điện từ MagSpeed | Quiet Clicks | Kết nối 3 thiết bị</ThongSoKyThuat>
+    <MoTa>Chuột công thái học số 1 cho lập trình viên và dân sáng tạo nội dung, di mượt trên cả mặt kính.</MoTa>
+    <HinhAnh>/images/products/sp16.webp</HinhAnh>
+    <DanhSachDanhGia>
+      <DanhGia Sao="5" Ngay="2026-03-14">
+        <NguoiDanhGia>Bùi Tuấn Kiệt</NguoiDanhGia>
+        <NoiDung>Con lăn vô cực MagSpeed cuộn code rất đã tay, click êm ru không làm phiền đồng nghiệp.</NoiDung>
+      </DanhGia>
+    </DanhSachDanhGia>
+  </SanPham>
+</DanhSachSanPham>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+  <xs:simpleType name="MaSanPhamType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="SP[0-9]{2,5}" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="MaDanhMucType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="DM[0-9]{2,4}" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TienTeKhongAmType">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="0" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SoNguyenKhongAmType">
+    <xs:restriction base="xs:int">
+      <xs:minInclusive value="0" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ChuoiKhongRongType">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SoSaoType">
+    <xs:restriction base="xs:int">
+      <xs:minInclusive value="1" />
+      <xs:maxInclusive value="5" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:element name="DanhSachSanPham">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="SanPham" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="TenSP" type="ChuoiKhongRongType" />
+              <xs:element name="HangSX" type="ChuoiKhongRongType" />
+              <xs:element name="DonGia" type="TienTeKhongAmType" />
+              <xs:element name="GiaGoc" type="TienTeKhongAmType" />
+              <xs:element name="SoLuongTon" type="SoNguyenKhongAmType" />
+              <xs:element name="BaoHanhThang" type="SoNguyenKhongAmType" />
+              <xs:element name="ThongSoKyThuat" type="xs:string" minOccurs="0" />
+              <xs:element name="MoTa" type="xs:string" minOccurs="0" />
+              <xs:element name="HinhAnh" type="xs:string" minOccurs="0" />
+              <xs:element name="DanhSachDanhGia" minOccurs="0">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="DanhGia" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="NguoiDanhGia" type="ChuoiKhongRongType" />
+                          <xs:element name="NoiDung" type="ChuoiKhongRongType" />
+                        </xs:sequence>
+                        <xs:attribute name="Sao" type="SoSaoType" use="required" />
+                        <xs:attribute name="Ngay" type="xs:date" use="required" />
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+            <xs:attribute name="MaSP" type="MaSanPhamType" use="required" />
+            <xs:attribute name="MaDM" type="MaDanhMucType" use="required" />
+            <xs:attribute name="NoiBat" type="xs:boolean" use="optional" default="false" />
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+    <xs:unique name="UniqueMaSP">
+      <xs:selector xpath="SanPham" />
+      <xs:field xpath="@MaSP" />
+    </xs:unique>
+  </xs:element>
+
+</xs:schema>

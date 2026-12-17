@@ -1,0 +1,64 @@
+@model OrderSuccessViewModel
+@{
+    ViewData["Title"] = "Đặt hàng thành công";
+}
+
+<section class="card" style="max-width:860px; margin:0 auto;">
+    <div style="text-align:center; padding-bottom:18px; border-bottom:1px solid #e2e8f0; margin-bottom:18px;">
+        <div style="font-size:40px; color:#15803d;">✓</div>
+        <h1 style="margin:6px 0; color:#15803d;">Đặt hàng thành công!</h1>
+        <p style="margin:0; color:#475569;">
+            Mã hóa đơn: <strong class="mono" style="font-size:16px;">@Model.HoaDon.MaHD</strong> •
+            Trạng thái: <span class="badge badge-yellow">@Model.HoaDon.TrangThai</span>
+        </p>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:18px; font-size:13.5px;">
+        <div>
+            <div><strong>Khách hàng:</strong> @(Model.KhachHang?.HoTen ?? Model.HoaDon.MaKH) (@Model.HoaDon.MaKH)</div>
+            <div><strong>Điện thoại:</strong> @(Model.KhachHang?.SoDT ?? "-")</div>
+            <div><strong>Địa chỉ giao:</strong> @Model.HoaDon.DiaChiGiao</div>
+        </div>
+        <div>
+            <div><strong>Ngày lập:</strong> @Model.HoaDon.NgayLap</div>
+            <div><strong>Thanh toán:</strong> @Model.HoaDon.PhuongThucTT</div>
+            <div><strong>Ghi chú:</strong> @Model.HoaDon.GhiChu</div>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Mã SP</th>
+                    <th>Tên sản phẩm</th>
+                    <th class="num">SL</th>
+                    <th class="num">Đơn giá</th>
+                    <th class="num">Thành tiền</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model.ChiTiets)
+                {
+                    <tr>
+                        <td class="mono">@c.MaSP</td>
+                        <td>@c.TenSP</td>
+                        <td class="num">@c.SoLuong</td>
+                        <td class="num">@VietnameseHelper.FormatMoney(c.DonGiaBan)</td>
+                        <td class="num" style="font-weight:700;">@VietnameseHelper.FormatMoney(c.ThanhTien)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div style="margin-top:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div style="font-size:18px; font-weight:800;">
+            Tổng thanh toán: <span style="color:#dc2626;">@VietnameseHelper.FormatMoney(Model.HoaDon.TongTien)</span>
+        </div>
+        <div class="toolbar">
+            <a asp-controller="Xslt" asp-action="Index" asp-route-template="cthoadon" asp-route-maHD="@Model.HoaDon.MaHD" class="btn btn-outline">Xem chi tiết bằng XSLT</a>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Tiếp tục mua sắm</a>
+        </div>
+    </div>
+</section>

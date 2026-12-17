@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachTaiKhoan>
+  <TaiKhoan TenDangNhap="admin" VaiTro="Admin" TrangThai="true">
+    <MatKhau>1234</MatKhau>
+    <HoTenHienThi>Quản trị viên Hệ thống</HoTenHienThi>
+    <MaLienKet>NV01</MaLienKet>
+  </TaiKhoan>
+  <TaiKhoan TenDangNhap="nv01" VaiTro="NhanVien" TrangThai="true">
+    <MatKhau>1234</MatKhau>
+    <HoTenHienThi>Lê Thị Minh Thư</HoTenHienThi>
+    <MaLienKet>NV02</MaLienKet>
+  </TaiKhoan>
+  <TaiKhoan TenDangNhap="nv02" VaiTro="NhanVien" TrangThai="true">
+    <MatKhau>1234</MatKhau>
+    <HoTenHienThi>Phạm Hoàng Nam</HoTenHienThi>
+    <MaLienKet>NV03</MaLienKet>
+  </TaiKhoan>
+  <TaiKhoan TenDangNhap="kh01" VaiTro="KhachHang" TrangThai="true">
+    <MatKhau>1234</MatKhau>
+    <HoTenHienThi>Nguyễn Minh Khôi</HoTenHienThi>
+    <MaLienKet>KH01</MaLienKet>
+  </TaiKhoan>
+</DanhSachTaiKhoan>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachNhanVien>
+  <NhanVien MaNV="NV01">
+    <HoTen>Trần Quốc Bảo</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>1995-04-18</NgaySinh>
+    <SoDT>0905112233</SoDT>
+    <Email>bao.tran@novatech.vn</Email>
+    <ChucVu>Quản lý cửa hàng</ChucVu>
+    <LuongCoBan>18500000</LuongCoBan>
+    <NgayVaoLam>2022-01-10</NgayVaoLam>
+  </NhanVien>
+  <NhanVien MaNV="NV02">
+    <HoTen>Lê Thị Minh Thư</HoTen>
+    <GioiTinh>Nữ</GioiTinh>
+    <NgaySinh>1998-09-22</NgaySinh>
+    <SoDT>0905223344</SoDT>
+    <Email>thu.le@novatech.vn</Email>
+    <ChucVu>Bán hàng Online</ChucVu>
+    <LuongCoBan>12000000</LuongCoBan>
+    <NgayVaoLam>2023-03-15</NgayVaoLam>
+  </NhanVien>
+  <NhanVien MaNV="NV03">
+    <HoTen>Phạm Hoàng Nam</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>1997-11-05</NgaySinh>
+    <SoDT>0905334455</SoDT>
+    <Email>nam.pham@novatech.vn</Email>
+    <ChucVu>Tư vấn kỹ thuật</ChucVu>
+    <LuongCoBan>13500000</LuongCoBan>
+    <NgayVaoLam>2022-08-01</NgayVaoLam>
+  </NhanVien>
+  <NhanVien MaNV="NV04">
+    <HoTen>Nguyễn Ngọc Hân</HoTen>
+    <GioiTinh>Nữ</GioiTinh>
+    <NgaySinh>2000-02-14</NgaySinh>
+    <SoDT>0905445566</SoDT>
+    <Email>han.nguyen@novatech.vn</Email>
+    <ChucVu>Thu ngân &amp; CSKH</ChucVu>
+    <LuongCoBan>11500000</LuongCoBan>
+    <NgayVaoLam>2024-01-20</NgayVaoLam>
+  </NhanVien>
+  <NhanVien MaNV="NV05">
+    <HoTen>Võ Đình Khang</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>1996-07-30</NgaySinh>
+    <SoDT>0905556677</SoDT>
+    <Email>khang.vo@novatech.vn</Email>
+    <ChucVu>Kỹ thuật bảo hành</ChucVu>
+    <LuongCoBan>14000000</LuongCoBan>
+    <NgayVaoLam>2023-06-05</NgayVaoLam>
+  </NhanVien>
+  <NhanVien MaNV="NV06">
+    <HoTen>Đặng Gia Huy</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>1999-12-09</NgaySinh>
+    <SoDT>0905667788</SoDT>
+    <Email>huy.dang@novatech.vn</Email>
+    <ChucVu>Quản lý kho vận</ChucVu>
+    <LuongCoBan>12500000</LuongCoBan>
+    <NgayVaoLam>2023-10-12</NgayVaoLam>
+  </NhanVien>
+</DanhSachNhanVien>

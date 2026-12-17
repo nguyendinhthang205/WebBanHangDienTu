@@ -1,0 +1,465 @@
+@model ProductDetailViewModel
+@{
+    var sp = Model.SanPham;
+    var m = Model.Merchandising ?? new ProductMerchandisingProfile();
+    ViewData["Title"] = sp.TenSP;
+
+    var visibleReviews = Model.FilterStar.HasValue
+        ? sp.DanhGias.Where(d => d.Sao == Model.FilterStar.Value).ToList()
+        : sp.DanhGias;
+
+    int totalReviews = Math.Max(1, sp.DanhGias.Count);
+}
+
+<nav aria-label="Breadcrumb" style="font-size:13px; color:#64748b; margin-bottom:14px; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+    <a asp-action="Index">Trang chủ</a>
+    <span>›</span>
+    @if (Model.DanhMuc != null)
+    {
+        <a asp-action="Index" asp-route-maDM="@Model.DanhMuc.MaDM">@Model.DanhMuc.TenDM</a>
+        <span>›</span>
+    }
+    <a asp-action="Index" asp-route-hangSX="@sp.HangSX">@sp.HangSX</a>
+    <span>›</span>
+    <strong style="color:#0b132b;">@sp.TenSP</strong>
+</nav>
+
+<section id="pdpPricingRoot" class="card" data-base-price="@Math.Round(sp.DonGia, 0)" data-base-old="@Math.Round(sp.GiaGoc, 0)">
+    <div class="grid-2" style="align-items:start; gap:24px;">
+        <div>
+            <div class="pdp-gallery-main">
+                <img id="pdpMainImg" src="@sp.HinhAnh" alt="@sp.TenSP" />
+                <span id="pdpGalleryCaption" style="position:absolute; bottom:10px; left:12px; background:rgba(11,19,43,.78); color:#fff; padding:3px 10px; border-radius:999px; font-size:11.5px;">
+                    @sp.TenSP — Góc nhìn chính diện
+                </span>
+            </div>
+
+            <div class="gallery-thumbs">
+                @for (int i = 0; i < m.Gallery.Count; i++)
+                {
+                    var g = m.Gallery[i];
+                    <button type="button" class="gallery-thumb-btn @(i == 0 ? "active" : "")"
+                            data-gallery-src="@g.ImageUrl" data-gallery-caption="@g.Caption" title="@g.Tag">
+                        <img src="@g.ImageUrl" alt="@g.Caption" />
+                    </button>
+                }
+            </div>
+
+            @if (m.SpecGroups.Count > 0)
+            {
+                <div style="margin-top:16px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:14px 16px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <strong style="font-size:14.5px; color:#0b132b;">@m.SpecGroups[0].GroupTitle</strong>
+                        <button type="button" class="btn btn-outline btn-sm" data-open-modal="specModal">Xem tất cả thông số ↗</button>
+                    </div>
+                    <table class="data-table" style="font-size:13px;">
+                        <tbody>
+                            @foreach (var row in m.SpecGroups[0].Rows)
+                            {
+                                <tr>
+                                    <td style="color:#64748b; width:42%; padding:7px 8px;">@row.Key</td>
+                                    <td style="font-weight:600; color:#0f172a; padding:7px 8px;">@row.Value</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+
+            <div style="margin-top:14px; border:1px solid #e2e8f0; border-radius:12px; padding:14px 16px; background:#fff;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+                    <strong style="font-size:14px; color:#0b132b;">📍 Kiểm tra cửa hàng có hàng</strong>
+                    <select id="pdpBranchProvince" class="form-control" style="max-width:170px; padding:5px 8px; font-size:12.5px;">
+                        <option value="Tất cả">Tất cả khu vực</option>
+                        <option value="Đà Nẵng">Đà Nẵng</option>
+                        <option value="TP.HCM">TP.HCM</option>
+                        <option value="Hà Nội">Hà Nội</option>
+                    </select>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                    @foreach (var br in m.Branches)
+                    {
+                        <div data-branch-prov="@br.Province" style="font-size:12.5px; border:1px solid #f1f5f9; background:#f8fafc; border-radius:9px; padding:9px 11px;">
+                            <div style="display:flex; justify-content:space-between; gap:8px;">
+                                <strong>@br.BranchName</strong>
+                                <span class="badge @(br.InStock ? "badge-green" : "badge-yellow")">@(br.InStock ? "Còn hàng" : "Điều chuyển")</span>
+                            </div>
+                            <div style="color:#475569; margin-top:2px;">@br.Address • SĐT: <strong>@br.Phone</strong></div>
+                            <div style="color:#15803d; font-weight:600; margin-top:2px;">@br.DeliveryNote</div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <div style="display:flex; gap:8px; align-items:center; margin-bottom:8px; flex-wrap:wrap;">
+                <span class="badge badge-slate">@sp.HangSX</span>
+                <span class="mono" style="font-size:12px;">Mã: @sp.MaSP</span>
+                @if (sp.NoiBat) { <span class="badge badge-yellow">Sản phẩm nổi bật</span> }
+                <button type="button" class="btn-tool" data-compare-code="@sp.MaSP" data-compare-name="@sp.TenSP">+ So sánh</button>
+                <button type="button" class="btn-tool" data-wish-code="@sp.MaSP" data-wish-name="@sp.TenSP" data-wish-price="@VietnameseHelper.FormatMoney(sp.DonGia)" data-wish-img="@sp.HinhAnh">♡</button>
+            </div>
+
+            <h1 style="margin:0 0 8px; font-size:25px; color:#0b132b; line-height:1.28;">@sp.TenSP</h1>
+            <div style="font-size:13px; color:#64748b; margin-bottom:14px;">
+                <a href="#reviewsSection" style="color:#d97706; font-weight:700;">★ @sp.DiemTrungBinh.ToString("0.0") / 5.0 (@sp.DanhGias.Count đánh giá)</a> •
+                Bảo hành <strong>@sp.BaoHanhThang tháng</strong> •
+                Kho: <strong>@(sp.SoLuongTon > 0 ? $"Còn {sp.SoLuongTon} SP" : "Tạm hết hàng")</strong>
+            </div>
+
+            <div style="background:linear-gradient(135deg,#fff5f5,#fef2f2); border:1px solid #fecaca; border-radius:14px; padding:14px 18px; margin-bottom:14px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                    <div class="price-row" style="margin:0;">
+                        <span class="price-now" data-pdp-price style="font-size:28px;">@VietnameseHelper.FormatMoney(sp.DonGia)</span>
+                        @if (sp.GiaGoc > sp.DonGia)
+                        {
+                            <span class="price-old" data-pdp-old-price style="font-size:15px;">@VietnameseHelper.FormatMoney(sp.GiaGoc)</span>
+                            <span class="badge badge-red">Giảm @sp.PhanTramGiam%</span>
+                        }
+                    </div>
+                    <div style="text-align:right; font-size:12px;">
+                        <span style="color:#64748b; display:block;">Trả góp 0% chỉ từ</span>
+                        <strong style="color:#1d4ed8;" data-pdp-installment>@VietnameseHelper.FormatMoney(Math.Round(sp.DonGia / 12m, 0))/tháng</strong>
+                    </div>
+                </div>
+            </div>
+
+            @if (m.Variants.Count > 0)
+            {
+                <div class="option-label">Chọn phiên bản cấu hình</div>
+                <div class="option-grid">
+                    @foreach (var v in m.Variants)
+                    {
+                        <button type="button" class="option-chip @(v.IsDefault ? "active" : "")"
+                                data-variant-delta="@Math.Round(v.PriceDelta, 0)">
+                            <span>@v.Label</span>
+                            @if (v.PriceDelta > 0)
+                            {
+                                <small style="color:#64748b;">+@VietnameseHelper.FormatMoney(v.PriceDelta)</small>
+                            }
+                        </button>
+                    }
+                </div>
+            }
+
+            @if (m.Colors.Count > 0)
+            {
+                <div class="option-label">Chọn màu sắc phiên bản</div>
+                <div class="option-grid">
+                    @foreach (var c in m.Colors)
+                    {
+                        <button type="button" class="option-chip @(c.IsDefault ? "active" : "")"
+                                data-color-delta="@Math.Round(c.PriceDelta, 0)" data-color-img="@c.ImageUrl">
+                            <span class="swatch-dot" style="background:@c.Hex;"></span>
+                            <span>@c.Name</span>
+                        </button>
+                    }
+                </div>
+            }
+
+            <p style="font-size:14px; color:#334155; margin:14px 0; line-height:1.55;">@sp.MoTa</p>
+
+            <div class="promo-box">
+                <div class="promo-box-head">🎁 Khuyến mãi &amp; Quà tặng chính hãng</div>
+                <div class="promo-box-body">
+                    <ul>
+                        @foreach (var promo in m.Promotions)
+                        {
+                            <li>@promo</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+
+            <div style="border:1px solid #bfdbfe; background:#f8fbff; border-radius:12px; padding:12px 14px; margin-bottom:14px;">
+                <div style="font-weight:800; font-size:13px; color:#1e40af; margin-bottom:6px;">💳 Ưu đãi thanh toán &amp; Thu cũ lên đời</div>
+                <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; font-size:12px; margin-bottom:10px;">
+                    @foreach (var bo in m.BankOffers)
+                    {
+                        <div style="background:#fff; border:1px solid #dbeafe; border-radius:8px; padding:7px 9px;">
+                            <strong style="color:#1d4ed8;">@bo.Title:</strong> @bo.Desc
+                        </div>
+                    }
+                </div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; border-top:1px dashed #bfdbfe; padding-top:9px; font-size:12.5px;">
+                    <div>
+                        <strong>Ước tính Thu cũ lên đời:</strong>
+                        <select id="tradeInDeviceSelect" class="form-control" style="display:inline-block; width:auto; padding:4px 8px; font-size:12px; margin-left:4px;">
+                            <option value="0">Chưa thu cũ</option>
+                            <option value="4500000">Máy phổ thông cũ (Trợ giá ~4.5 triệu)</option>
+                            <option value="9500000">Máy cận cao cấp cũ (Trợ giá ~9.5 triệu)</option>
+                            <option value="15000000">Flagship đời trước (Trợ giá ~15 triệu)</option>
+                        </select>
+                    </div>
+                    <div>Giá bù ước tính: <strong id="tradeInNetPrice" style="color:#dc2626; font-size:14px;">@VietnameseHelper.FormatMoney(sp.DonGia)</strong></div>
+                </div>
+            </div>
+
+            <form asp-controller="GioHang" asp-action="Them" method="post">
+                <input type="hidden" name="maSP" value="@sp.MaSP" />
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+                    <label style="font-size:12.5px; font-weight:700;">Số lượng:</label>
+                    <input type="number" name="soLuong" value="1" min="1" max="@Math.Max(1, sp.SoLuongTon)" class="form-control" style="width:92px;" />
+                    <span style="font-size:12px; color:#15803d; font-weight:600;">✓ Kiểm hàng trước khi thanh toán</span>
+                </div>
+                <div class="pdp-cta-grid">
+                    <button type="submit" name="muaNgay" value="true" class="btn-buy-now" @(sp.SoLuongTon <= 0 ? "disabled" : "")>
+                        MUA NGAY<br /><small style="font-weight:500; font-size:11px;">Giao tận nơi 2H</small>
+                    </button>
+                    <button type="submit" class="btn btn-primary" style="font-size:13.5px;" @(sp.SoLuongTon <= 0 ? "disabled" : "")>
+                        + Thêm vào giỏ
+                    </button>
+                    <button type="button" class="btn btn-outline" style="border-color:#2563eb; color:#1d4ed8;" data-open-modal="installmentModal">
+                        Trả góp 0%
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+@if (m.ComboAccessories.Count > 0)
+{
+    <section class="card">
+        <div class="card-header">
+            <div>
+                <h3>🔥 Mua kèm giá sốc cùng @sp.TenSP</h3>
+                <p>Chọn phụ kiện &amp; thiết bị đi kèm để nhận ưu đãi giảm thêm trực tiếp</p>
+            </div>
+        </div>
+        <form asp-controller="GioHang" asp-action="ThemCombo" method="post">
+            <input type="hidden" name="maSPs" value="@sp.MaSP" />
+            <div class="grid-3" style="margin-bottom:14px;">
+                @foreach (var acc in m.ComboAccessories)
+                {
+                    <label style="border:1px solid #e2e8f0; border-radius:12px; padding:12px; display:flex; align-items:center; gap:10px; cursor:pointer; background:#fafcff;">
+                        <input type="checkbox" name="maSPs" value="@acc.Product.MaSP" checked style="width:18px; height:18px;" />
+                        <img src="@acc.Product.HinhAnh" alt="@acc.Product.TenSP" style="width:56px; height:56px; object-fit:contain; background:#fff; border-radius:8px; border:1px solid #e2e8f0; padding:3px;" />
+                        <div style="min-width:0; flex:1;">
+                            <div style="font-size:13px; font-weight:700; color:#0b132b;">@acc.Product.TenSP</div>
+                            <div style="font-size:12px;">
+                                <strong style="color:#dc2626;">@VietnameseHelper.FormatMoney(acc.ComboPrice)</strong>
+                                <span style="text-decoration:line-through; color:#94a3b8; margin-left:4px;">@VietnameseHelper.FormatMoney(acc.Product.DonGia)</span>
+                            </div>
+                            <span class="badge badge-green" style="font-size:10.5px;">Giảm combo @VietnameseHelper.FormatMoney(acc.ComboDiscount)</span>
+                        </div>
+                    </label>
+                }
+            </div>
+            <button type="submit" class="btn btn-teal">Thêm sản phẩm &amp; phụ kiện đã chọn vào giỏ hàng →</button>
+        </form>
+    </section>
+}
+
+<section id="reviewsSection" class="grid-2">
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h3>Đánh giá &amp; Nhận xét (@sp.DanhGias.Count)</h3>
+                <p>Điểm trung bình: <strong style="color:#d97706;">★ @sp.DiemTrungBinh.ToString("0.0") / 5.0</strong></p>
+            </div>
+        </div>
+
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px 14px; margin-bottom:14px;">
+            @for (int star = 5; star >= 1; star--)
+            {
+                int cnt = Model.StarCounts.TryGetValue(star, out var sc) ? sc : 0;
+                int pct = sp.DanhGias.Count > 0 ? cnt * 100 / totalReviews : 0;
+                <div class="star-dist-row">
+                    <span style="width:42px; font-weight:700;">@star ★</span>
+                    <div class="star-bar-track"><div class="star-bar-fill" style="width:@(pct)%;"></div></div>
+                    <span style="width:36px; text-align:right; color:#64748b;">@cnt</span>
+                </div>
+            }
+            <div class="toolbar" style="margin-top:10px;">
+                <a asp-action="ChiTiet" asp-route-id="@sp.MaSP" class="btn btn-sm @(Model.FilterStar == null ? "btn-primary" : "btn-outline")">Tất cả (@sp.DanhGias.Count)</a>
+                @for (int star = 5; star >= 3; star--)
+                {
+                    int cnt = Model.StarCounts.TryGetValue(star, out var sc) ? sc : 0;
+                    <a asp-action="ChiTiet" asp-route-id="@sp.MaSP" asp-route-sao="@star" class="btn btn-sm @(Model.FilterStar == star ? "btn-primary" : "btn-outline")">@star ★ (@cnt)</a>
+                }
+            </div>
+        </div>
+
+        @if (visibleReviews.Count == 0)
+        {
+            <p style="color:#64748b; font-size:13.5px;">Chưa có nhận xét nào ở mức lọc này.</p>
+        }
+        else
+        {
+            foreach (var dg in visibleReviews)
+            {
+                <div style="border-bottom:1px solid #e2e8f0; padding:10px 0;">
+                    <div style="display:flex; justify-content:space-between; font-size:13px;">
+                        <strong>@dg.NguoiDanhGia <span class="badge badge-green" style="font-weight:600;">Đã mua tại NovaTech</span></strong>
+                        <span style="color:#d97706; font-weight:700;">@(new string('★', Math.Max(1, Math.Min(5, dg.Sao)))) • @dg.Ngay</span>
+                    </div>
+                    <p style="margin:5px 0 0; font-size:13.5px; color:#334155;">@dg.NoiDung</p>
+                </div>
+            }
+        }
+
+        <div style="margin-top:16px; padding-top:14px; border-top:1px solid #e2e8f0;">
+            <strong style="display:block; margin-bottom:10px; font-size:14.5px;">Viết đánh giá của bạn</strong>
+            <form asp-action="ThemDanhGia" method="post">
+                <input type="hidden" name="maSP" value="@sp.MaSP" />
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Họ và tên *</label>
+                        <input type="text" name="nguoiDanhGia" class="form-control" required placeholder="Nhập họ tên..." />
+                    </div>
+                    <div class="form-group">
+                        <label>Số sao</label>
+                        <select name="sao" class="form-control">
+                            <option value="5" selected>5 sao — Rất hài lòng</option>
+                            <option value="4">4 sao — Hài lòng</option>
+                            <option value="3">3 sao — Bình thường</option>
+                            <option value="2">2 sao — Chưa tốt</option>
+                            <option value="1">1 sao — Không hài lòng</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Nhận xét thực tế *</label>
+                    <textarea name="noiDung" class="form-control" required placeholder="Chia sẻ trải nghiệm sản phẩm..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-teal">Gửi đánh giá</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h3>Hỏi &amp; Đáp về sản phẩm (@m.QaItems.Count)</h3>
+                <p>Đặt câu hỏi trực tiếp để kỹ thuật viên NovaTech Care giải đáp ngay</p>
+            </div>
+        </div>
+
+        <form asp-action="ThemHoiDap" method="post" style="margin-bottom:16px; background:#f8fafc; padding:12px 14px; border-radius:10px; border:1px solid #e2e8f0;">
+            <input type="hidden" name="maSP" value="@sp.MaSP" />
+            <div class="form-group">
+                <label>Tên của bạn *</label>
+                <input type="text" name="nguoiHoi" class="form-control" required placeholder="Nhập tên của bạn..." />
+            </div>
+            <div class="form-group">
+                <label>Nội dung câu hỏi *</label>
+                <textarea name="cauHoi" class="form-control" required placeholder="Hỏi về bảo hành, cấu hình, trả góp hoặc tình trạng hàng..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Gửi câu hỏi</button>
+        </form>
+
+        @foreach (var qa in m.QaItems)
+        {
+            <div style="border-bottom:1px solid #e2e8f0; padding:11px 0;">
+                <div style="font-size:13px;">
+                    <strong>@qa.Author</strong> <span class="badge badge-slate">@qa.RoleTag</span>
+                    <span style="color:#94a3b8; font-size:11.5px; margin-left:6px;">@qa.Date</span>
+                </div>
+                <div style="font-size:13.5px; font-weight:600; color:#0f172a; margin-top:4px;">@qa.Question</div>
+                <div style="margin-top:7px; background:#f0fdfa; border-left:3px solid #0f766e; padding:8px 11px; border-radius:0 8px 8px 0; font-size:13px; color:#134e4a;">
+                    <strong>NovaTech Care:</strong> @qa.Answer
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+@if (Model.SanPhamLienQuan.Count > 0)
+{
+    <section class="card">
+        <div class="card-header"><h3>Sản phẩm tương tự cùng ngành hàng</h3></div>
+        <div class="product-grid">
+            @foreach (var item in Model.SanPhamLienQuan)
+            {
+                @await Html.PartialAsync("_ProductCard", (item, new ProductCardMeta(), (int?)null, (int?)null))
+            }
+        </div>
+    </section>
+}
+
+<div id="pdpStickyBar" class="pdp-sticky-bar">
+    <div class="sticky-inner">
+        <div style="display:flex; align-items:center; gap:10px;">
+            <img src="@sp.HinhAnh" alt="@sp.TenSP" style="width:40px; height:40px; object-fit:contain; border:1px solid #e2e8f0; border-radius:6px; padding:2px;" />
+            <div>
+                <strong style="font-size:14px; color:#0b132b;">@sp.TenSP</strong>
+                <div style="font-size:12px; color:#64748b;">Bảo hành @sp.BaoHanhThang tháng • Chính hãng VN/A</div>
+            </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px;">
+            <strong data-pdp-price style="font-size:19px; color:#dc2626;">@VietnameseHelper.FormatMoney(sp.DonGia)</strong>
+            <form asp-controller="GioHang" asp-action="Them" method="post" style="margin:0;">
+                <input type="hidden" name="maSP" value="@sp.MaSP" />
+                <input type="hidden" name="soLuong" value="1" />
+                <button type="submit" name="muaNgay" value="true" class="btn-buy-now" style="padding:8px 18px;" @(sp.SoLuongTon <= 0 ? "disabled" : "")>
+                    Mua ngay
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="specModal" class="nt-modal">
+    <div class="nt-modal-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:10px; margin-bottom:14px;">
+            <h3 style="margin:0;">Thông số kỹ thuật đầy đủ — @sp.TenSP</h3>
+            <button type="button" class="btn btn-outline btn-sm" data-close-modal>Đóng ×</button>
+        </div>
+        @foreach (var grp in m.SpecGroups)
+        {
+            <h4 style="margin:12px 0 6px; color:#1d4ed8; font-size:14px;">@grp.GroupTitle</h4>
+            <table class="data-table" style="margin-bottom:10px;">
+                <tbody>
+                    @foreach (var r in grp.Rows)
+                    {
+                        <tr>
+                            <td style="width:40%; color:#64748b;">@r.Key</td>
+                            <td style="font-weight:600;">@r.Value</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>
+
+<div id="installmentModal" class="nt-modal">
+    <div class="nt-modal-card" style="max-width:520px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:10px; margin-bottom:14px;">
+            <h3 style="margin:0;">Bảng tính Trả góp 0% Lãi suất</h3>
+            <button type="button" class="btn btn-outline btn-sm" data-close-modal>Đóng ×</button>
+        </div>
+        <p style="font-size:13.5px; color:#475569; margin-top:0;">Giá sản phẩm đang chọn: <strong data-pdp-price style="color:#dc2626;">@VietnameseHelper.FormatMoney(sp.DonGia)</strong> (Trả trước 0đ qua thẻ tín dụng)</p>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Kỳ hạn</th>
+                    <th>Lãi suất</th>
+                    <th class="num">Góp mỗi tháng</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>6 tháng</strong></td>
+                    <td><span class="badge badge-green">0%</span></td>
+                    <td id="instMonth6" class="num" style="font-weight:700;">@VietnameseHelper.FormatMoney(Math.Round(sp.DonGia / 6m, 0))/tháng</td>
+                </tr>
+                <tr>
+                    <td><strong>9 tháng</strong></td>
+                    <td><span class="badge badge-green">0%</span></td>
+                    <td id="instMonth9" class="num" style="font-weight:700;">@VietnameseHelper.FormatMoney(Math.Round(sp.DonGia / 9m, 0))/tháng</td>
+                </tr>
+                <tr>
+                    <td><strong>12 tháng</strong></td>
+                    <td><span class="badge badge-green">0%</span></td>
+                    <td id="instMonth12" class="num" style="font-weight:700;">@VietnameseHelper.FormatMoney(Math.Round(sp.DonGia / 12m, 0))/tháng</td>
+                </tr>
+            </tbody>
+        </table>
+        <div style="margin-top:14px; text-align:right;">
+            <button type="button" class="btn btn-primary" data-close-modal>Đã hiểu</button>
+        </div>
+    </div>
+</div>

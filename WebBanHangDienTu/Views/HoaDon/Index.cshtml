@@ -1,0 +1,254 @@
+@model HoaDonAnalyticsViewModel
+@{
+    ViewData["Title"] = "Quản lý Hóa đơn & Phân tích LINQ to XML 5 tệp";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Hóa đơn &amp; Phân tích LINQ to XML Đa tệp (5 tệp XML)</h1>
+        <p>Join đồng thời <code>HoaDon.xml</code> + <code>CTHoaDon.xml</code> + <code>SanPham.xml</code> + <code>KhachHang.xml</code> + <code>NhanVien.xml</code> cùng 6 phép truy vấn LINQ &amp; kết xuất <code>XElement → HTML</code></p>
+    </div>
+    <div class="toolbar">
+        <form asp-action="XuatBaoCaoHtml" method="post" style="display:inline;">
+            <button type="submit" class="btn btn-teal">Xuất Báo cáo XElement → HTML</button>
+        </form>
+        @if (!string.IsNullOrEmpty(Model.ExportedHtmlUrl))
+        {
+            <a href="@Model.ExportedHtmlUrl" target="_blank" class="btn btn-primary">Mở báo cáo HTML vừa xuất ↗</a>
+        }
+        <a asp-controller="Xslt" asp-action="Index" asp-route-template="hoadon" class="btn btn-outline">Xem XSLT Hóa đơn</a>
+    </div>
+</div>
+
+<section class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-label">Tổng Doanh thu (LINQ Sum)</div>
+        <div class="kpi-value" style="color:#dc2626;">@VietnameseHelper.FormatMoney(Model.TongDoanhThu)</div>
+        <div class="kpi-sub">Không tính đơn đã hủy</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">Trung bình Đơn (LINQ Average)</div>
+        <div class="kpi-value">@VietnameseHelper.FormatMoney(Model.DonHangTrungBinh)</div>
+        <div class="kpi-sub">Giá trị giỏ hàng TB</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">Đơn hàng Cao nhất (LINQ Max)</div>
+        <div class="kpi-value" style="color:#0f766e;">@VietnameseHelper.FormatMoney(Model.DonHangCaoNhat)</div>
+        <div class="kpi-sub">Đơn thấp nhất (Min): @VietnameseHelper.FormatMoney(Model.DonHangThapNhat)</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">Hãng SX (LINQ Distinct)</div>
+        <div class="kpi-value">@Model.CacHangSXDistinct.Count hãng</div>
+        <div class="kpi-sub">@string.Join(", ", Model.CacHangSXDistinct)</div>
+    </div>
+</section>
+
+<div class="grid-2">
+    <section class="card">
+        <div class="card-header">
+            <h3>Doanh thu theo Danh mục (LINQ <code>GroupBy</code> + <code>Join</code>)</h3>
+        </div>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr><th>Mã DM</th><th>Tên danh mục</th><th class="num">SL bán</th><th class="num">Doanh thu</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var d in Model.DoanhThuTheoDanhMuc)
+                    {
+                        <tr>
+                            <td class="mono">@d.MaDM</td>
+                            <td><strong>@d.TenDM</strong> (@d.SoSanPham SP)</td>
+                            <td class="num">@d.TongSoLuongBan</td>
+                            <td class="num" style="font-weight:700; color:#dc2626;">@VietnameseHelper.FormatMoney(d.DoanhThu)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="card-header">
+            <h3>Top Khách hàng Chi tiêu (LINQ <code>GroupBy</code> + <code>OrderByDescending</code>)</h3>
+        </div>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr><th>Khách hàng</th><th>Hạng</th><th class="num">Số HĐ</th><th class="num">Tổng chi tiêu</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var kh in Model.TopKhachHang.Take(6))
+                    {
+                        <tr>
+                            <td><strong>@kh.TenKH</strong> <span class="mono" style="font-size:12px;">(@kh.MaKH)</span></td>
+                            <td><span class="badge badge-blue">@kh.HangThanhVien</span></td>
+                            <td class="num">@kh.SoHoaDon</td>
+                            <td class="num" style="font-weight:700; color:#0f766e;">@VietnameseHelper.FormatMoney(kh.TongChiTieu)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<section class="card">
+    <div class="card-header">
+        <div>
+            <h3>Lập Hóa đơn bán hàng mới tại Quầy (Cập nhật <code>HoaDon.xml</code>, <code>CTHoaDon.xml</code> &amp; trừ tồn kho)</h3>
+        </div>
+    </div>
+    <form asp-action="TaoMoi" method="post">
+        <div class="form-grid" style="margin-bottom:10px;">
+            <div class="form-group">
+                <label>Khách hàng</label>
+                <select name="maKH" class="form-control">
+                    @foreach (var k in Model.KhachHangs)
+                    {
+                        <option value="@k.MaKH">@k.MaKH — @k.HoTen (@k.HangThanhVien)</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Nhân viên lập phiếu</label>
+                <select name="maNV" class="form-control">
+                    @foreach (var n in Model.NhanViens)
+                    {
+                        <option value="@n.MaNV">@n.MaNV — @n.HoTen</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Phương thức thanh toán</label>
+                <select name="phuongThucTT" class="form-control">
+                    <option value="Chuyển khoản">Chuyển khoản</option>
+                    <option value="Tiền mặt">Tiền mặt</option>
+                    <option value="Thẻ tín dụng">Thẻ tín dụng</option>
+                    <option value="Ví MoMo">Ví MoMo</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Địa chỉ giao / Ghi chú</label>
+                <input type="text" name="diaChiGiao" class="form-control" maxlength="250" value="Mua trực tiếp tại Showroom Đà Nẵng" />
+            </div>
+        </div>
+
+        <div id="orderLinesContainer">
+            <div class="order-line-row">
+                <select name="maSPs" class="form-control">
+                    @foreach (var s in Model.SanPhams)
+                    {
+                        <option value="@s.MaSP">@s.MaSP — @s.TenSP (@VietnameseHelper.FormatMoney(s.DonGia) • Tồn: @s.SoLuongTon)</option>
+                    }
+                </select>
+                <input type="number" name="soLuongs" value="1" min="1" class="form-control" required />
+                <button type="button" class="btn btn-outline btn-sm" data-remove-order-line title="Xóa dòng">×</button>
+            </div>
+        </div>
+
+        <template id="orderLineTemplate">
+            <div class="order-line-row">
+                <select name="maSPs" class="form-control">
+                    @foreach (var s in Model.SanPhams)
+                    {
+                        <option value="@s.MaSP">@s.MaSP — @s.TenSP (@VietnameseHelper.FormatMoney(s.DonGia) • Tồn: @s.SoLuongTon)</option>
+                    }
+                </select>
+                <input type="number" name="soLuongs" value="1" min="1" class="form-control" required />
+                <button type="button" class="btn btn-outline btn-sm" data-remove-order-line title="Xóa dòng">×</button>
+            </div>
+        </template>
+
+        <div class="toolbar">
+            <button type="button" id="btnAddOrderLine" class="btn btn-outline btn-sm">+ Thêm dòng sản phẩm</button>
+            <input type="text" name="ghiChu" class="form-control" maxlength="300" style="max-width:300px;" placeholder="Ghi chú hóa đơn..." />
+            <button type="submit" class="btn btn-primary">Lưu Hóa đơn mới</button>
+        </div>
+    </form>
+</section>
+
+<section class="card">
+    <div class="card-header">
+        <div>
+            <h3>Danh sách Hóa đơn chi tiết (Join 5 tệp XML — @Model.DanhSachHoaDon.Count hóa đơn)</h3>
+            <p>Lọc bằng LINQ <code>Where</code> theo trạng thái, khách hàng hoặc từ khóa sản phẩm</p>
+        </div>
+    </div>
+
+    <form method="get" class="toolbar" style="margin-bottom:14px;">
+        <input type="text" name="tuKhoa" value="@Model.FilterTuKhoa" class="form-control" style="max-width:230px;" placeholder="Mã HĐ, tên KH, tên SP..." />
+        <select name="trangThai" class="form-control" style="max-width:180px;">
+            <option value="">Tất cả trạng thái</option>
+            @foreach (var st in new[] { "Chờ xác nhận", "Đang giao", "Hoàn thành", "Đã hủy" })
+            {
+                if (Model.FilterTrangThai == st) { <option value="@st" selected>@st</option> } else { <option value="@st">@st</option> }
+            }
+        </select>
+        <select name="maKH" class="form-control" style="max-width:220px;">
+            <option value="">Tất cả khách hàng</option>
+            @foreach (var k in Model.KhachHangs)
+            {
+                if (Model.FilterMaKH == k.MaKH) { <option value="@k.MaKH" selected>@k.MaKH — @k.HoTen</option> } else { <option value="@k.MaKH">@k.MaKH — @k.HoTen</option> }
+            }
+        </select>
+        <button type="submit" class="btn btn-primary btn-sm">Lọc LINQ</button>
+        <a asp-action="Index" class="btn btn-outline btn-sm">Đặt lại</a>
+    </form>
+
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Mã HĐ &amp; Ngày</th>
+                    <th>Khách hàng &amp; Nhân viên</th>
+                    <th>Chi tiết Mặt hàng (CTHoaDon + SanPham)</th>
+                    <th class="num">Tổng tiền</th>
+                    <th>Trạng thái &amp; Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var hd in Model.DanhSachHoaDon)
+                {
+                    <tr>
+                        <td>
+                            <div class="mono">@hd.MaHD</div>
+                            <div style="font-size:12px; color:#64748b;">@hd.NgayLap</div>
+                            <div style="font-size:11.5px; color:#64748b;">@hd.PhuongThucTT</div>
+                        </td>
+                        <td>
+                            <strong>@hd.TenKH</strong> <span class="badge badge-slate">@hd.HangKH</span>
+                            <div style="font-size:12px; color:#475569;">NV: @hd.TenNV (@hd.MaNV)</div>
+                            <div style="font-size:11.5px; color:#64748b;">@hd.DiaChiGiao</div>
+                        </td>
+                        <td>
+                            <ul style="margin:0; padding-left:16px; font-size:12.5px;">
+                                @foreach (var ct in hd.ChiTiets)
+                                {
+                                    <li><strong>@ct.TenSP</strong> × @ct.SoLuong = @VietnameseHelper.FormatMoney(ct.ThanhTien)</li>
+                                }
+                            </ul>
+                        </td>
+                        <td class="num" style="font-weight:800; color:#dc2626;">@VietnameseHelper.FormatMoney(hd.TongTien)</td>
+                        <td>
+                            <form asp-action="CapNhatTrangThai" method="post" style="display:flex; gap:4px; margin-bottom:6px;">
+                                <input type="hidden" name="maHD" value="@hd.MaHD" />
+                                <select name="trangThai" class="form-control" style="padding:4px 6px; font-size:12px;">
+                                    @foreach (var st in new[] { "Chờ xác nhận", "Đang giao", "Hoàn thành", "Đã hủy" })
+                                    {
+                                        if (hd.TrangThai == st) { <option value="@st" selected>@st</option> } else { <option value="@st">@st</option> }
+                                    }
+                                </select>
+                                <button type="submit" class="btn btn-outline btn-sm">Lưu</button>
+                            </form>
+                            <form asp-action="Xoa" method="post" onsubmit="return confirm('Xóa hóa đơn @hd.MaHD cùng chi tiết?');">
+                                <input type="hidden" name="maHD" value="@hd.MaHD" />
+                                <button type="submit" class="btn btn-danger btn-sm">Xóa HĐ</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

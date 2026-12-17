@@ -1,0 +1,136 @@
+@model XsltBrowserViewModel
+@{
+    ViewData["Title"] = "Hiển thị & Tìm kiếm Trình duyệt bằng XSLT 1.0";
+    var key = Model.TemplateKey;
+    bool isStaff = User.Identity.IsAuthenticated && (User.IsInRole("Admin") || User.IsInRole("NhanVien"));
+}
+
+<div class="page-header">
+    <div>
+        <h1>Hiển thị &amp; Tìm kiếm Trình duyệt bằng XSLT 1.0 (<code>XslCompiledTransform</code>)</h1>
+        <p>Truyền tham số động <code>&lt;xsl:param&gt;</code> qua <code>XsltArgumentList</code> biến đổi trực tiếp 5 mẫu XSLT sang HTML chuẩn in ấn</p>
+    </div>
+    <div class="toolbar">
+        <a asp-action="Raw"
+           asp-route-template="@Model.TemplateKey"
+           asp-route-tuKhoa="@Model.TuKhoa"
+           asp-route-maDM="@Model.MaDM"
+           asp-route-giaMax="@Model.GiaMax"
+           asp-route-trangThai="@Model.TrangThai"
+           asp-route-maHD="@Model.MaHD"
+           asp-route-gioiTinh="@Model.GioiTinh"
+           asp-route-nguon="@Model.Nguon"
+           target="_blank"
+           class="btn btn-outline">Mở trang XSLT độc lập / In ấn ↗</a>
+
+        @if (isStaff)
+        {
+            <form asp-action="XuatHtml" method="post" style="display:inline;">
+                <input type="hidden" name="template" value="@Model.TemplateKey" />
+                <input type="hidden" name="tuKhoa" value="@Model.TuKhoa" />
+                <input type="hidden" name="maDM" value="@Model.MaDM" />
+                <input type="hidden" name="giaMax" value="@Model.GiaMax" />
+                <input type="hidden" name="trangThai" value="@Model.TrangThai" />
+                <input type="hidden" name="maHD" value="@Model.MaHD" />
+                <input type="hidden" name="gioiTinh" value="@Model.GioiTinh" />
+                <input type="hidden" name="nguon" value="@Model.Nguon" />
+                <button type="submit" class="btn btn-teal">Lưu tệp HTML vào exports/</button>
+            </form>
+        }
+        @if (!string.IsNullOrEmpty(Model.ExportedHtmlUrl))
+        {
+            <a href="@Model.ExportedHtmlUrl" target="_blank" class="btn btn-primary">Mở tệp HTML đã lưu ↗</a>
+        }
+        @if (!string.IsNullOrEmpty(Model.ExportedXmlUrl))
+        {
+            <a href="@Model.ExportedXmlUrl" target="_blank" class="btn btn-outline">Tệp nguồn XML ↗</a>
+        }
+    </div>
+</div>
+
+<div class="tabs">
+    <a asp-action="Index" asp-route-template="sanpham" class="tab-link @(key == "sanpham" ? "active" : "")">1. SanPham.xslt</a>
+    <a asp-action="Index" asp-route-template="hoadon" class="tab-link @(key == "hoadon" ? "active" : "")">2. HoaDon.xslt</a>
+    <a asp-action="Index" asp-route-template="cthoadon" class="tab-link @(key == "cthoadon" ? "active" : "")">3. CTHoaDon.xslt</a>
+    <a asp-action="Index" asp-route-template="nhanvien" class="tab-link @(key == "nhanvien" ? "active" : "")">4. NhanVien.xslt</a>
+    <a asp-action="Index" asp-route-template="baocaodoanhthu" class="tab-link @(key == "baocaodoanhthu" ? "active" : "")">5. BaoCaoDoanhThu.xslt (1–N)</a>
+</div>
+
+<section class="card">
+    <form method="get" asp-action="Index" class="toolbar">
+        <input type="hidden" name="template" value="@key" />
+
+        @if (key == "sanpham")
+        {
+            <input type="text" name="tuKhoa" value="@Model.TuKhoa" class="form-control" style="max-width:240px;" placeholder="Từ khóa (asus, rtx, sony)..." />
+            <select name="maDM" class="form-control" style="max-width:220px;">
+                <option value="">Param maDM: Tất cả</option>
+                @foreach (var dm in Model.DanhMucs)
+                {
+                    if (string.Equals(Model.MaDM, dm.MaDM, System.StringComparison.OrdinalIgnoreCase)) { <option value="@dm.MaDM" selected>@dm.MaDM — @dm.TenDM</option> } else { <option value="@dm.MaDM">@dm.MaDM — @dm.TenDM</option> }
+                }
+            </select>
+            <input type="number" name="giaMax" min="0" step="1" value="@(Model.GiaMax > 0 ? Math.Round(Model.GiaMax, 0, System.MidpointRounding.AwayFromZero).ToString("0", System.Globalization.CultureInfo.InvariantCulture) : "")" class="form-control" style="max-width:200px;" placeholder="Giá tối đa (15000000)" />
+            <button type="submit" class="btn btn-primary">Tìm kiếm XSLT</button>
+            <a asp-action="Index" asp-route-template="sanpham" class="btn btn-outline">Đặt lại</a>
+        }
+        else if (key == "hoadon")
+        {
+            <input type="text" name="tuKhoa" value="@Model.TuKhoa" class="form-control" style="max-width:260px;" placeholder="Param tuKhoa (Mã HĐ, Mã KH, Địa chỉ)..." />
+            <select name="trangThai" class="form-control" style="max-width:210px;">
+                <option value="">Param trangThai: Tất cả</option>
+                @foreach (var st in new[] { "Chờ xác nhận", "Đang giao", "Hoàn thành", "Đã hủy" })
+                {
+                    if (string.Equals(Model.TrangThai, st, System.StringComparison.OrdinalIgnoreCase)) { <option value="@st" selected>@st</option> } else { <option value="@st">@st</option> }
+                }
+            </select>
+            <button type="submit" class="btn btn-primary">Lọc XSLT</button>
+            <a asp-action="Index" asp-route-template="hoadon" class="btn btn-outline">Đặt lại</a>
+        }
+        else if (key == "cthoadon")
+        {
+            <select name="maHD" class="form-control" style="max-width:260px;">
+                <option value="">Param maHD: Tất cả hóa đơn</option>
+                @foreach (var hd in Model.HoaDons)
+                {
+                    if (string.Equals(Model.MaHD, hd.MaHD, System.StringComparison.OrdinalIgnoreCase)) { <option value="@hd.MaHD" selected>@hd.MaHD (@hd.NgayLap — @hd.TrangThai)</option> } else { <option value="@hd.MaHD">@hd.MaHD (@hd.NgayLap — @hd.TrangThai)</option> }
+                }
+            </select>
+            <button type="submit" class="btn btn-primary">Lọc Chi tiết XSLT</button>
+        }
+        else if (key == "nhanvien")
+        {
+            <input type="text" name="tuKhoa" value="@Model.TuKhoa" class="form-control" style="max-width:260px;" placeholder="Param tuKhoa (Họ tên, Chức vụ, Mã NV)..." />
+            <select name="gioiTinh" class="form-control" style="max-width:180px;">
+                <option value="">Param gioiTinh: Tất cả</option>
+                @foreach (var gt in new[] { "Nam", "Nữ", "Khác" })
+                {
+                    if (string.Equals(Model.GioiTinh, gt, System.StringComparison.OrdinalIgnoreCase)) { <option value="@gt" selected>@gt</option> } else { <option value="@gt">@gt</option> }
+                }
+            </select>
+            <button type="submit" class="btn btn-primary">Lọc Nhân viên XSLT</button>
+        }
+        else
+        {
+            <div style="font-size:13.5px; color:#334155;">
+                Báo cáo quan hệ 1–N <strong>DanhMuc → SanPham &amp; DoanhThu</strong> biến đổi qua <code>Templates/BaoCaoDoanhThu.xslt</code>.
+            </div>
+            <select name="nguon" class="form-control" style="max-width:240px;" onchange="this.form.submit()">
+                @if (Model.Nguon == "sql")
+                {
+                    <option value="xml">Nguồn: Kho XML hiện hành</option>
+                    <option value="sql" selected>Nguồn: SQL Server trực tiếp</option>
+                }
+                else
+                {
+                    <option value="xml" selected>Nguồn: Kho XML hiện hành</option>
+                    <option value="sql">Nguồn: SQL Server trực tiếp</option>
+                }
+            </select>
+        }
+    </form>
+</section>
+
+<div class="xslt-frame">
+    <iframe title="Kết quả biến đổi XSLT" sandbox="allow-same-origin" srcdoc="@Model.RenderedHtml"></iframe>
+</div>

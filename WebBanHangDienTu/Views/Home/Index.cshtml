@@ -1,0 +1,352 @@
+@model StorefrontViewModel
+@{
+    ViewData["Title"] = "Cửa hàng Điện tử Chính hãng";
+}
+
+<section class="hero-3col">
+    <aside class="cat-sidebar">
+        <a asp-action="Index" asp-route-maDM="DM02" class="cat-side-link">
+            <span>📱 Điện thoại 5G</span><span class="cat-side-arrow">›</span>
+        </a>
+        <a asp-action="Index" asp-route-maDM="DM01" class="cat-side-link">
+            <span>💻 Laptop &amp; MacBook</span><span class="cat-side-arrow">›</span>
+        </a>
+        <a asp-action="Index" asp-route-maDM="DM03" class="cat-side-link">
+            <span>🖥️ Màn hình Đồ họa 2K</span><span class="cat-side-arrow">›</span>
+        </a>
+        <a asp-action="Index" asp-route-maDM="DM04" class="cat-side-link">
+            <span>🎧 Tai nghe &amp; Âm thanh</span><span class="cat-side-arrow">›</span>
+        </a>
+        <a asp-action="Index" asp-route-maDM="DM05" class="cat-side-link">
+            <span>🎮 Card RTX &amp; SSD NVMe</span><span class="cat-side-arrow">›</span>
+        </a>
+        <a asp-action="Index" asp-route-maDM="DM06" class="cat-side-link">
+            <span>⌨️ Bàn phím &amp; Chuột Pro</span><span class="cat-side-arrow">›</span>
+        </a>
+        <a asp-action="Index" asp-route-khoangGia="duoi5" class="cat-side-link">
+            <span>🔥 Phụ kiện dưới 5 triệu</span><span class="cat-side-arrow">›</span>
+        </a>
+        <a asp-controller="TraCuuDonHang" asp-action="Index" class="cat-side-link">
+            <span>📦 Tra cứu đơn hàng</span><span class="cat-side-arrow">›</span>
+        </a>
+        <a asp-controller="SoSanh" asp-action="Index" class="cat-side-link">
+            <span>⇄ So sánh cấu hình</span><span class="cat-side-arrow">›</span>
+        </a>
+    </aside>
+
+    <div id="heroCarousel" class="hero-carousel">
+        <div class="hero-slide active">
+            <img src="~/images/banners/hero-flagship.jpg" alt="Smartphone Flagship 2026" class="hero-slide-bg" />
+            <div class="hero-slide-overlay">
+                <div class="hero-content">
+                    <span class="hero-kicker">Flagship 2026 • Trả góp 0%</span>
+                    <h1>iPhone 16 Pro Max &amp; Galaxy S25 Ultra</h1>
+                    <p>Thu cũ đổi mới trợ giá đến 2.000.000₫, tặng sạc nhanh chính hãng và bảo hành 1 đổi 1 trong 30 ngày.</p>
+                    <div class="hero-actions">
+                        <a asp-action="Index" asp-route-maDM="DM02" class="hero-cta-primary">Khám phá Smartphone →</a>
+                        <a asp-action="ChiTiet" asp-route-id="SP04" class="hero-cta-ghost">Xem iPhone 16 Pro Max</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-slide">
+            <img src="~/images/banners/hero-apple.jpg" alt="Hệ sinh thái Apple MacBook M3" class="hero-slide-bg" />
+            <div class="hero-slide-overlay">
+                <div class="hero-content">
+                    <span class="hero-kicker">Apple Ecosystem • Chip M3</span>
+                    <h2>MacBook Air M3 &amp; AirPods Pro 2</h2>
+                    <p>Thiết kế nhôm nguyên khối 1.24kg, thời lượng pin bền bỉ đến 18 giờ — giảm thêm 500.000₫ cho Sinh viên.</p>
+                    <div class="hero-actions">
+                        <a asp-action="ChiTiet" asp-route-id="SP02" class="hero-cta-primary">Mua MacBook Air M3 →</a>
+                        <a asp-action="Index" asp-route-maDM="DM01" class="hero-cta-ghost">Tất cả Laptop</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-slide">
+            <img src="~/images/banners/hero-gaming.jpg" alt="Gaming Workstation RTX 40 Series" class="hero-slide-bg" />
+            <div class="hero-slide-overlay">
+                <div class="hero-content">
+                    <span class="hero-kicker">Gaming &amp; Workstation RTX 40</span>
+                    <h2>Chiến game 2K &amp; Sáng tạo AI Đỉnh cao</h2>
+                    <p>Combo ASUS ROG Strix G16, card RTX 4070 SUPER cùng màn hình IPS 165Hz chuẩn màu sRGB — giảm đến 3.000.000₫.</p>
+                    <div class="hero-actions">
+                        <a asp-action="ChiTiet" asp-route-id="SP01" class="hero-cta-primary">Săn Deal ROG Strix →</a>
+                        <a asp-action="Index" asp-route-maDM="DM05" class="hero-cta-ghost">Linh kiện RTX Series</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button type="button" class="carousel-btn carousel-prev" aria-label="Banner trước">‹</button>
+        <button type="button" class="carousel-btn carousel-next" aria-label="Banner tiếp theo">›</button>
+
+        <div class="carousel-dots">
+            <button type="button" class="carousel-dot active" aria-label="Slide 1"></button>
+            <button type="button" class="carousel-dot" aria-label="Slide 2"></button>
+            <button type="button" class="carousel-dot" aria-label="Slide 3"></button>
+        </div>
+    </div>
+
+    <div class="hero-side-promos">
+        <a asp-action="ChiTiet" asp-route-id="SP01" class="promo-card">
+            <img src="~/images/products/sp01.png" alt="ASUS ROG Strix G16 RTX 4060" class="promo-thumb" />
+            <div>
+                <span class="promo-tag">GIẢM 3.000.000₫</span>
+                <div class="promo-title">ASUS ROG Strix G16</div>
+                <div class="promo-sub">Core i7 • RTX 4060 • 165Hz</div>
+                <div class="promo-price">32.990.000 đ</div>
+            </div>
+        </a>
+
+        <a asp-action="ChiTiet" asp-route-id="SP10" class="promo-card">
+            <img src="~/images/products/sp10.webp" alt="Sony WH-1000XM5" class="promo-thumb" />
+            <div>
+                <span class="promo-tag promo-tag-blue">BÁN CHẠY #1</span>
+                <div class="promo-title">Sony WH-1000XM5 ANC</div>
+                <div class="promo-sub">Chống ồn 8 Mic • Pin 30h</div>
+                <div class="promo-price">7.490.000 đ</div>
+            </div>
+        </a>
+
+        <a asp-controller="TaiKhoan" asp-action="DangNhap" class="member-banner" style="text-decoration:none;">
+            <div>
+                <strong>Ưu đãi Thành viên &amp; HSSV</strong>
+                <span>Giảm thêm đến 500.000₫ + Trả góp 0%</span>
+            </div>
+            <span style="font-size:18px;">→</span>
+        </a>
+    </div>
+</section>
+
+<section class="quick-cat-grid">
+    @foreach (var tile in Model.QuickCategories)
+    {
+        <a asp-action="Index" asp-route-maDM="@tile.MaDM" asp-route-tuKhoa="@tile.TuKhoa" class="quick-cat-tile">
+            <img src="@tile.ImageUrl" alt="@tile.Title" />
+            <div class="quick-cat-title">@tile.Title</div>
+            <div class="quick-cat-sub">@tile.SubLabel</div>
+        </a>
+    }
+</section>
+
+<section class="trust-strip">
+    <div class="trust-item">
+        <div class="trust-icon">✓</div>
+        <div>
+            <div class="trust-title">100% Chính hãng VN/A</div>
+            <div class="trust-sub">Nguyên seal, đầy đủ hóa đơn VAT</div>
+        </div>
+    </div>
+    <div class="trust-item">
+        <div class="trust-icon">⚡</div>
+        <div>
+            <div class="trust-title">Giao siêu tốc 2 Giờ</div>
+            <div class="trust-sub">Miễn phí nội thành &amp; toàn quốc</div>
+        </div>
+    </div>
+    <div class="trust-item">
+        <div class="trust-icon">★</div>
+        <div>
+            <div class="trust-title">Bảo hành đến 60 tháng</div>
+            <div class="trust-sub">1 đổi 1 trong 30 ngày đầu</div>
+        </div>
+    </div>
+    <div class="trust-item">
+        <div class="trust-icon">❖</div>
+        <div>
+            <div class="trust-title">Trả góp 0% Lãi suất</div>
+            <div class="trust-sub">Duyệt nhanh qua thẻ &amp; Ví điện tử</div>
+        </div>
+    </div>
+</section>
+
+@if (Model.ShowGroupedStorefront && Model.FlashDeals.Count > 0)
+{
+    <section class="flash-sale-box">
+        <div class="flash-header">
+            <div class="flash-title-wrap">
+                <h2>🔥 GIỜ VÀNG GIÁ SỐC</h2>
+                <div class="countdown-wrap">
+                    <span>Kết thúc sau:</span>
+                    <span id="fsHours" class="cd-box">08</span> :
+                    <span id="fsMins" class="cd-box">45</span> :
+                    <span id="fsSecs" class="cd-box">19</span>
+                </div>
+            </div>
+            <div class="flash-tabs">
+                <button type="button" class="flash-tab active" data-flash-tab="all">Deal Hot hôm nay</button>
+                <button type="button" class="flash-tab" data-flash-tab="gaming">Gaming &amp; PC</button>
+                <button type="button" class="flash-tab" data-flash-tab="mobile">Smartphone 5G</button>
+            </div>
+        </div>
+
+        <div class="flash-grid">
+            @for (int i = 0; i < Model.FlashDeals.Count; i++)
+            {
+                var deal = Model.FlashDeals[i];
+                var meta = Model.CardMetas.TryGetValue(deal.Product.MaSP, out var m) ? m : new ProductCardMeta();
+                <div data-flash-item="@deal.TabGroup" style="@(i >= 4 ? "display:none;" : "")">
+                    @await Html.PartialAsync("_ProductCard", (deal.Product, meta, (int?)deal.SoldCount, (int?)deal.QuotaCount))
+                </div>
+            }
+        </div>
+    </section>
+}
+
+<section class="card">
+    <div class="cat-strip">
+        <a asp-action="Index" class="cat-chip @(string.IsNullOrEmpty(Model.MaDM) && string.IsNullOrEmpty(Model.HangSX) ? "active" : "")">
+            Tất cả sản phẩm (@Model.TongSanPhamHeThong)
+        </a>
+        @foreach (var dm in Model.DanhMucs)
+        {
+            <a asp-action="Index"
+               asp-route-maDM="@dm.MaDM"
+               asp-route-tuKhoa="@Model.TuKhoa"
+               asp-route-khoangGia="@Model.KhoangGia"
+               asp-route-sapXep="@Model.SapXep"
+               class="cat-chip @(string.Equals(Model.MaDM, dm.MaDM, System.StringComparison.OrdinalIgnoreCase) ? "active" : "")">
+                @dm.TenDM
+            </a>
+        }
+    </div>
+
+    <form method="get" asp-action="Index" class="form-grid" style="align-items:end;">
+        <input type="hidden" name="maDM" value="@Model.MaDM" />
+        <input type="hidden" name="hangSX" value="@Model.HangSX" />
+        <div class="form-group" style="margin-bottom:0;">
+            <label>Từ khóa tìm kiếm</label>
+            <input type="text" name="tuKhoa" value="@Model.TuKhoa" class="form-control" placeholder="Nhập tên sản phẩm, thương hiệu, cấu hình..." />
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+            <label>Khoảng giá</label>
+            <select name="khoangGia" class="form-control">
+                <option value="">Tất cả mức giá</option>
+                @if (Model.KhoangGia == "duoi5") { <option value="duoi5" selected>Dưới 5 triệu</option> } else { <option value="duoi5">Dưới 5 triệu</option> }
+                @if (Model.KhoangGia == "5den15") { <option value="5den15" selected>Từ 5 – 15 triệu</option> } else { <option value="5den15">Từ 5 – 15 triệu</option> }
+                @if (Model.KhoangGia == "15den30") { <option value="15den30" selected>Từ 15 – 30 triệu</option> } else { <option value="15den30">Từ 15 – 30 triệu</option> }
+                @if (Model.KhoangGia == "tren30") { <option value="tren30" selected>Trên 30 triệu</option> } else { <option value="tren30">Trên 30 triệu</option> }
+            </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+            <label>Sắp xếp theo</label>
+            <select name="sapXep" class="form-control">
+                @if (Model.SapXep == "noibat") { <option value="noibat" selected>Nổi bật nhất</option> } else { <option value="noibat">Nổi bật nhất</option> }
+                @if (Model.SapXep == "gia-tang") { <option value="gia-tang" selected>Giá thấp → cao</option> } else { <option value="gia-tang">Giá thấp → cao</option> }
+                @if (Model.SapXep == "gia-giam") { <option value="gia-giam" selected>Giá cao → thấp</option> } else { <option value="gia-giam">Giá cao → thấp</option> }
+                @if (Model.SapXep == "ten-az") { <option value="ten-az" selected>Tên A → Z</option> } else { <option value="ten-az">Tên A → Z</option> }
+            </select>
+        </div>
+        <div class="toolbar">
+            <button type="submit" class="btn btn-primary">Lọc sản phẩm</button>
+            <a asp-action="Index" class="btn btn-outline">Đặt lại</a>
+        </div>
+    </form>
+</section>
+
+@if (Model.ShowGroupedStorefront && Model.CategorySections.Count > 0)
+{
+    @foreach (var sec in Model.CategorySections)
+    {
+        <section class="cat-section">
+            <div class="cat-section-head">
+                <div>
+                    <h2>@sec.Title</h2>
+                    <span style="font-size:12.5px; color:#64748b;">@sec.AccentBadge</span>
+                </div>
+                <div class="brand-chip-bar">
+                    @foreach (var b in sec.Brands)
+                    {
+                        <a asp-action="Index" asp-route-maDM="@sec.MaDM" asp-route-hangSX="@b" class="brand-chip">@b</a>
+                    }
+                    <a asp-action="Index" asp-route-maDM="@sec.MaDM" class="btn btn-outline btn-sm">Xem tất cả →</a>
+                </div>
+            </div>
+
+            <div class="product-grid">
+                @foreach (var sp in sec.Products)
+                {
+                    var meta = Model.CardMetas.TryGetValue(sp.MaSP, out var m) ? m : new ProductCardMeta();
+                    @await Html.PartialAsync("_ProductCard", (sp, meta, (int?)null, (int?)null))
+                }
+            </div>
+        </section>
+    }
+}
+else
+{
+    <div class="page-header" style="margin-bottom:14px;">
+        <div>
+            <h2 style="font-size:21px; margin:0; color:#0b132b;">
+                Kết quả tìm kiếm / Lọc (@Model.SanPhams.Count sản phẩm)
+                @if (!string.IsNullOrEmpty(Model.HangSX))
+                {
+                    <span class="badge badge-blue" style="margin-left:8px;">Hãng: @Model.HangSX</span>
+                }
+            </h2>
+        </div>
+        <div class="toolbar">
+            <a asp-action="Index" class="btn btn-outline btn-sm">← Quay lại Trang chủ</a>
+        </div>
+    </div>
+
+    @if (Model.SanPhams.Count == 0)
+    {
+        <div class="alert alert-warn">Không có sản phẩm nào phù hợp tiêu chí lọc hiện tại.</div>
+    }
+    else
+    {
+        <section class="product-grid">
+            @foreach (var sp in Model.SanPhams)
+            {
+                var meta = Model.CardMetas.TryGetValue(sp.MaSP, out var m) ? m : new ProductCardMeta();
+                @await Html.PartialAsync("_ProductCard", (sp, meta, (int?)null, (int?)null))
+            }
+        </section>
+    }
+}
+
+@if (Model.TinTucs.Count > 0)
+{
+    <section id="tech-news" class="card" style="margin-top:24px;">
+        <div class="card-header">
+            <div>
+                <h3>Tin tức Công nghệ &amp; Khuyến mãi</h3>
+                <p>Đánh giá phần cứng chuyên sâu, tư vấn chọn máy và ưu đãi tại NovaTech Store</p>
+            </div>
+            <a asp-controller="RssApi" asp-action="Index" class="btn btn-outline btn-sm">Xem thêm tin tức →</a>
+        </div>
+        <div class="grid-2">
+            @foreach (var tin in Model.TinTucs)
+            {
+                var loaiLabel = tin.Loai switch
+                {
+                    "KhuyenMai" => "Khuyến mãi",
+                    "SanPhamMoi" => "Sản phẩm mới",
+                    "TuVan" => "Tư vấn",
+                    "CongNghe" => "Công nghệ",
+                    _ => tin.Loai
+                };
+                var thumbUrl = Model.NewsThumbnails.TryGetValue(tin.MaTin, out var tUrl) ? tUrl : "/images/banners/hero-apple.jpg";
+                <article class="news-card">
+                    <a href="@tin.DuongDan">
+                        <img src="@thumbUrl" alt="@tin.TieuDe" class="news-thumb" />
+                    </a>
+                    <div style="min-width:0; flex:1;">
+                        <div style="display:flex; justify-content:space-between; font-size:11.5px; color:#64748b; margin-bottom:4px; gap:6px;">
+                            <span class="badge badge-blue">@loaiLabel</span>
+                            <span>@tin.TacGia</span>
+                        </div>
+                        <div style="font-weight:700; font-size:14.5px; margin-bottom:4px; line-height:1.35;">
+                            <a href="@tin.DuongDan">@tin.TieuDe</a>
+                        </div>
+                        <div style="font-size:12.5px; color:#475569; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">@tin.MoTa</div>
+                    </div>
+                </article>
+            }
+        </div>
+    </section>
+}

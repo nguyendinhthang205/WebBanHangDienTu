@@ -1,0 +1,63 @@
+@model LiveSearchResponse
+@{
+    ViewData["Title"] = "Tìm kiếm sản phẩm nhanh";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Tìm kiếm thông minh NovaTech Store</h1>
+        <p>Gõ tên thiết bị, thương hiệu hoặc thông số kỹ thuật (hỗ trợ tiếng Việt có dấu và không dấu) để xem gợi ý tức thời</p>
+    </div>
+</div>
+
+<section class="card">
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:10px;">
+        <input type="text" id="liveSearchInput" value="@Model.Query" class="form-control" style="flex:1; font-size:15.5px; padding:11px 14px;"
+               placeholder="Nhập tên thiết bị, hãng sản xuất hoặc cấu hình (laptop, rtx 4070, man hinh 2k, sony...)..." autofocus />
+    </div>
+
+    <div class="toolbar" style="margin-bottom:12px;">
+        <span style="font-size:12.5px; color:#64748b; font-weight:700;">Gợi ý tìm kiếm:</span>
+        <button type="button" class="btn btn-outline btn-sm" data-quick-search="man hinh">Màn hình</button>
+        <button type="button" class="btn btn-outline btn-sm" data-quick-search="dien thoai">Điện thoại</button>
+        <button type="button" class="btn btn-outline btn-sm" data-quick-search="chong on">Tai nghe chống ồn</button>
+        <button type="button" class="btn btn-outline btn-sm" data-quick-search="ban phim co">Bàn phím cơ</button>
+        <button type="button" class="btn btn-outline btn-sm" data-quick-search="rtx">Card RTX</button>
+        <button type="button" class="btn btn-outline btn-sm" data-quick-search="khuyen mai">Khuyến mãi</button>
+        <button type="button" class="btn btn-outline btn-sm" data-quick-search="">Hiện tất cả</button>
+    </div>
+
+    <div id="liveSearchStats" class="alert alert-info" style="margin-bottom:0;">
+        Tìm thấy <strong>@Model.TotalCount</strong> kết quả trong <strong>@Model.ElapsedMs ms</strong>
+        @if (!string.IsNullOrEmpty(Model.NormalizedQuery))
+        {
+            <span> • Từ khóa: <strong>@Model.NormalizedQuery</strong></span>
+        }
+    </div>
+</section>
+
+<section id="liveSearchResults">
+    @foreach (var item in Model.Items)
+    {
+        <div class="card" style="margin-bottom:10px; padding:13px 16px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+            <div style="display:flex; align-items:center; gap:12px; flex:1; min-width:220px;">
+                @if (!string.IsNullOrEmpty(item.ImageUrl))
+                {
+                    <img src="@item.ImageUrl" alt="@item.Title" style="width:52px; height:52px; object-fit:contain; border:1px solid #e2e8f0; border-radius:8px; padding:3px; background:#fff; flex-shrink:0;" />
+                }
+                <div style="min-width:0;">
+                    <span class="badge @(item.Type == "Sản phẩm" ? "badge-blue" : item.Type == "Danh mục" ? "badge-green" : "badge-yellow")">@item.Type</span>
+                    <span class="mono" style="margin-left:6px;">@item.Code</span>
+                    <div style="font-size:15.5px; font-weight:700; margin-top:4px;">
+                        <a href="@item.Url">@Html.Raw(item.HighlightedTitle)</a>
+                    </div>
+                    <div style="font-size:12.5px; color:#64748b; margin-top:2px;">@item.Subtitle</div>
+                </div>
+            </div>
+            <div style="text-align:right;">
+                <div style="font-weight:800; color:#dc2626; font-size:14.5px;">@item.PriceText</div>
+                <a href="@item.Url" class="btn btn-outline btn-sm" style="margin-top:6px;">Xem chi tiết →</a>
+            </div>
+        </div>
+    }
+</section>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachSanPham>
+  <SanPham MaSP="SP01" MaDM="DM01" NoiBat="true">
+    <TenSP>ASUS ROG Strix G16 RTX 4060 (Bản 2026 Nâng cấp)</TenSP>
+    <HangSX>ASUS</HangSX>
+    <DonGia>31990000</DonGia>
+    <GiaGoc>35990000</GiaGoc>
+    <SoLuongTon>18</SoLuongTon>
+    <BaoHanhThang>24</BaoHanhThang>
+    <ThongSoKyThuat>Intel Core i7-13650HX | RAM 32GB DDR5 | SSD 1TB NVMe | RTX 4060 8GB | 16" FHD+ 165Hz</ThongSoKyThuat>
+    <MoTa>Phiên bản nâng cấp RAM 32GB DDR5, SSD 1TB NVMe siêu tốc cùng ưu đãi đặc biệt trong tháng.</MoTa>
+    <HinhAnh>/images/products/sp01.png</HinhAnh>
+    <DanhSachDanhGia />
+  </SanPham>
+  <SanPham MaSP="SP17" MaDM="DM05" NoiBat="true">
+    <TenSP>CPU AMD Ryzen 7 9800X3D 8 Nhân 16 Luồng</TenSP>
+    <HangSX>AMD</HangSX>
+    <DonGia>13490000</DonGia>
+    <GiaGoc>14290000</GiaGoc>
+    <SoLuongTon>12</SoLuongTon>
+    <BaoHanhThang>36</BaoHanhThang>
+    <ThongSoKyThuat>Socket AM5 | 8 Cores / 16 Threads | 96MB L3 3D V-Cache | Xung nhịp tối đa 5.2GHz</ThongSoKyThuat>
+    <MoTa>Bộ vi xử lý chơi game hàng đầu thế giới với công nghệ 3D V-Cache thế hệ thứ 2 mát mẻ và siêu mạnh.</MoTa>
+    <HinhAnh>/images/products/sp17.webp</HinhAnh>
+    <DanhSachDanhGia />
+  </SanPham>
+  <SanPham MaSP="SP18" MaDM="DM06" NoiBat="false">
+    <TenSP>Sạc dự phòng Anker Prime 20000mAh 200W</TenSP>
+    <HangSX>Anker</HangSX>
+    <DonGia>3190000</DonGia>
+    <GiaGoc>3690000</GiaGoc>
+    <SoLuongTon>24</SoLuongTon>
+    <BaoHanhThang>18</BaoHanhThang>
+    <ThongSoKyThuat>20.000mAh | Tổng công suất 200W | 2 cổng USB-C 100W + 1 USB-A | Màn hình OLED hiển thị công suất</ThongSoKyThuat>
+    <MoTa>Sạc nhanh đồng thời 2 chiếc laptop công suất cao, thiết kế nhỏ gọn đạt chuẩn mang lên máy bay.</MoTa>
+    <HinhAnh>/images/products/sp18.webp</HinhAnh>
+    <DanhSachDanhGia />
+  </SanPham>
+</DanhSachSanPham>

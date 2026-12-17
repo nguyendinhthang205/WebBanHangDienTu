@@ -1,0 +1,255 @@
+@using System.Text.Json
+@using Microsoft.AspNetCore.Http
+@{
+    var ctrl = (ViewContext.RouteData.Values["controller"]?.ToString() ?? "").ToLowerInvariant();
+    var isStaff = User.Identity.IsAuthenticated && (User.IsInRole("Admin") || User.IsInRole("NhanVien"));
+    var fullName = User.FindFirst("FullName")?.Value ?? User.Identity.Name;
+    var roleName = User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value ?? "";
+
+    int cartCount = 0;
+    var cartJson = Context.Session.GetString(WebBanHangDienTu.Controllers.GioHangController.SessionCartKey);
+    if (!string.IsNullOrWhiteSpace(cartJson))
+    {
+        try
+        {
+            var items = JsonSerializer.Deserialize<System.Collections.Generic.List<CartItemModel>>(cartJson);
+            if (items != null)
+            {
+                foreach (var it in items) cartCount += it.SoLuong;
+            }
+        }
+        catch { }
+    }
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@(ViewData["Title"] ?? "Trang chủ") — NovaTech Store</title>
+    <link rel="icon" type="image/svg+xml" href="~/images/logo-novatech.svg" />
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="alternate" type="application/rss+xml" title="NovaTech Store RSS 2.0" href="/rss.xml" />
+</head>
+<body>
+    <div class="utility-bar">
+        <div class="utility-bar-inner">
+            <div>
+                <strong>Chính hãng VN/A</strong> • Giao siêu tốc 2H miễn phí • Thu cũ đổi mới trợ giá đến 2.5 triệu
+            </div>
+            <div class="utility-links">
+                <a asp-controller="TraCuuDonHang" asp-action="Index">Tra cứu đơn hàng</a>
+                <a asp-controller="SoSanh" asp-action="Index">So sánh sản phẩm</a>
+                <a href="/#tech-news">Tin công nghệ</a>
+                <span>Hotline: <strong style="color:#fff;">1900 6868</strong></span>
+            </div>
+        </div>
+    </div>
+
+    <header class="topbar">
+        <div class="topbar-wrap">
+            <div class="topbar-inner">
+                <a asp-controller="Home" asp-action="Index" class="brand">
+                    <img src="~/images/logo-novatech.svg" alt="NovaTech Store" class="brand-svg" />
+                    <span class="brand-name">
+                        <span>NovaTech</span>
+                        <small>Điện máy &amp; Công nghệ</small>
+                    </span>
+                </a>
+
+                <button type="button" id="megaMenuBtn" class="mega-btn">☰ Danh mục</button>
+
+                <select id="provinceSelect" class="province-picker" aria-label="Khu vực giao hàng">
+                    <option value="Đà Nẵng">📍 Đà Nẵng</option>
+                    <option value="TP.HCM">📍 TP.HCM</option>
+                    <option value="Hà Nội">📍 Hà Nội</option>
+                </select>
+
+                <div class="header-search">
+                    <form asp-controller="Home" asp-action="Index" method="get" class="header-search-form" autocomplete="off">
+                        <input type="text" id="headerSearchInput" name="tuKhoa" class="header-search-input"
+                               value="@Context.Request.Query["tuKhoa"]"
+                               placeholder="Bạn cần tìm gì hôm nay? (iPhone, Laptop, RTX...)" />
+                        <button type="submit" class="header-search-btn">Tìm</button>
+                    </form>
+                    <div id="headerSearchDropdown" class="header-search-dropdown"></div>
+                </div>
+
+                <nav class="nav-links">
+                    <a asp-controller="SoSanh" asp-action="Index" class="icon-pill" title="So sánh sản phẩm">
+                        ⇄ So sánh <span id="compareNavCount" class="cart-badge">0</span>
+                    </a>
+                    <div class="wishlist-wrap" style="position:relative;">
+                        <button type="button" id="wishlistToggleBtn" class="icon-pill" title="Sản phẩm yêu thích">
+                            ♡ <span id="wishlistCount" class="cart-badge">0</span>
+                        </button>
+                        <div id="wishlistDropdown" class="wishlist-dropdown"></div>
+                    </div>
+                    <a asp-controller="GioHang" asp-action="Index" class="cart-pill">
+                        Giỏ hàng <span class="cart-badge">@cartCount</span>
+                    </a>
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        if (isStaff)
+                        {
+                            <a asp-controller="Admin" asp-action="Index" class="nav-link @(ctrl == "admin" ? "active" : "")" style="background:#0f766e; color:#fff;">Quản trị</a>
+                        }
+                        <form asp-controller="TaiKhoan" asp-action="DangXuat" method="post" style="display:inline;">
+                            <button type="submit" class="nav-link" title="@fullName (@roleName)" style="background:none; border:1px solid rgba(255,255,255,.22); cursor:pointer;">
+                                @User.Identity.Name (@roleName) • Thoát
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a asp-controller="TaiKhoan" asp-action="DangNhap" class="nav-link @(ctrl == "taikhoan" ? "active" : "")" style="border:1px solid rgba(255,255,255,.25);">Đăng nhập</a>
+                    }
+                </nav>
+            </div>
+
+            <div id="megaMenuPanel" class="mega-panel">
+                <div class="mega-grid">
+                    <div class="mega-cat-box">
+                        <h4>💻 Laptop &amp; Máy tính xách tay</h4>
+                        <ul class="mega-links">
+                            <li><a asp-controller="Home" asp-action="Index" asp-route-maDM="DM01">Tất cả Laptop chính hãng</a></li>
+                            <li><a asp-controller="Home" asp-action="Index" asp-route-maDM="DM01" asp-route-hangSX="ASUS">Laptop Gaming ASUS ROG</a></li>
+                            <li><a asp-controller="Home" asp-action="Index" asp-route-maDM="DM01" asp-route-hangSX="Apple">MacBook Air M3 Series</a></li>
+                            <li><a asp-controller="Home" asp-action="Index" asp-route-maDM="DM01" asp-route-hangSX="Dell">Dell XPS Ultrabook Cao cấp</a></li>
+                        </ul>
+                    </div>
+                    <div class="mega-cat-box">
+                        <h4>📱 Điện thoại &amp; Màn hình Đồ họa</h4>
+                        <ul class="mega-links">
+                            <li><a asp-controller="Home" asp-action="Index" asp-route-maDM="DM02" asp-route-hangSX="Apple">iPhone 16 Pro Max Chính hãng VN/A</a></li>
+                            <li><a asp-controller="Home" asp-action="Index" asp-route-maDM="DM02" asp-route-hangSX="Samsung">Samsung Galaxy S25 Ultra 5G</a></li>
+                            <li><a asp-controller="Home" asp-action="Index" asp-route-maDM="DM02" asp-route-hangSX="Xiaomi">Xiaomi 14T Pro Leica</a></li>
+                            <li><a asp-controller="Home" asp-action="Index" asp-route-maDM="DM03">Màn hình 2K 165Hz &amp; Dell UltraSharp</a></li>
+                        </ul>
+                    </div>
+                    <div class="mega-cat-box">
+                        <h4>🎧 Âm thanh, Linh kiện &amp; Tiện ích</h4>
+                        <ul class="mega-links">
+                            <li><a asp-controller="Home" asp-action="Index" asp-route-maDM="DM04">Tai nghe Sony WH-1000XM5, AirPods Pro 2, Marshall</a></li>
+                            <li><a asp-controller="Home" asp-action="Index" asp-route-maDM="DM05">Card đồ họa RTX 4070 SUPER &amp; SSD 990 PRO</a></li>
+                            <li><a asp-controller="Home" asp-action="Index" asp-route-maDM="DM06">Bàn phím cơ Keychron &amp; Chuột MX Master 3S</a></li>
+                            <li><a asp-controller="TraCuuDonHang" asp-action="Index"><strong>→ Tra cứu đơn hàng trực tuyến</strong></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trending-strip">
+                <div class="trending-strip-inner">
+                    <span>Xu hướng tìm kiếm:</span>
+                    <a asp-controller="Home" asp-action="ChiTiet" asp-route-id="SP04" class="trend-chip">iPhone 16 Pro Max</a>
+                    <a asp-controller="Home" asp-action="ChiTiet" asp-route-id="SP05" class="trend-chip">Galaxy S25 Ultra</a>
+                    <a asp-controller="Home" asp-action="ChiTiet" asp-route-id="SP02" class="trend-chip">MacBook Air M3</a>
+                    <a asp-controller="Home" asp-action="ChiTiet" asp-route-id="SP01" class="trend-chip">ASUS ROG Strix G16</a>
+                    <a asp-controller="Home" asp-action="ChiTiet" asp-route-id="SP10" class="trend-chip">Sony WH-1000XM5</a>
+                    <a asp-controller="Home" asp-action="ChiTiet" asp-route-id="SP13" class="trend-chip">RTX 4070 SUPER</a>
+                    <a asp-controller="TimKiem" asp-action="Index" class="trend-chip">Tìm nâng cao →</a>
+                </div>
+            </div>
+        </div>
+
+        @if (isStaff)
+        {
+            <div class="admin-subnav">
+                <div class="admin-subnav-inner">
+                    <span class="admin-tag">Quản trị Hệ thống NovaTech</span>
+                    <div class="nav-links">
+                        <a asp-controller="Admin" asp-action="Index" class="nav-link @(ctrl == "admin" ? "active" : "")">Tổng quan</a>
+                        <a asp-controller="SanPhamAdmin" asp-action="Index" class="nav-link @(ctrl == "sanphamadmin" ? "active" : "")">Sản phẩm</a>
+                        <a asp-controller="QuanLyDuLieu" asp-action="Index" class="nav-link @(ctrl == "quanlydulieu" ? "active" : "")">Danh mục &amp; Nhân sự</a>
+                        <a asp-controller="HoaDon" asp-action="Index" class="nav-link @(ctrl == "hoadon" ? "active" : "")">Đơn hàng</a>
+                        <a asp-controller="SqlXml" asp-action="Index" class="nav-link @(ctrl == "sqlxml" ? "active" : "")">Đồng bộ SQL &amp; XML</a>
+                        <a asp-controller="Xslt" asp-action="Index" asp-route-template="baocaodoanhthu" class="nav-link @(ctrl == "xslt" ? "active" : "")">Báo cáo Doanh thu</a>
+                        <a asp-controller="CongNgheXml" asp-action="Index" class="nav-link @(ctrl == "congnghexml" ? "active" : "")">Kỹ thuật XML</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </header>
+
+    <main class="container">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">✓ @TempData["Success"]</div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-error">⚠ @TempData["Error"]</div>
+        }
+
+        @RenderBody()
+    </main>
+
+    <div id="compareTray" class="compare-tray">
+        <div class="sticky-inner">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <strong style="font-size:13px;">Đang chọn so sánh:</strong>
+                <div id="compareTrayItems" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+            </div>
+            <div class="toolbar">
+                <button type="button" id="compareTrayClear" class="btn btn-outline btn-sm">Xóa hết</button>
+                <a id="compareTrayGo" href="/SoSanh" class="btn btn-primary btn-sm">So sánh ngay →</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+                    <img src="~/images/logo-novatech.svg" alt="NovaTech" style="width:32px; height:32px; border-radius:8px;" />
+                    <strong style="font-size:16px; color:#fff;">NovaTech Store</strong>
+                </div>
+                <p>Chuỗi bán lẻ Laptop, Smartphone, Màn hình đồ họa và Linh kiện PC chính hãng tại Việt Nam.</p>
+                <p>Showroom Đà Nẵng: 48 Cao Thắng, Hải Châu • 305 Điện Biên Phủ, Thanh Khê</p>
+                <p>TP.HCM: 138 NTMK, Quận 3 • Hà Nội: 215 Xuân Thủy, Cầu Giấy</p>
+            </div>
+            <div class="footer-col">
+                <h4>Tổng đài hỗ trợ miễn phí</h4>
+                <p>Gọi mua hàng (08:00 – 21:30): <strong>1900 6868</strong></p>
+                <p>Kỹ thuật &amp; Bảo hành: <strong>1900 6869</strong></p>
+                <p>Góp ý &amp; Khiếu nại: <strong>1900 6870</strong></p>
+                <div class="pay-badges">
+                    <span class="pay-pill">VISA</span>
+                    <span class="pay-pill">Mastercard</span>
+                    <span class="pay-pill">VNPAY-QR</span>
+                    <span class="pay-pill">MoMo</span>
+                    <span class="pay-pill">Trả góp 0%</span>
+                    <span class="pay-pill">COD</span>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Chính sách &amp; Hỗ trợ</h4>
+                <ul class="footer-links">
+                    <li><a asp-controller="TraCuuDonHang" asp-action="Index">Tra cứu tình trạng đơn hàng</a></li>
+                    <li><a asp-controller="SoSanh" asp-action="Index">So sánh thông số sản phẩm</a></li>
+                    <li><a asp-controller="Home" asp-action="Index" asp-route-maDM="DM02">Thu cũ đổi mới — Trợ giá 2.5 triệu</a></li>
+                    <li><a asp-controller="TimKiem" asp-action="Index">Tìm kiếm sản phẩm nâng cao</a></li>
+                    <li><a asp-controller="TaiKhoan" asp-action="DangNhap">Tài khoản thành viên / Nhân viên</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Danh mục &amp; Cổng dữ liệu</h4>
+                <ul class="footer-links">
+                    <li><a asp-controller="Home" asp-action="Index" asp-route-maDM="DM01">Laptop &amp; Máy tính xách tay</a></li>
+                    <li><a asp-controller="Xslt" asp-action="Index">Bảng giá &amp; Tra cứu XSLT</a></li>
+                    <li><a href="/rss.xml" target="_blank">Kênh tin công nghệ RSS 2.0</a></li>
+                    <li><a asp-controller="RssApi" asp-action="Index">Cổng dữ liệu XML Web API</a></li>
+                    <li><a asp-controller="CongNgheXml" asp-action="Index">Tra cứu kỹ thuật DOM &amp; XPath</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="site-footer-bottom">
+            <div>© 2026 <strong>NovaTech Store</strong> — Thiết bị Điện tử Chính hãng • Đã xác thực hóa đơn VAT điện tử</div>
+            <div>SV: <strong>[Họ tên SV]</strong> • MSSV: <strong>[Mã SV]</strong> • Lớp: <strong>[Lớp]</strong> • GVHD: <strong>[GVHD]</strong></div>
+        </div>
+    </footer>
+
+    <script src="~/js/site.js"></script>
+</body>
+</html>

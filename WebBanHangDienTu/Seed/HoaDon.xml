@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachHoaDon>
+  <HoaDon MaHD="HD001" MaKH="KH01" MaNV="NV02" TrangThai="Hoàn thành">
+    <NgayLap>2026-03-05</NgayLap>
+    <PhuongThucTT>Chuyển khoản</PhuongThucTT>
+    <TongTien>37480000</TongTien>
+    <DiaChiGiao>48 Cao Thắng, Hải Châu, Đà Nẵng</DiaChiGiao>
+    <GhiChu>Giao giờ hành chính, xuất hóa đơn VAT</GhiChu>
+  </HoaDon>
+  <HoaDon MaHD="HD002" MaKH="KH02" MaNV="NV03" TrangThai="Hoàn thành">
+    <NgayLap>2026-03-08</NgayLap>
+    <PhuongThucTT>Thẻ tín dụng</PhuongThucTT>
+    <TongTien>38180000</TongTien>
+    <DiaChiGiao>125 Nguyễn Văn Linh, Hải Châu, Đà Nẵng</DiaChiGiao>
+    <GhiChu>Kiểm tra máy nguyên seal trước khi nhận</GhiChu>
+  </HoaDon>
+  <HoaDon MaHD="HD003" MaKH="KH03" MaNV="NV02" TrangThai="Hoàn thành">
+    <NgayLap>2026-03-11</NgayLap>
+    <PhuongThucTT>Tiền mặt</PhuongThucTT>
+    <TongTien>19960000</TongTien>
+    <DiaChiGiao>82 Tôn Đức Thắng, Liên Chiểu, Đà Nẵng</DiaChiGiao>
+    <GhiChu>Khách nhận trực tiếp tại showroom</GhiChu>
+  </HoaDon>
+  <HoaDon MaHD="HD004" MaKH="KH04" MaNV="NV04" TrangThai="Hoàn thành">
+    <NgayLap>2026-03-14</NgayLap>
+    <PhuongThucTT>Ví MoMo</PhuongThucTT>
+    <TongTien>36980000</TongTien>
+    <DiaChiGiao>210 Phan Châu Trinh, Hải Châu, Đà Nẵng</DiaChiGiao>
+    <GhiChu>Tặng kèm túi chống sốc MacBook</GhiChu>
+  </HoaDon>
+  <HoaDon MaHD="HD005" MaKH="KH05" MaNV="NV03" TrangThai="Đang giao">
+    <NgayLap>2026-03-17</NgayLap>
+    <PhuongThucTT>Chuyển khoản</PhuongThucTT>
+    <TongTien>34280000</TongTien>
+    <DiaChiGiao>19 Ngô Quyền, Sơn Trà, Đà Nẵng</DiaChiGiao>
+    <GhiChu>Gọi điện trước 30 phút</GhiChu>
+  </HoaDon>
+  <HoaDon MaHD="HD006" MaKH="KH06" MaNV="NV02" TrangThai="Đang giao">
+    <NgayLap>2026-03-19</NgayLap>
+    <PhuongThucTT>COD</PhuongThucTT>
+    <TongTien>27380000</TongTien>
+    <DiaChiGiao>64 Lê Duẩn, Thanh Khê, Đà Nẵng</DiaChiGiao>
+    <GhiChu>Đóng gói chống sốc kỹ cho màn hình</GhiChu>
+  </HoaDon>
+  <HoaDon MaHD="HD007" MaKH="KH07" MaNV="NV05" TrangThai="Chờ xác nhận">
+    <NgayLap>2026-03-21</NgayLap>
+    <PhuongThucTT>Chuyển khoản</PhuongThucTT>
+    <TongTien>20770000</TongTien>
+    <DiaChiGiao>305 Điện Biên Phủ, Thanh Khê, Đà Nẵng</DiaChiGiao>
+    <GhiChu>Đơn đặt hàng trực tuyến qua Website</GhiChu>
+  </HoaDon>
+  <HoaDon MaHD="HD008" MaKH="KH01" MaNV="NV01" TrangThai="Hoàn thành">
+    <NgayLap>2026-03-23</NgayLap>
+    <PhuongThucTT>Chuyển khoản</PhuongThucTT>
+    <TongTien>38990000</TongTien>
+    <DiaChiGiao>48 Cao Thắng, Hải Châu, Đà Nẵng</DiaChiGiao>
+    <GhiChu>Khách VIP ưu tiên giao nhanh 2h</GhiChu>
+  </HoaDon>
+</DanhSachHoaDon>

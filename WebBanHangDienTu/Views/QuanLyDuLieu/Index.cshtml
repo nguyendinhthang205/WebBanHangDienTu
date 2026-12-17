@@ -1,0 +1,300 @@
+@model MasterDataViewModel
+@{
+    ViewData["Title"] = "Quản lý Danh mục, Nhân viên, Khách hàng & Tài khoản";
+    var tab = Model.ActiveTab;
+}
+
+<div class="page-header">
+    <div>
+        <h1>Quản lý Dữ liệu Danh mục, Nhân sự, Khách hàng &amp; Tài khoản</h1>
+        <p>Thao tác Thêm / Sửa / Xóa trực tiếp trên <code>DanhMuc.xml</code>, <code>NhanVien.xml</code>, <code>KhachHang.xml</code> và <code>TaiKhoan.xml</code></p>
+    </div>
+</div>
+
+<div class="tabs">
+    <a asp-action="Index" asp-route-tab="danhmuc" class="tab-link @(tab == "danhmuc" ? "active" : "")">Danh mục (@Model.DanhMucs.Count)</a>
+    <a asp-action="Index" asp-route-tab="nhanvien" class="tab-link @(tab == "nhanvien" ? "active" : "")">Nhân viên (@Model.NhanViens.Count)</a>
+    <a asp-action="Index" asp-route-tab="khachhang" class="tab-link @(tab == "khachhang" ? "active" : "")">Khách hàng (@Model.KhachHangs.Count)</a>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Index" asp-route-tab="taikhoan" class="tab-link @(tab == "taikhoan" ? "active" : "")">Tài khoản (@Model.TaiKhoans.Count)</a>
+    }
+</div>
+
+@if (tab == "danhmuc")
+{
+    <div class="grid-sidebar">
+        <section class="card">
+            <div class="card-header"><h3>Thêm / Cập nhật Danh mục</h3></div>
+            <form id="formDanhMuc" asp-action="LuuDanhMuc" method="post">
+                <div class="form-group">
+                    <label>Chế độ</label>
+                    <select name="isUpdate" class="form-control">
+                        <option value="false">Thêm mới danh mục</option>
+                        <option value="true">Cập nhật theo mã có sẵn</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Mã DM * (DMxx)</label><input name="MaDM" class="form-control" required maxlength="6" pattern="DM[0-9]{2,4}" placeholder="DM07" /></div>
+                <div class="form-group"><label>Tên danh mục *</label><input name="TenDM" class="form-control" required maxlength="100" placeholder="Thiết bị mạng &amp; Router" /></div>
+                <div class="form-group"><label>Mô tả</label><textarea name="MoTa" class="form-control" maxlength="300"></textarea></div>
+                <div class="form-group"><label>Icon</label><input name="Icon" value="box" maxlength="50" class="form-control" /></div>
+                <button type="submit" class="btn btn-primary btn-block">Lưu DanhMuc.xml</button>
+            </form>
+        </section>
+        <section class="card">
+            <div class="card-header"><h3>Danh sách Danh mục (<code>DanhMuc.xml</code>)</h3></div>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead><tr><th>Mã DM</th><th>Tên danh mục</th><th>Mô tả</th><th class="num">Thao tác</th></tr></thead>
+                    <tbody>
+                        @foreach (var d in Model.DanhMucs)
+                        {
+                            <tr>
+                                <td class="mono">@d.MaDM</td>
+                                <td><strong>@d.TenDM</strong></td>
+                                <td>@d.MoTa</td>
+                                <td class="num">
+                                    <button type="button" class="btn btn-outline btn-sm"
+                                            data-fill-form="formDanhMuc"
+                                            data-f-madm="@d.MaDM"
+                                            data-f-tendm="@d.TenDM"
+                                            data-f-mota="@d.MoTa"
+                                            data-f-icon="@d.Icon">Sửa</button>
+                                    <form asp-action="XoaDanhMuc" method="post" style="display:inline;" onsubmit="return confirm('Xóa danh mục @d.MaDM?');">
+                                        <input type="hidden" name="maDM" value="@d.MaDM" />
+                                        <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+}
+else if (tab == "nhanvien")
+{
+    <div class="grid-sidebar">
+        <section class="card">
+            <div class="card-header"><h3>Thêm / Cập nhật Nhân viên</h3></div>
+            <form id="formNhanVien" asp-action="LuuNhanVien" method="post">
+                <div class="form-group">
+                    <label>Chế độ</label>
+                    <select name="isUpdate" class="form-control">
+                        <option value="false">Thêm nhân viên mới</option>
+                        <option value="true">Cập nhật theo Mã NV</option>
+                    </select>
+                </div>
+                <div class="grid-2">
+                    <div class="form-group"><label>Mã NV * (NVxx)</label><input name="MaNV" class="form-control" required maxlength="7" pattern="NV[0-9]{2,5}" placeholder="NV07" /></div>
+                    <div class="form-group">
+                        <label>Giới tính</label>
+                        <select name="GioiTinh" class="form-control">
+                            <option value="Nam">Nam</option>
+                            <option value="Nữ">Nữ</option>
+                            <option value="Khác">Khác</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group"><label>Họ và tên *</label><input name="HoTen" class="form-control" required maxlength="100" /></div>
+                <div class="grid-2">
+                    <div class="form-group"><label>Số ĐT * (0xxxxxxxxx)</label><input name="SoDT" class="form-control" required maxlength="12" pattern="0[0-9]{8,11}" placeholder="0905123456" /></div>
+                    <div class="form-group"><label>Email</label><input name="Email" type="email" maxlength="100" class="form-control" /></div>
+                </div>
+                <div class="grid-2">
+                    <div class="form-group"><label>Chức vụ *</label><input name="ChucVu" class="form-control" required maxlength="60" placeholder="Tư vấn bán hàng" /></div>
+                    <div class="form-group"><label>Lương cơ bản *</label><input name="LuongCoBan" type="number" min="0" value="12000000" class="form-control" required /></div>
+                </div>
+                <div class="grid-2">
+                    <div class="form-group"><label>Ngày sinh</label><input name="NgaySinh" type="date" value="1999-05-10" class="form-control" /></div>
+                    <div class="form-group"><label>Ngày vào làm</label><input name="NgayVaoLam" type="date" value="@DateTime.Today.ToString("yyyy-MM-dd")" class="form-control" /></div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Lưu NhanVien.xml</button>
+            </form>
+        </section>
+        <section class="card">
+            <div class="card-header">
+                <h3>Danh sách Nhân viên (<code>NhanVien.xml</code>)</h3>
+                <a asp-controller="Xslt" asp-action="Index" asp-route-template="nhanvien" class="btn btn-outline btn-sm">Xem qua XSLT →</a>
+            </div>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead><tr><th>Mã NV</th><th>Họ tên</th><th>Chức vụ</th><th>Liên hệ</th><th class="num">Lương CB</th><th class="num">Thao tác</th></tr></thead>
+                    <tbody>
+                        @foreach (var n in Model.NhanViens)
+                        {
+                            <tr>
+                                <td class="mono">@n.MaNV</td>
+                                <td><strong>@n.HoTen</strong><div style="font-size:11.5px; color:#64748b;">@n.GioiTinh • NS: @n.NgaySinh</div></td>
+                                <td>@n.ChucVu</td>
+                                <td style="font-size:12.5px;">@n.SoDT<br />@n.Email</td>
+                                <td class="num" style="font-weight:700;">@VietnameseHelper.FormatMoney(n.LuongCoBan)</td>
+                                <td class="num">
+                                    <button type="button" class="btn btn-outline btn-sm"
+                                            data-fill-form="formNhanVien"
+                                            data-f-manv="@n.MaNV"
+                                            data-f-hoten="@n.HoTen"
+                                            data-f-gioitinh="@n.GioiTinh"
+                                            data-f-ngaysinh="@n.NgaySinh"
+                                            data-f-sodt="@n.SoDT"
+                                            data-f-email="@n.Email"
+                                            data-f-chucvu="@n.ChucVu"
+                                            data-f-luongcoban="@Math.Round(n.LuongCoBan, 0, System.MidpointRounding.AwayFromZero).ToString("0", System.Globalization.CultureInfo.InvariantCulture)"
+                                            data-f-ngayvaolam="@n.NgayVaoLam">Sửa</button>
+                                    <form asp-action="XoaNhanVien" method="post" style="display:inline;" onsubmit="return confirm('Xóa nhân viên @n.MaNV?');">
+                                        <input type="hidden" name="maNV" value="@n.MaNV" />
+                                        <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+}
+else if (tab == "khachhang")
+{
+    <div class="grid-sidebar">
+        <section class="card">
+            <div class="card-header"><h3>Thêm / Cập nhật Khách hàng</h3></div>
+            <form id="formKhachHang" asp-action="LuuKhachHang" method="post">
+                <div class="form-group">
+                    <label>Chế độ</label>
+                    <select name="isUpdate" class="form-control">
+                        <option value="false">Thêm khách hàng mới</option>
+                        <option value="true">Cập nhật theo Mã KH</option>
+                    </select>
+                </div>
+                <div class="grid-2">
+                    <div class="form-group"><label>Mã KH * (KHxx)</label><input name="MaKH" class="form-control" required maxlength="7" pattern="KH[0-9]{2,5}" placeholder="KH09" /></div>
+                    <div class="form-group">
+                        <label>Hạng thành viên</label>
+                        <select name="HangThanhVien" class="form-control">
+                            <option value="Thường">Thường</option>
+                            <option value="Thân thiết">Thân thiết</option>
+                            <option value="VIP">VIP</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group"><label>Họ và tên *</label><input name="HoTen" class="form-control" required maxlength="100" /></div>
+                <div class="grid-2">
+                    <div class="form-group"><label>Số ĐT * (0xxxxxxxxx)</label><input name="SoDT" class="form-control" required maxlength="12" pattern="0[0-9]{8,11}" placeholder="0905123456" /></div>
+                    <div class="form-group"><label>Email</label><input name="Email" type="email" maxlength="100" class="form-control" /></div>
+                </div>
+                <div class="form-group"><label>Địa chỉ</label><input name="DiaChi" maxlength="250" class="form-control" /></div>
+                <button type="submit" class="btn btn-primary btn-block">Lưu KhachHang.xml</button>
+            </form>
+        </section>
+        <section class="card">
+            <div class="card-header"><h3>Danh sách Khách hàng (<code>KhachHang.xml</code>)</h3></div>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead><tr><th>Mã KH</th><th>Họ tên</th><th>Hạng</th><th>Liên hệ &amp; Địa chỉ</th><th class="num">Thao tác</th></tr></thead>
+                    <tbody>
+                        @foreach (var k in Model.KhachHangs)
+                        {
+                            <tr>
+                                <td class="mono">@k.MaKH</td>
+                                <td><strong>@k.HoTen</strong><div style="font-size:11.5px; color:#64748b;">ĐK: @k.NgayDangKy</div></td>
+                                <td><span class="badge @(k.HangThanhVien == "VIP" ? "badge-yellow" : k.HangThanhVien == "Thân thiết" ? "badge-blue" : "badge-slate")">@k.HangThanhVien</span></td>
+                                <td style="font-size:12.5px;">@k.SoDT • @k.Email<br /><span style="color:#64748b;">@k.DiaChi</span></td>
+                                <td class="num">
+                                    <button type="button" class="btn btn-outline btn-sm"
+                                            data-fill-form="formKhachHang"
+                                            data-f-makh="@k.MaKH"
+                                            data-f-hangthanhvien="@k.HangThanhVien"
+                                            data-f-hoten="@k.HoTen"
+                                            data-f-sodt="@k.SoDT"
+                                            data-f-email="@k.Email"
+                                            data-f-diachi="@k.DiaChi">Sửa</button>
+                                    <form asp-action="XoaKhachHang" method="post" style="display:inline;" onsubmit="return confirm('Xóa khách hàng @k.MaKH?');">
+                                        <input type="hidden" name="maKH" value="@k.MaKH" />
+                                        <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+}
+else if (tab == "taikhoan" && User.IsInRole("Admin"))
+{
+    <div class="grid-sidebar">
+        <section class="card">
+            <div class="card-header"><h3>Thêm / Cập nhật Tài khoản (Admin)</h3></div>
+            <form id="formTaiKhoan" asp-action="LuuTaiKhoan" method="post">
+                <div class="form-group">
+                    <label>Chế độ</label>
+                    <select name="isUpdate" class="form-control">
+                        <option value="false">Tạo tài khoản mới</option>
+                        <option value="true">Cập nhật tài khoản có sẵn</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Tên đăng nhập *</label><input name="TenDangNhap" class="form-control" required maxlength="50" pattern="[A-Za-z0-9._-]{3,50}" /></div>
+                <div class="form-group"><label>Mật khẩu *</label><input name="MatKhau" type="password" autocomplete="new-password" maxlength="100" class="form-control" placeholder="Để trống nếu giữ nguyên khi sửa" /></div>
+                <div class="form-group"><label>Họ tên hiển thị *</label><input name="HoTenHienThi" class="form-control" required maxlength="100" /></div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Vai trò</label>
+                        <select name="VaiTro" class="form-control">
+                            <option value="NhanVien">NhanVien</option>
+                            <option value="Admin">Admin</option>
+                            <option value="KhachHang">KhachHang</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Mã liên kết</label><input name="MaLienKet" maxlength="10" class="form-control" placeholder="NV04" /></div>
+                </div>
+                <div class="form-group">
+                    <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                        <input type="checkbox" name="TrangThai" value="true" checked />
+                        <input type="hidden" name="TrangThai" value="false" />
+                        <span>Kích hoạt tài khoản (bỏ chọn để khóa)</span>
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Lưu TaiKhoan.xml</button>
+            </form>
+        </section>
+        <section class="card">
+            <div class="card-header"><h3>Danh sách Tài khoản (<code>TaiKhoan.xml</code>)</h3></div>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead><tr><th>Tài khoản</th><th>Họ tên hiển thị</th><th>Vai trò</th><th>Mã LK</th><th>Trạng thái</th><th class="num">Thao tác</th></tr></thead>
+                    <tbody>
+                        @foreach (var t in Model.TaiKhoans)
+                        {
+                            <tr>
+                                <td class="mono">@t.TenDangNhap</td>
+                                <td><strong>@t.HoTenHienThi</strong></td>
+                                <td><span class="badge @(t.VaiTro == "Admin" ? "badge-red" : t.VaiTro == "NhanVien" ? "badge-blue" : "badge-slate")">@t.VaiTro</span></td>
+                                <td>@t.MaLienKet</td>
+                                <td><span class="badge @(t.TrangThai ? "badge-green" : "badge-red")">@(t.TrangThai ? "Hoạt động" : "Khóa")</span></td>
+                                <td class="num">
+                                    <button type="button" class="btn btn-outline btn-sm"
+                                            data-fill-form="formTaiKhoan"
+                                            data-f-tendangnhap="@t.TenDangNhap"
+                                            data-f-hotenhienthi="@t.HoTenHienThi"
+                                            data-f-vaitro="@t.VaiTro"
+                                            data-f-malienket="@t.MaLienKet"
+                                            data-f-trangthai="@(t.TrangThai ? "true" : "false")">Sửa</button>
+                                    @if (!string.Equals(t.TenDangNhap, "admin", System.StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        <form asp-action="XoaTaiKhoan" method="post" style="display:inline;" onsubmit="return confirm('Xóa tài khoản @t.TenDangNhap?');">
+                                            <input type="hidden" name="tenDangNhap" value="@t.TenDangNhap" />
+                                            <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                                        </form>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+}
