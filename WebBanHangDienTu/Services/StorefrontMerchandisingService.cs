@@ -24,12 +24,12 @@ namespace WebBanHangDienTu.Services
         {
             new QuickCategoryTile { Title = "Laptop Gaming", MaDM = "DM01", TuKhoa = "rog", ImageUrl = "/images/products/sp01.png", SubLabel = "RTX 40 Series" },
             new QuickCategoryTile { Title = "MacBook Apple", MaDM = "DM01", TuKhoa = "macbook", ImageUrl = "/images/products/sp02.png", SubLabel = "Chip M3 siêu mỏng" },
-            new QuickCategoryTile { Title = "iPhone 16 Series", MaDM = "DM02", TuKhoa = "iphone", ImageUrl = "/images/products/sp04.png", SubLabel = "Chính hãng VN/A" },
+            new QuickCategoryTile { Title = "iPhone Series", MaDM = "DM02", TuKhoa = "iphone", ImageUrl = "/images/products/sp04.png", SubLabel = "Chính hãng VN/A" },
+            new QuickCategoryTile { Title = "iPad & Tablet", MaDM = "DM07", TuKhoa = "", ImageUrl = "/images/products/sp29.jpg", SubLabel = "Apple M4 & Galaxy Tab" },
             new QuickCategoryTile { Title = "Samsung Galaxy S", MaDM = "DM02", TuKhoa = "samsung", ImageUrl = "/images/products/sp05.jpg", SubLabel = "Galaxy AI 2026" },
             new QuickCategoryTile { Title = "Màn hình 2K/4K", MaDM = "DM03", TuKhoa = "", ImageUrl = "/images/products/sp07.webp", SubLabel = "120Hz – 165Hz" },
-            new QuickCategoryTile { Title = "Tai nghe ANC", MaDM = "DM04", TuKhoa = "", ImageUrl = "/images/products/sp10.webp", SubLabel = "Chống ồn Hi-Res" },
-            new QuickCategoryTile { Title = "Linh kiện PC", MaDM = "DM05", TuKhoa = "", ImageUrl = "/images/products/sp13.png", SubLabel = "VGA & SSD Gen4" },
-            new QuickCategoryTile { Title = "Bàn phím & Chuột", MaDM = "DM06", TuKhoa = "", ImageUrl = "/images/products/sp15.jpg", SubLabel = "Custom & Công thái học" }
+            new QuickCategoryTile { Title = "Tai nghe & Loa", MaDM = "DM04", TuKhoa = "", ImageUrl = "/images/products/sp10.webp", SubLabel = "ANC Hi-Res Audio" },
+            new QuickCategoryTile { Title = "Linh kiện & Gear", MaDM = "DM05", TuKhoa = "", ImageUrl = "/images/products/sp13.png", SubLabel = "VGA, RAM DDR5 & PSU" }
         };
 
         public List<FlashDealItem> BuildFlashDeals(List<SanPhamModel> all)
@@ -38,11 +38,13 @@ namespace WebBanHangDienTu.Services
             {
                 ("SP05", 4, 5, "mobile"),
                 ("SP01", 3, 5, "gaming"),
+                ("SP29", 5, 8, "mobile"),
+                ("SP19", 4, 6, "gaming"),
                 ("SP07", 4, 6, "gaming"),
                 ("SP10", 3, 5, "all"),
-                ("SP04", 2, 5, "mobile"),
+                ("SP21", 6, 9, "mobile"),
                 ("SP13", 3, 4, "gaming"),
-                ("SP14", 7, 10, "all"),
+                ("SP24", 7, 10, "all"),
                 ("SP16", 6, 8, "all")
             };
 
@@ -68,9 +70,10 @@ namespace WebBanHangDienTu.Services
         {
             var defs = new (string Title, string MaDM, string Badge, string[] ExtraDMs)[]
             {
-                ("Điện thoại thông minh nổi bật", "DM02", "Trả góp 0% • Thu cũ lên đời", Array.Empty<string>()),
-                ("Laptop Gaming & Ultrabook Văn phòng", "DM01", "Tặng balo & Giảm thêm HSSV", Array.Empty<string>()),
-                ("Màn hình Gaming & Đồ họa Chuẩn màu", "DM03", "Bảo hành điểm ảnh chính hãng", Array.Empty<string>()),
+                ("Điện thoại thông minh nổi bật", "DM02", "Trả góp 0% • Thu cũ lên đời đến 2.5 triệu", Array.Empty<string>()),
+                ("Laptop Gaming & Ultrabook Văn phòng", "DM01", "Tặng balo & Giảm thêm HSSV 500K", Array.Empty<string>()),
+                ("Máy tính bảng & iPad Chính hãng", "DM07", "Giảm 1.000.000₫ khi mua kèm bút & bàn phím", Array.Empty<string>()),
+                ("Màn hình Gaming & Đồ họa Chuẩn màu", "DM03", "Bảo hành điểm ảnh chính hãng 36 tháng", Array.Empty<string>()),
                 ("Âm thanh Hi-Res, Linh kiện PC & Phụ kiện", "DM04", "Combo mua kèm giảm đến 400K", new[] { "DM05", "DM06" })
             };
 
@@ -127,6 +130,7 @@ namespace WebBanHangDienTu.Services
                     {
                         "DM02" => "Thu cũ trợ giá đến 2.000.000₫ • Trả góp 0%",
                         "DM01" => "HSSV giảm thêm 500.000₫ • Tặng Balo Laptop",
+                        "DM07" => "Giảm 1.000.000₫ khi mua kèm Bút & Bàn phím",
                         "DM03" => "Tặng cáp DisplayPort 1.4 & Cân màu miễn phí",
                         "DM05" => "Miễn phí lắp đặt & vệ sinh PC tại showroom",
                         _ => "Giảm thêm 5% khi thanh toán qua VNPAY-QR"
@@ -143,7 +147,11 @@ namespace WebBanHangDienTu.Services
             ["TT03"] = "/images/products/sp08.png",
             ["TT04"] = "/images/products/sp13.png",
             ["TT05"] = "/images/products/sp10.webp",
-            ["TT06"] = "/images/banners/hero-apple.jpg"
+            ["TT06"] = "/images/banners/hero-apple.jpg",
+            ["TT07"] = "/images/products/sp29.jpg",
+            ["TT08"] = "/images/products/sp19.jpg",
+            ["TT09"] = "/images/products/sp21.jpg",
+            ["TT10"] = "/images/products/sp23.jpg"
         };
 
         public ProductMerchandisingProfile BuildProductProfile(SanPhamModel sp, List<SanPhamModel> all)
@@ -167,6 +175,7 @@ namespace WebBanHangDienTu.Services
                 {
                     "DM02" => 2_000_000m,
                     "DM01" => 2_500_000m,
+                    "DM07" => 1_800_000m,
                     "DM03" => 1_000_000m,
                     _ => 500_000m
                 },
@@ -373,6 +382,7 @@ namespace WebBanHangDienTu.Services
             {
                 "DM01" => new[] { "Vi xử lý (CPU)", "Bộ nhớ RAM", "Ổ cứng lưu trữ", "Card đồ họa", "Màn hình & Tần số" },
                 "DM02" => new[] { "Vi xử lý", "Bộ nhớ / Màn hình", "Lưu trữ / Tần số quét", "Hệ thống Camera", "Tính năng / Công nghệ sạc" },
+                "DM07" => new[] { "Vi xử lý", "Bộ nhớ & Lưu trữ", "Màn hình & Tần số", "Âm thanh / Kết nối", "Pin & Phụ kiện hỗ trợ" },
                 "DM03" => new[] { "Kích thước & Độ phân giải", "Công nghệ tấm nền", "Tần số quét", "Chuẩn hiển thị / Màu sắc", "Công nghệ / Cổng kết nối" },
                 "DM04" => new[] { "Công nghệ âm thanh / ANC", "Chip xử lý / Kết nối", "Chuẩn giải mã / Kháng nước", "Thời lượng Pin", "Tính năng nổi bật" },
                 "DM05" => new[] { "Kiến trúc / Chuẩn kết nối", "Dung lượng / Bộ nhớ", "Công nghệ / Tốc độ đọc", "Tính năng / Tốc độ ghi", "Tản nhiệt / Độ bền" },
@@ -413,10 +423,11 @@ namespace WebBanHangDienTu.Services
         {
             string[] preferred = sp.MaDM switch
             {
-                "DM01" => new[] { "SP16", "SP10", "SP18" },
-                "DM02" => new[] { "SP11", "SP18", "SP12" },
-                "DM03" => new[] { "SP15", "SP16", "SP12" },
-                _ => new[] { "SP16", "SP14", "SP18" }
+                "DM01" => new[] { "SP16", "SP10", "SP28" },
+                "DM02" => new[] { "SP11", "SP24", "SP12" },
+                "DM07" => new[] { "SP11", "SP15", "SP16" },
+                "DM03" => new[] { "SP15", "SP16", "SP28" },
+                _ => new[] { "SP16", "SP14", "SP26" }
             };
 
             var list = new List<ComboAccessoryItem>();

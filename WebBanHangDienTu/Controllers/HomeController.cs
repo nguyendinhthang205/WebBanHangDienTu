@@ -167,6 +167,27 @@ namespace WebBanHangDienTu.Controllers
             return RedirectToAction(nameof(ChiTiet), new { id = maSP });
         }
 
+        [HttpGet("/TinTuc")]
+        public IActionResult TinTuc(string loai = "")
+        {
+            string cat = (loai ?? string.Empty).Trim();
+            var allNews = _rssService.GetAllTinTuc();
+            if (!string.IsNullOrWhiteSpace(cat))
+            {
+                allNews = allNews
+                    .Where(n => string.Equals(n.Loai, cat, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+            }
+
+            var vm = new NewsListViewModel
+            {
+                ActiveCategory = cat,
+                TinTucs = allNews,
+                Thumbnails = _merchandising.GetNewsThumbnails()
+            };
+            return View(vm);
+        }
+
         [HttpGet]
         public IActionResult Error()
         {

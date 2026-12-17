@@ -5,7 +5,7 @@
     var hasQuota = Model.FlashSold.HasValue && Model.FlashQuota.HasValue && Model.FlashQuota.Value > 0;
     int pct = hasQuota ? Math.Min(100, Model.FlashSold.Value * 100 / Model.FlashQuota.Value) : 0;
 }
-<article class="product-card" @(hasQuota ? "" : "")>
+<article class="product-card">
     <a asp-controller="Home" asp-action="ChiTiet" asp-route-id="@sp.MaSP" class="product-thumb">
         <img src="@sp.HinhAnh" alt="@sp.TenSP" />
         @if (sp.PhanTramGiam > 0)
@@ -15,10 +15,6 @@
         @if (meta.ZeroInstallment)
         {
             <span class="installment-tag">Trả góp 0%</span>
-        }
-        @if (sp.NoiBat)
-        {
-            <span class="hot-tag">HOT</span>
         }
     </a>
     <div class="product-body">
@@ -33,21 +29,10 @@
         @if (meta.SpecTags.Count > 0)
         {
             <div class="spec-pill-row">
-                @foreach (var tag in meta.SpecTags)
+                @foreach (var tag in meta.SpecTags.Take(3))
                 {
                     <span class="spec-pill">@tag</span>
                 }
-            </div>
-        }
-
-        @if (meta.ColorHexes.Count > 1)
-        {
-            <div class="swatch-row">
-                @foreach (var hex in meta.ColorHexes)
-                {
-                    <span class="swatch-dot" style="background:@hex;" title="Màu phiên bản"></span>
-                }
-                <span style="font-size:11px; color:#64748b;">@meta.ColorHexes.Count màu</span>
             </div>
         }
 
@@ -59,21 +44,16 @@
             }
         </div>
 
-        @if (!string.IsNullOrEmpty(meta.PromoNote))
-        {
-            <div class="card-promo-strip">@meta.PromoNote</div>
-        }
-
         @if (hasQuota)
         {
             <div class="quota-bar" style="margin-bottom:9px;">
                 <div class="quota-fill" style="width:@(pct)%;"></div>
-                <div class="quota-text">🔥 Đã bán @Model.FlashSold / @Model.FlashQuota suất</div>
+                <div class="quota-text">Đã bán @Model.FlashSold / @Model.FlashQuota suất</div>
             </div>
         }
 
         <div class="card-actions">
-            <button type="button" class="btn-tool" data-compare-code="@sp.MaSP" data-compare-name="@sp.TenSP">+ So sánh</button>
+            <button type="button" class="btn-tool" data-compact="true" data-compare-code="@sp.MaSP" data-compare-name="@sp.TenSP" title="So sánh sản phẩm">⇄</button>
             <button type="button" class="btn-tool" data-wish-code="@sp.MaSP" data-wish-name="@sp.TenSP" data-wish-price="@VietnameseHelper.FormatMoney(sp.DonGia)" data-wish-img="@sp.HinhAnh" title="Lưu yêu thích">♡</button>
             <form asp-controller="GioHang" asp-action="Them" method="post" style="flex:1;">
                 <input type="hidden" name="maSP" value="@sp.MaSP" />

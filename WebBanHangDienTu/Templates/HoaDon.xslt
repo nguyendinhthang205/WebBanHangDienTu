@@ -14,7 +14,7 @@
     <html lang="vi">
       <head>
         <meta charset="utf-8" />
-        <title>Danh sách Hóa đơn Bán hàng — Biến đổi XSLT</title>
+        <title>Danh sách Hóa đơn Bán hàng — NovaTech Store</title>
         <style>
           body { font-family: 'Segoe UI', Arial, sans-serif; color: #0f172a; background: #f8fafc; margin: 0; padding: 20px; }
           .xslt-sheet { max-width: 1080px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; }
@@ -29,7 +29,7 @@
           .code { font-family: Consolas, monospace; font-weight: 700; color: #0f766e; }
           .status { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
           .st-done { background: #dcfce7; color: #166534; }
-          .st-ship { background: #dbeafe; color: #1d4ed8; }
+          .st-ship { background: #fff1ec; color: #c2410c; }
           .st-wait { background: #fef3c7; color: #92400e; }
           .st-cancel { background: #fee2e2; color: #991b1b; }
           .summary { margin-top: 16px; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; font-size: 14px; flex-wrap: wrap; gap: 12px; }
@@ -44,8 +44,8 @@
         <div class="xslt-sheet">
           <div class="head">
             <div>
-              <h1>BẢNG TỔNG HỢP HÓA ĐƠN BÁN HÀNG (XSLT 1.0)</h1>
-              <p>Nguồn dữ liệu: <code>HoaDon.xml</code> • Mẫu hiển thị: <code>HoaDon.xslt</code></p>
+              <h1>BẢNG TỔNG HỢP HÓA ĐƠN BÁN HÀNG</h1>
+              <p>NovaTech Store — Thống kê chứng từ và tình trạng xử lý đơn hàng</p>
             </div>
             <div style="font-size:12.5px; color:#0f766e; font-weight:600;">
               Trạng thái: <xsl:choose><xsl:when test="$trangThai != ''"><xsl:value-of select="$trangThai" /></xsl:when><xsl:otherwise>Tất cả</xsl:otherwise></xsl:choose>

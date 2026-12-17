@@ -15,24 +15,24 @@
     <html lang="vi">
       <head>
         <meta charset="utf-8" />
-        <title>Danh mục Sản phẩm Điện tử — Biến đổi XSLT</title>
+        <title>Bảng giá Sản phẩm Điện tử — NovaTech Store</title>
         <style>
           body { font-family: 'Segoe UI', Arial, sans-serif; color: #0f172a; background: #f8fafc; margin: 0; padding: 20px; }
           .xslt-sheet { max-width: 1120px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; box-shadow: 0 4px 16px rgba(15,23,42,.06); }
-          .sheet-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #1d4ed8; padding-bottom: 14px; margin-bottom: 18px; gap: 16px; flex-wrap: wrap; }
-          .sheet-header h1 { margin: 0 0 4px; font-size: 20px; color: #0f172a; }
+          .sheet-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #ea580c; padding-bottom: 14px; margin-bottom: 18px; gap: 16px; flex-wrap: wrap; }
+          .sheet-header h1 { margin: 0 0 4px; font-size: 20px; color: #111113; }
           .sheet-header p { margin: 0; color: #475569; font-size: 13px; }
-          .filter-meta { background: #eff6ff; color: #1e40af; padding: 8px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600; }
+          .filter-meta { background: #fff7ed; color: #c2410c; padding: 8px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600; }
           table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-          th { background: #0f172a; color: #fff; text-align: left; padding: 10px 12px; font-weight: 600; }
+          th { background: #111113; color: #fff; text-align: left; padding: 10px 12px; font-weight: 600; }
           td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
-          tr:nth-child(even) td { background: #f8fafc; }
+          tr:nth-child(even) td { background: #faf9f6; }
           .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-          .code { font-family: Consolas, monospace; font-weight: 700; color: #1d4ed8; }
+          .code { font-family: Consolas, monospace; font-weight: 700; color: #c2410c; }
           .price { font-weight: 700; color: #dc2626; }
           .old-price { font-size: 11.5px; color: #94a3b8; text-decoration: line-through; display: block; }
           .spec { font-size: 12px; color: #475569; margin-top: 3px; }
-          .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; background: #dbeafe; color: #1d4ed8; }
+          .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; background: #fff1ec; color: #c2410c; }
           .badge-hot { background: #fef3c7; color: #b45309; margin-left: 4px; }
           .summary { margin-top: 16px; display: flex; justify-content: space-between; align-items: center; background: #f1f5f9; padding: 12px 16px; border-radius: 8px; font-size: 13.5px; flex-wrap: wrap; gap: 10px; }
           @media print { body { background: #fff; padding: 0; } .xslt-sheet { border: none; box-shadow: none; padding: 0; } }
@@ -48,11 +48,11 @@
         <div class="xslt-sheet">
           <div class="sheet-header">
             <div>
-              <h1>BẢNG DANH MỤC SẢN PHẨM ĐIỆN TỬ (XSLT 1.0)</h1>
-              <p>NovaTech Store — Biến đổi trực tiếp từ <code>SanPham.xml</code> qua <code>SanPham.xslt</code></p>
+              <h1>BẢNG GIÁ SẢN PHẨM ĐIỆN TỬ CHÍNH HÃNG</h1>
+              <p>NovaTech Store — Niêm yết giá bán lẻ, thông số và tình trạng tồn kho</p>
             </div>
             <div class="filter-meta">
-              Lọc XSLT:
+              Điều kiện lọc:
               Từ khóa = "<xsl:value-of select="$tuKhoa" />" |
               Danh mục = "<xsl:value-of select="$maDM" />" |
               Giá tối đa = <xsl:choose><xsl:when test="number($giaMax) &gt; 0"><xsl:value-of select="format-number($giaMax, '#,##0')" /> đ</xsl:when><xsl:otherwise>Không giới hạn</xsl:otherwise></xsl:choose>
@@ -77,7 +77,7 @@
                 <xsl:when test="count($filtered) = 0">
                   <tr>
                     <td colspan="8" style="text-align:center; padding:24px; color:#64748b;">
-                      Không có sản phẩm nào thỏa mãn điều kiện tham số XSLT.
+                      Không có sản phẩm nào phù hợp với điều kiện lọc.
                     </td>
                   </tr>
                 </xsl:when>

@@ -5,8 +5,8 @@
 <div style="max-width:440px; margin:34px auto;">
     <section class="card" style="padding:26px 28px;">
         <div style="text-align:center; margin-bottom:20px;">
-            <img src="~/images/logo-novatech.svg" alt="NovaTech Store" style="width:48px; height:48px; border-radius:12px; margin-bottom:10px;" />
-            <h1 style="margin:0 0 4px; font-size:22px; color:#0b132b;">Đăng nhập NovaTech Store</h1>
+            <img src="~/images/logo-novatech.svg" alt="NovaTech Store" style="width:48px; height:48px; border-radius:12px; margin-bottom:10px;" asp-append-version="true" />
+            <h1 style="margin:0 0 4px; font-size:22px; color:#111113;">Đăng nhập NovaTech Store</h1>
             <p style="margin:0; font-size:13.5px; color:#64748b;">Truy cập tài khoản thành viên hoặc trang quản trị cửa hàng</p>
         </div>
 
@@ -28,13 +28,20 @@
             <button type="submit" class="btn btn-primary btn-block" style="padding:10px; font-size:15px; margin-top:6px;">Đăng nhập</button>
         </form>
 
-        <div style="margin-top:20px; padding-top:16px; border-top:1px solid #e2e8f0;">
-            <div style="font-size:12.5px; font-weight:700; color:#475569; margin-bottom:8px;">Tài khoản trải nghiệm nhanh:</div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button type="button" class="btn btn-outline btn-sm" data-demo-user="admin" data-demo-pass="1234">Quản trị (admin)</button>
-                <button type="button" class="btn btn-outline btn-sm" data-demo-user="nv01" data-demo-pass="1234">Nhân viên (nv01)</button>
-                <button type="button" class="btn btn-outline btn-sm" data-demo-user="kh01" data-demo-pass="1234">Khách hàng (kh01)</button>
-            </div>
+        <div style="margin-top:16px; text-align:center; font-size:13.5px; color:#475569;">
+            Chưa có tài khoản?
+            <a asp-action="DangKy" asp-route-returnUrl="@ViewBag.ReturnUrl" style="font-weight:700;">Đăng ký thành viên mới →</a>
+        </div>
+
+        <div style="margin-top:16px; padding-top:14px; border-top:1px solid #e2e8f0;">
+            <details class="demo-login-details">
+                <summary>Tài khoản dùng thử nội bộ (Demo)</summary>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-outline btn-sm" data-demo-user="admin" data-demo-pass="1234">Quản trị (admin)</button>
+                    <button type="button" class="btn btn-outline btn-sm" data-demo-user="nv01" data-demo-pass="1234">Nhân viên (nv01)</button>
+                    <button type="button" class="btn btn-outline btn-sm" data-demo-user="kh01" data-demo-pass="1234">Khách hàng (kh01)</button>
+                </div>
+            </details>
         </div>
     </section>
 </div>

@@ -26,12 +26,14 @@
         </div>
     </form>
 
-    <div class="toolbar" style="margin-top:12px;">
-        <span style="font-size:12px; color:#64748b;">Tra cứu thử nhanh:</span>
-        <a asp-action="Index" asp-route-maHD="HD001" asp-route-soDT="0914223344" class="btn btn-outline btn-sm">HD001 (Hoàn thành)</a>
-        <a asp-action="Index" asp-route-maHD="HD006" asp-route-soDT="0988778899" class="btn btn-outline btn-sm">HD006 (Đang giao)</a>
-        <a asp-action="Index" asp-route-maHD="HD007" asp-route-soDT="0977889900" class="btn btn-outline btn-sm">HD007 (Chờ xác nhận)</a>
-    </div>
+    <details class="demo-login-details" style="margin-top:12px;">
+        <summary>Tra cứu mẫu nhanh</summary>
+        <div class="toolbar">
+            <a asp-action="Index" asp-route-maHD="HD001" asp-route-soDT="0914223344" class="btn btn-outline btn-sm">HD001 (Hoàn thành)</a>
+            <a asp-action="Index" asp-route-maHD="HD006" asp-route-soDT="0988778899" class="btn btn-outline btn-sm">HD006 (Đang giao)</a>
+            <a asp-action="Index" asp-route-maHD="HD007" asp-route-soDT="0977889900" class="btn btn-outline btn-sm">HD007 (Chờ xác nhận)</a>
+        </div>
+    </details>
 </section>
 
 @if (Model.Searched && !string.IsNullOrEmpty(Model.ErrorMessage))
@@ -111,7 +113,7 @@ else if (Model.Order != null)
             <div style="font-size:18px; font-weight:800;">
                 Tổng thanh toán: <span style="color:#dc2626;">@VietnameseHelper.FormatMoney(hd.TongTien)</span>
             </div>
-            <a asp-controller="Xslt" asp-action="Index" asp-route-template="cthoadon" asp-route-maHD="@hd.MaHD" class="btn btn-outline btn-sm">Xem phiếu chi tiết hóa đơn →</a>
+            <a asp-controller="TraCuuDonHang" asp-action="InPhieu" asp-route-maHD="@hd.MaHD" asp-route-soDT="@Model.SoDT" class="btn btn-outline btn-sm">Xem / In hóa đơn điện tử →</a>
         </div>
     </section>
 }

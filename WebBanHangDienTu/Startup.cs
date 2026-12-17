@@ -72,7 +72,7 @@ namespace WebBanHangDienTu
 
             services.AddAuthorization();
 
-            // Đăng ký tầng Dịch vụ XML, XSD, XSLT, LINQ, RSS & SQL Server
+            // Đăng ký tầng Dịch vụ dữ liệu, XSLT, RSS & SQL Server
             services.AddSingleton<XmlStore>();
             services.AddScoped<AuthXmlService>();
             services.AddScoped<DanhMucXmlService>();
@@ -80,7 +80,6 @@ namespace WebBanHangDienTu
             services.AddScoped<HoaDonLinqService>();
             services.AddScoped<LiveSearchService>();
             services.AddScoped<SqlXmlService>();
-            services.AddScoped<DomXPathService>();
             services.AddScoped<XsltTransformService>();
             services.AddScoped<RssFeedService>();
             services.AddScoped<StorefrontMerchandisingService>();

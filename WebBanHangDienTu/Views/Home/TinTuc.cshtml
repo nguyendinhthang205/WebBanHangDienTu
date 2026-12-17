@@ -1,0 +1,62 @@
+@model NewsListViewModel
+@{
+    ViewData["Title"] = "Tin tức Công nghệ & Khuyến mãi";
+    var cat = Model.ActiveCategory ?? string.Empty;
+}
+
+<div class="page-header">
+    <div>
+        <h1>Tin tức Công nghệ &amp; Khuyến mãi</h1>
+        <p>Đánh giá phần cứng chuyên sâu, tư vấn chọn thiết bị và các chương trình ưu đãi chính hãng tại NovaTech Store</p>
+    </div>
+    <div class="toolbar">
+        <a href="/rss.xml" target="_blank" class="btn btn-outline btn-sm">Theo dõi kênh tin RSS ↗</a>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-primary btn-sm">← Về Cửa hàng</a>
+    </div>
+</div>
+
+<div class="cat-strip" style="margin-bottom:18px;">
+    <a asp-action="TinTuc" class="cat-chip @(string.IsNullOrEmpty(cat) ? "active" : "")">Tất cả bài viết</a>
+    <a asp-action="TinTuc" asp-route-loai="KhuyenMai" class="cat-chip @(cat == "KhuyenMai" ? "active" : "")">Khuyến mãi</a>
+    <a asp-action="TinTuc" asp-route-loai="SanPhamMoi" class="cat-chip @(cat == "SanPhamMoi" ? "active" : "")">Sản phẩm mới</a>
+    <a asp-action="TinTuc" asp-route-loai="TuVan" class="cat-chip @(cat == "TuVan" ? "active" : "")">Tư vấn chọn mua</a>
+    <a asp-action="TinTuc" asp-route-loai="CongNghe" class="cat-chip @(cat == "CongNghe" ? "active" : "")">Sự kiện &amp; Công nghệ</a>
+</div>
+
+@if (Model.TinTucs.Count == 0)
+{
+    <div class="alert alert-warn">Hiện chưa có bài viết nào trong chuyên mục này.</div>
+}
+else
+{
+    <div class="grid-2">
+        @foreach (var tin in Model.TinTucs)
+        {
+            var loaiLabel = tin.Loai switch
+            {
+                "KhuyenMai" => "Khuyến mãi",
+                "SanPhamMoi" => "Sản phẩm mới",
+                "TuVan" => "Tư vấn",
+                "CongNghe" => "Công nghệ",
+                _ => tin.Loai
+            };
+            var thumbUrl = Model.Thumbnails.TryGetValue(tin.MaTin, out var tUrl) ? tUrl : "/images/banners/hero-apple.jpg";
+            <article class="news-card" style="align-items:flex-start;">
+                <a href="@tin.DuongDan">
+                    <img src="@thumbUrl" alt="@tin.TieuDe" class="news-thumb" />
+                </a>
+                <div style="min-width:0; flex:1;">
+                    <div style="display:flex; justify-content:space-between; font-size:12px; color:#64748b; margin-bottom:6px; gap:8px; flex-wrap:wrap;">
+                        <span class="badge badge-blue">@loaiLabel</span>
+                        <span>@tin.TacGia</span>
+                    </div>
+                    <h3 style="margin:0 0 6px; font-size:15.5px; line-height:1.35;">
+                        <a href="@tin.DuongDan">@tin.TieuDe</a>
+                    </h3>
+                    <p style="margin:0 0 8px; font-size:13px; color:#475569;">@tin.MoTa</p>
+                    <a href="@tin.DuongDan" style="font-size:12.5px; font-weight:700;">Xem sản phẩm liên quan →</a>
+                </div>
+            </article>
+        }
+    </div>
+}

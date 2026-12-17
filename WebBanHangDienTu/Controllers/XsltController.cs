@@ -6,8 +6,14 @@ using WebBanHangDienTu.Services;
 
 namespace WebBanHangDienTu.Controllers
 {
+    [Authorize(Roles = "Admin,NhanVien")]
     public class XsltController : Controller
     {
+        private static bool IsAdminOnlyTemplate(string templateKey)
+        {
+            string key = (templateKey ?? "sanpham").Trim().ToLowerInvariant();
+            return key == "nhanvien" || key == "baocaodoanhthu";
+        }
         private readonly XsltTransformService _xsltService;
         private readonly DanhMucXmlService _danhMucService;
         private readonly HoaDonLinqService _hoaDonService;
@@ -33,6 +39,11 @@ namespace WebBanHangDienTu.Controllers
             string gioiTinh = "",
             string nguon = "xml")
         {
+            if (IsAdminOnlyTemplate(template) && !User.IsInRole("Admin"))
+            {
+                return Forbid();
+            }
+
             string safeNguon = string.Equals((nguon ?? "xml").Trim(), "sql", System.StringComparison.OrdinalIgnoreCase) ? "sql" : "xml";
             var (html, _, _) = _xsltService.RenderTemplate(
                 template, tuKhoa, maDM, giaMax, trangThai, maHD, gioiTinh, saveExport: false, nguon: safeNguon);
@@ -71,6 +82,11 @@ namespace WebBanHangDienTu.Controllers
             string gioiTinh = "",
             string nguon = "xml")
         {
+            if (IsAdminOnlyTemplate(template) && !User.IsInRole("Admin"))
+            {
+                return Forbid();
+            }
+
             string safeNguon = string.Equals((nguon ?? "xml").Trim(), "sql", System.StringComparison.OrdinalIgnoreCase) ? "sql" : "xml";
             var (html, _, _) = _xsltService.RenderTemplate(
                 template, tuKhoa, maDM, giaMax, trangThai, maHD, gioiTinh, saveExport: false, nguon: safeNguon);
@@ -78,7 +94,6 @@ namespace WebBanHangDienTu.Controllers
         }
 
         [HttpPost]
-        [Authorize(Roles = "Admin,NhanVien")]
         public IActionResult XuatHtml(
             string template = "sanpham",
             string tuKhoa = "",
@@ -89,13 +104,17 @@ namespace WebBanHangDienTu.Controllers
             string gioiTinh = "",
             string nguon = "xml")
         {
+            if (IsAdminOnlyTemplate(template) && !User.IsInRole("Admin"))
+            {
+                return Forbid();
+            }
             string safeNguon = string.Equals((nguon ?? "xml").Trim(), "sql", System.StringComparison.OrdinalIgnoreCase) ? "sql" : "xml";
             var (_, exportHtmlUrl, exportXmlUrl) = _xsltService.RenderTemplate(
                 template, tuKhoa, maDM, giaMax, trangThai, maHD, gioiTinh, saveExport: true, nguon: safeNguon);
 
             TempData["XsltExportedHtmlUrl"] = exportHtmlUrl;
             TempData["XsltExportedXmlUrl"] = exportXmlUrl;
-            TempData["Success"] = $"Đã kết xuất tệp HTML chuẩn in ấn bằng XslCompiledTransform → {exportHtmlUrl}";
+            TempData["Success"] = $"Đã lưu bản in HTML thành công → {exportHtmlUrl}";
             return RedirectToAction(nameof(Index), new { template, tuKhoa, maDM, giaMax, trangThai, maHD, gioiTinh, nguon = safeNguon });
         }
     }

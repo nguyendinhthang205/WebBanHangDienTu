@@ -3,37 +3,37 @@
     ViewData["Title"] = "Cửa hàng Điện tử Chính hãng";
 }
 
-<section class="hero-3col">
-    <aside class="cat-sidebar">
-        <a asp-action="Index" asp-route-maDM="DM02" class="cat-side-link">
-            <span>📱 Điện thoại 5G</span><span class="cat-side-arrow">›</span>
-        </a>
-        <a asp-action="Index" asp-route-maDM="DM01" class="cat-side-link">
-            <span>💻 Laptop &amp; MacBook</span><span class="cat-side-arrow">›</span>
-        </a>
-        <a asp-action="Index" asp-route-maDM="DM03" class="cat-side-link">
-            <span>🖥️ Màn hình Đồ họa 2K</span><span class="cat-side-arrow">›</span>
-        </a>
-        <a asp-action="Index" asp-route-maDM="DM04" class="cat-side-link">
-            <span>🎧 Tai nghe &amp; Âm thanh</span><span class="cat-side-arrow">›</span>
-        </a>
-        <a asp-action="Index" asp-route-maDM="DM05" class="cat-side-link">
-            <span>🎮 Card RTX &amp; SSD NVMe</span><span class="cat-side-arrow">›</span>
-        </a>
-        <a asp-action="Index" asp-route-maDM="DM06" class="cat-side-link">
-            <span>⌨️ Bàn phím &amp; Chuột Pro</span><span class="cat-side-arrow">›</span>
-        </a>
-        <a asp-action="Index" asp-route-khoangGia="duoi5" class="cat-side-link">
-            <span>🔥 Phụ kiện dưới 5 triệu</span><span class="cat-side-arrow">›</span>
-        </a>
-        <a asp-controller="TraCuuDonHang" asp-action="Index" class="cat-side-link">
-            <span>📦 Tra cứu đơn hàng</span><span class="cat-side-arrow">›</span>
-        </a>
-        <a asp-controller="SoSanh" asp-action="Index" class="cat-side-link">
-            <span>⇄ So sánh cấu hình</span><span class="cat-side-arrow">›</span>
-        </a>
-    </aside>
+<nav class="cat-ribbon" aria-label="Danh mục nổi bật">
+    <a asp-action="Index" class="cat-ribbon-pill @(string.IsNullOrEmpty(Model.MaDM) && string.IsNullOrEmpty(Model.KhoangGia) ? "active" : "")">
+        <span>⚡ Tất cả (@Model.TongSanPhamHeThong)</span>
+    </a>
+    <a asp-action="Index" asp-route-maDM="DM02" class="cat-ribbon-pill @(Model.MaDM == "DM02" ? "active" : "")">
+        <span>📱 Điện thoại 5G</span>
+    </a>
+    <a asp-action="Index" asp-route-maDM="DM01" class="cat-ribbon-pill @(Model.MaDM == "DM01" ? "active" : "")">
+        <span>💻 Laptop &amp; MacBook</span>
+    </a>
+    <a asp-action="Index" asp-route-maDM="DM07" class="cat-ribbon-pill @(Model.MaDM == "DM07" ? "active" : "")">
+        <span>📲 Máy tính bảng &amp; iPad</span>
+    </a>
+    <a asp-action="Index" asp-route-maDM="DM03" class="cat-ribbon-pill @(Model.MaDM == "DM03" ? "active" : "")">
+        <span>🖥️ Màn hình 2K/4K</span>
+    </a>
+    <a asp-action="Index" asp-route-maDM="DM04" class="cat-ribbon-pill @(Model.MaDM == "DM04" ? "active" : "")">
+        <span>🎧 Tai nghe &amp; Loa</span>
+    </a>
+    <a asp-action="Index" asp-route-maDM="DM05" class="cat-ribbon-pill @(Model.MaDM == "DM05" ? "active" : "")">
+        <span>🎮 Linh kiện RTX &amp; RAM</span>
+    </a>
+    <a asp-action="Index" asp-route-maDM="DM06" class="cat-ribbon-pill @(Model.MaDM == "DM06" ? "active" : "")">
+        <span>⌨️ Phím &amp; Chuột Pro</span>
+    </a>
+    <a asp-action="Index" asp-route-khoangGia="duoi5" class="cat-ribbon-pill @(Model.KhoangGia == "duoi5" ? "active" : "")">
+        <span>🔥 Dưới 5 triệu</span>
+    </a>
+</nav>
 
+<section class="hero-bento">
     <div id="heroCarousel" class="hero-carousel">
         <div class="hero-slide active">
             <img src="~/images/banners/hero-flagship.jpg" alt="Smartphone Flagship 2026" class="hero-slide-bg" />
@@ -54,12 +54,12 @@
             <img src="~/images/banners/hero-apple.jpg" alt="Hệ sinh thái Apple MacBook M3" class="hero-slide-bg" />
             <div class="hero-slide-overlay">
                 <div class="hero-content">
-                    <span class="hero-kicker">Apple Ecosystem • Chip M3</span>
-                    <h2>MacBook Air M3 &amp; AirPods Pro 2</h2>
-                    <p>Thiết kế nhôm nguyên khối 1.24kg, thời lượng pin bền bỉ đến 18 giờ — giảm thêm 500.000₫ cho Sinh viên.</p>
+                    <span class="hero-kicker">Apple Ecosystem • Chip M3 &amp; M4</span>
+                    <h2>MacBook Air M3 &amp; iPad Pro M4</h2>
+                    <p>Thiết kế nhôm nguyên khối siêu mỏng nhẹ, hiệu năng Apple Silicon vượt trội — giảm thêm 500.000₫ cho Sinh viên.</p>
                     <div class="hero-actions">
                         <a asp-action="ChiTiet" asp-route-id="SP02" class="hero-cta-primary">Mua MacBook Air M3 →</a>
-                        <a asp-action="Index" asp-route-maDM="DM01" class="hero-cta-ghost">Tất cả Laptop</a>
+                        <a asp-action="Index" asp-route-maDM="DM07" class="hero-cta-ghost">Xem iPad Pro M4</a>
                     </div>
                 </div>
             </div>
@@ -94,30 +94,43 @@
         <a asp-action="ChiTiet" asp-route-id="SP01" class="promo-card">
             <img src="~/images/products/sp01.png" alt="ASUS ROG Strix G16 RTX 4060" class="promo-thumb" />
             <div>
-                <span class="promo-tag">GIẢM 3.000.000₫</span>
-                <div class="promo-title">ASUS ROG Strix G16</div>
-                <div class="promo-sub">Core i7 • RTX 4060 • 165Hz</div>
+                <span class="promo-tag">⚡ GIẢM 3.000.000₫</span>
+                <div class="promo-title">ASUS ROG Strix G16 RTX 4060</div>
+                <div class="promo-sub">Core i7 • DDR5 16GB • 165Hz</div>
                 <div class="promo-price">32.990.000 đ</div>
             </div>
         </a>
 
-        <a asp-action="ChiTiet" asp-route-id="SP10" class="promo-card">
-            <img src="~/images/products/sp10.webp" alt="Sony WH-1000XM5" class="promo-thumb" />
+        <a asp-action="ChiTiet" asp-route-id="SP29" class="promo-card">
+            <img src="~/images/products/sp29.jpg" alt="iPad Pro M4 11 inch" class="promo-thumb" />
             <div>
-                <span class="promo-tag promo-tag-blue">BÁN CHẠY #1</span>
-                <div class="promo-title">Sony WH-1000XM5 ANC</div>
-                <div class="promo-sub">Chống ồn 8 Mic • Pin 30h</div>
-                <div class="promo-price">7.490.000 đ</div>
+                <span class="promo-tag promo-tag-blue">★ MỚI VỀ SHOWROOM</span>
+                <div class="promo-title">iPad Pro M4 11" Tandem OLED</div>
+                <div class="promo-sub">Chip M4 • Siêu mỏng 5.3mm</div>
+                <div class="promo-price">27.990.000 đ</div>
             </div>
         </a>
 
-        <a asp-controller="TaiKhoan" asp-action="DangNhap" class="member-banner" style="text-decoration:none;">
-            <div>
-                <strong>Ưu đãi Thành viên &amp; HSSV</strong>
-                <span>Giảm thêm đến 500.000₫ + Trả góp 0%</span>
-            </div>
-            <span style="font-size:18px;">→</span>
-        </a>
+        @if (User.Identity.IsAuthenticated && !User.IsInRole("Admin") && !User.IsInRole("NhanVien"))
+        {
+            <a asp-controller="TaiKhoan" asp-action="DonHangCuaToi" class="member-banner" style="text-decoration:none;">
+                <div>
+                    <strong>Tài khoản &amp; Đơn hàng của bạn</strong>
+                    <span>Xem lịch sử mua hàng &amp; hóa đơn điện tử</span>
+                </div>
+                <span style="font-size:18px;">→</span>
+            </a>
+        }
+        else
+        {
+            <a asp-controller="TaiKhoan" asp-action="DangNhap" class="member-banner" style="text-decoration:none;">
+                <div>
+                    <strong>Ưu đãi Thành viên &amp; HSSV</strong>
+                    <span>Giảm thêm đến 500.000₫ + Trả góp 0%</span>
+                </div>
+                <span style="font-size:18px;">→</span>
+            </a>
+        }
     </div>
 </section>
 
@@ -196,57 +209,6 @@
     </section>
 }
 
-<section class="card">
-    <div class="cat-strip">
-        <a asp-action="Index" class="cat-chip @(string.IsNullOrEmpty(Model.MaDM) && string.IsNullOrEmpty(Model.HangSX) ? "active" : "")">
-            Tất cả sản phẩm (@Model.TongSanPhamHeThong)
-        </a>
-        @foreach (var dm in Model.DanhMucs)
-        {
-            <a asp-action="Index"
-               asp-route-maDM="@dm.MaDM"
-               asp-route-tuKhoa="@Model.TuKhoa"
-               asp-route-khoangGia="@Model.KhoangGia"
-               asp-route-sapXep="@Model.SapXep"
-               class="cat-chip @(string.Equals(Model.MaDM, dm.MaDM, System.StringComparison.OrdinalIgnoreCase) ? "active" : "")">
-                @dm.TenDM
-            </a>
-        }
-    </div>
-
-    <form method="get" asp-action="Index" class="form-grid" style="align-items:end;">
-        <input type="hidden" name="maDM" value="@Model.MaDM" />
-        <input type="hidden" name="hangSX" value="@Model.HangSX" />
-        <div class="form-group" style="margin-bottom:0;">
-            <label>Từ khóa tìm kiếm</label>
-            <input type="text" name="tuKhoa" value="@Model.TuKhoa" class="form-control" placeholder="Nhập tên sản phẩm, thương hiệu, cấu hình..." />
-        </div>
-        <div class="form-group" style="margin-bottom:0;">
-            <label>Khoảng giá</label>
-            <select name="khoangGia" class="form-control">
-                <option value="">Tất cả mức giá</option>
-                @if (Model.KhoangGia == "duoi5") { <option value="duoi5" selected>Dưới 5 triệu</option> } else { <option value="duoi5">Dưới 5 triệu</option> }
-                @if (Model.KhoangGia == "5den15") { <option value="5den15" selected>Từ 5 – 15 triệu</option> } else { <option value="5den15">Từ 5 – 15 triệu</option> }
-                @if (Model.KhoangGia == "15den30") { <option value="15den30" selected>Từ 15 – 30 triệu</option> } else { <option value="15den30">Từ 15 – 30 triệu</option> }
-                @if (Model.KhoangGia == "tren30") { <option value="tren30" selected>Trên 30 triệu</option> } else { <option value="tren30">Trên 30 triệu</option> }
-            </select>
-        </div>
-        <div class="form-group" style="margin-bottom:0;">
-            <label>Sắp xếp theo</label>
-            <select name="sapXep" class="form-control">
-                @if (Model.SapXep == "noibat") { <option value="noibat" selected>Nổi bật nhất</option> } else { <option value="noibat">Nổi bật nhất</option> }
-                @if (Model.SapXep == "gia-tang") { <option value="gia-tang" selected>Giá thấp → cao</option> } else { <option value="gia-tang">Giá thấp → cao</option> }
-                @if (Model.SapXep == "gia-giam") { <option value="gia-giam" selected>Giá cao → thấp</option> } else { <option value="gia-giam">Giá cao → thấp</option> }
-                @if (Model.SapXep == "ten-az") { <option value="ten-az" selected>Tên A → Z</option> } else { <option value="ten-az">Tên A → Z</option> }
-            </select>
-        </div>
-        <div class="toolbar">
-            <button type="submit" class="btn btn-primary">Lọc sản phẩm</button>
-            <a asp-action="Index" class="btn btn-outline">Đặt lại</a>
-        </div>
-    </form>
-</section>
-
 @if (Model.ShowGroupedStorefront && Model.CategorySections.Count > 0)
 {
     @foreach (var sec in Model.CategorySections)
@@ -278,20 +240,54 @@
 }
 else
 {
-    <div class="page-header" style="margin-bottom:14px;">
-        <div>
-            <h2 style="font-size:21px; margin:0; color:#0b132b;">
-                Kết quả tìm kiếm / Lọc (@Model.SanPhams.Count sản phẩm)
+    <section class="card" style="padding:14px 18px;">
+        <div class="cat-strip" style="margin-bottom:10px;">
+            <a asp-action="Index" class="cat-chip @(string.IsNullOrEmpty(Model.MaDM) && string.IsNullOrEmpty(Model.HangSX) ? "active" : "")">
+                Tất cả (@Model.TongSanPhamHeThong)
+            </a>
+            @foreach (var dm in Model.DanhMucs)
+            {
+                <a asp-action="Index"
+                   asp-route-maDM="@dm.MaDM"
+                   asp-route-tuKhoa="@Model.TuKhoa"
+                   asp-route-khoangGia="@Model.KhoangGia"
+                   asp-route-sapXep="@Model.SapXep"
+                   class="cat-chip @(string.Equals(Model.MaDM, dm.MaDM, System.StringComparison.OrdinalIgnoreCase) ? "active" : "")">
+                    @dm.TenDM
+                </a>
+            }
+        </div>
+
+        <form method="get" asp-action="Index" class="toolbar" style="justify-content:space-between;">
+            <input type="hidden" name="maDM" value="@Model.MaDM" />
+            <input type="hidden" name="hangSX" value="@Model.HangSX" />
+            <div class="toolbar" style="flex:1;">
+                <input type="text" name="tuKhoa" value="@Model.TuKhoa" class="form-control" style="max-width:260px;" placeholder="Từ khóa tìm kiếm..." />
+                <select name="khoangGia" class="form-control" style="max-width:170px;">
+                    <option value="">Tất cả mức giá</option>
+                    @if (Model.KhoangGia == "duoi5") { <option value="duoi5" selected>Dưới 5 triệu</option> } else { <option value="duoi5">Dưới 5 triệu</option> }
+                    @if (Model.KhoangGia == "5den15") { <option value="5den15" selected>Từ 5 – 15 triệu</option> } else { <option value="5den15">Từ 5 – 15 triệu</option> }
+                    @if (Model.KhoangGia == "15den30") { <option value="15den30" selected>Từ 15 – 30 triệu</option> } else { <option value="15den30">Từ 15 – 30 triệu</option> }
+                    @if (Model.KhoangGia == "tren30") { <option value="tren30" selected>Trên 30 triệu</option> } else { <option value="tren30">Trên 30 triệu</option> }
+                </select>
+                <select name="sapXep" class="form-control" style="max-width:170px;">
+                    @if (Model.SapXep == "noibat") { <option value="noibat" selected>Nổi bật nhất</option> } else { <option value="noibat">Nổi bật nhất</option> }
+                    @if (Model.SapXep == "gia-tang") { <option value="gia-tang" selected>Giá thấp → cao</option> } else { <option value="gia-tang">Giá thấp → cao</option> }
+                    @if (Model.SapXep == "gia-giam") { <option value="gia-giam" selected>Giá cao → thấp</option> } else { <option value="gia-giam">Giá cao → thấp</option> }
+                    @if (Model.SapXep == "ten-az") { <option value="ten-az" selected>Tên A → Z</option> } else { <option value="ten-az">Tên A → Z</option> }
+                </select>
+                <button type="submit" class="btn btn-primary btn-sm">Áp dụng</button>
+                <a asp-action="Index" class="btn btn-outline btn-sm">Đặt lại</a>
+            </div>
+            <div style="font-size:13px; color:#64748b;">
+                Tìm thấy <strong>@Model.SanPhams.Count</strong> sản phẩm
                 @if (!string.IsNullOrEmpty(Model.HangSX))
                 {
-                    <span class="badge badge-blue" style="margin-left:8px;">Hãng: @Model.HangSX</span>
+                    <span class="badge badge-blue" style="margin-left:6px;">Hãng: @Model.HangSX</span>
                 }
-            </h2>
-        </div>
-        <div class="toolbar">
-            <a asp-action="Index" class="btn btn-outline btn-sm">← Quay lại Trang chủ</a>
-        </div>
-    </div>
+            </div>
+        </form>
+    </section>
 
     @if (Model.SanPhams.Count == 0)
     {
@@ -317,7 +313,7 @@ else
                 <h3>Tin tức Công nghệ &amp; Khuyến mãi</h3>
                 <p>Đánh giá phần cứng chuyên sâu, tư vấn chọn máy và ưu đãi tại NovaTech Store</p>
             </div>
-            <a asp-controller="RssApi" asp-action="Index" class="btn btn-outline btn-sm">Xem thêm tin tức →</a>
+            <a asp-controller="Home" asp-action="TinTuc" class="btn btn-outline btn-sm">Xem thêm tin tức →</a>
         </div>
         <div class="grid-2">
             @foreach (var tin in Model.TinTucs)

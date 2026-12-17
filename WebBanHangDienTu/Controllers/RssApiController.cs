@@ -1,4 +1,5 @@
 using System.Text;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using WebBanHangDienTu.Models;
 using WebBanHangDienTu.Services;
@@ -14,6 +15,7 @@ namespace WebBanHangDienTu.Controllers
             _rssService = rssService;
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpGet("/RssApi")]
         public IActionResult Index()
         {
@@ -66,6 +68,7 @@ namespace WebBanHangDienTu.Controllers
             return Content(xml, "application/xml", Encoding.UTF8);
         }
 
+        [Authorize(Roles = "Admin,NhanVien")]
         [HttpGet("/api/xml/hoadon")]
         public IActionResult ApiHoaDon()
         {

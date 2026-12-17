@@ -1,0 +1,36 @@
+@model CustomerInvoicePrintViewModel
+@{
+    ViewData["Title"] = $"Hóa đơn điện tử {Model.HoaDon?.MaHD}";
+    var hd = Model.HoaDon;
+    var kh = Model.KhachHang;
+}
+
+<div class="page-header">
+    <div>
+        <h1>Phiếu Hóa đơn Điện tử <span class="mono">@hd.MaHD</span></h1>
+        <p>Chứng từ mua hàng chính hãng tại NovaTech Store</p>
+    </div>
+    <div class="toolbar">
+        <button type="button" onclick="window.print()" class="btn btn-primary btn-sm">🖨 In / Lưu PDF</button>
+        <a href="@Model.BackUrl" class="btn btn-outline btn-sm">← Quay lại</a>
+    </div>
+</div>
+
+<section class="card" style="margin-bottom:14px;">
+    <div class="grid-2" style="font-size:13.5px;">
+        <div>
+            <div><strong>Khách hàng:</strong> @(kh?.HoTen ?? hd.TenKH)</div>
+            <div><strong>Số điện thoại:</strong> @(kh?.SoDT ?? "-")</div>
+            <div><strong>Địa chỉ nhận hàng:</strong> @hd.DiaChiGiao</div>
+        </div>
+        <div>
+            <div><strong>Ngày lập:</strong> @hd.NgayLap</div>
+            <div><strong>Phương thức thanh toán:</strong> @hd.PhuongThucTT</div>
+            <div><strong>Trạng thái:</strong> <span class="badge @(hd.TrangThai == "Hoàn thành" ? "badge-green" : hd.TrangThai == "Đang giao" ? "badge-blue" : hd.TrangThai == "Đã hủy" ? "badge-red" : "badge-yellow")">@hd.TrangThai</span></div>
+        </div>
+    </div>
+</section>
+
+<div class="xslt-frame">
+    <iframe title="Chi tiết hóa đơn điện tử" sandbox="allow-same-origin" srcdoc="@Model.XsltItemsHtml"></iframe>
+</div>

@@ -1,12 +1,26 @@
 @{
     ViewData["Title"] = "Không có quyền truy cập";
+    bool isStaff = User.Identity.IsAuthenticated && (User.IsInRole("Admin") || User.IsInRole("NhanVien"));
 }
 
-<section class="card" style="max-width:560px; margin:32px auto; text-align:center; padding:32px;">
+<section class="card" style="max-width:580px; margin:36px auto; text-align:center; padding:34px 28px;">
     <h2 style="color:#dc2626; margin-top:0;">403 — Truy cập bị từ chối</h2>
-    <p style="color:#475569;">Tài khoản hiện tại không có vai trò phù hợp để truy cập chức năng này (yêu cầu quyền <strong>Admin</strong> hoặc <strong>NhanVien</strong>).</p>
-    <div class="toolbar" style="justify-content:center; margin-top:16px;">
+    <p style="color:#475569; margin-bottom:20px;">
+        Tài khoản hiện tại không có quyền truy cập chức năng này. Hệ thống chỉ cho phép đúng vai trò được phân quyền sử dụng tài nguyên tương ứng.
+    </p>
+    <div class="toolbar" style="justify-content:center;">
         <a asp-controller="Home" asp-action="Index" class="btn btn-outline">Về Trang chủ Cửa hàng</a>
-        <a asp-controller="TaiKhoan" asp-action="DangNhap" class="btn btn-primary">Đăng nhập tài khoản khác</a>
+        @if (isStaff)
+        {
+            <a asp-controller="Admin" asp-action="Index" class="btn btn-primary">Về Trang quản trị</a>
+        }
+        else if (User.Identity.IsAuthenticated)
+        {
+            <a asp-controller="TaiKhoan" asp-action="DonHangCuaToi" class="btn btn-primary">Đơn hàng của tôi</a>
+        }
+        else
+        {
+            <a asp-controller="TaiKhoan" asp-action="DangNhap" class="btn btn-primary">Đăng nhập tài khoản khác</a>
+        }
     </div>
 </section>

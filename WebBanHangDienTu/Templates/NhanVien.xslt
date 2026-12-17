@@ -14,7 +14,7 @@
     <html lang="vi">
       <head>
         <meta charset="utf-8" />
-        <title>Danh sách Nhân sự Cửa hàng — Biến đổi XSLT</title>
+        <title>Danh sách Nhân sự Cửa hàng — NovaTech Store</title>
         <style>
           body { font-family: 'Segoe UI', Arial, sans-serif; color: #0f172a; background: #f8fafc; margin: 0; padding: 20px; }
           .xslt-sheet { max-width: 1060px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; }
@@ -35,8 +35,8 @@
           ($kw = '' or contains(translate(HoTen, $srcChars, $dstChars), $kw) or contains(translate(ChucVu, $srcChars, $dstChars), $kw) or contains(translate(@MaNV, $srcChars, $dstChars), $kw))
         ]" />
         <div class="xslt-sheet">
-          <h1>HỒ SƠ ĐỘI NGŨ NHÂN VIÊN NOVATECH STORE (XSLT 1.0)</h1>
-          <p>Nguồn: <code>NhanVien.xml</code> • Mẫu biến đổi: <code>NhanVien.xslt</code></p>
+          <h1>HỒ SƠ ĐỘI NGŨ NHÂN VIÊN NOVATECH STORE</h1>
+          <p>Bảng tổng hợp thông tin nhân sự showroom và quỹ lương cơ bản</p>
           <table>
             <thead>
               <tr>

@@ -1,11 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <DanhSachSanPham>
-  <SanPham MaSP="SP01" MaDM="DM01" NoiBat="true">
-    <TenSP>ASUS ROG Strix G16 RTX 4060</TenSP>
-    <HangSX>ASUS</HangSX>
-    <DonGia>32990000</DonGia>
-    <GiaGoc>35990000</GiaGoc>
-    <SoLuongTon>14</SoLuongTon>
+  <SanPham MaSP="SP01" MaDM="DM01" NoiBat="true">`n    <TenSP>ASUS ROG Strix G16 RTX 4060</TenSP>`n    <HangSX>ASUS</HangSX>`n    <DonGia>32990000</DonGia>`n    <GiaGoc>35990000</GiaGoc>`n    <SoLuongTon>14</SoLuongTon>
     <BaoHanhThang>24</BaoHanhThang>
     <ThongSoKyThuat>Intel Core i7-13650HX | RAM 16GB DDR5 | SSD 512GB NVMe | RTX 4060 8GB | 16" FHD+ 165Hz</ThongSoKyThuat>
     <MoTa>Laptop gaming hiệu năng cao với tản nhiệt 3 quạt ROG Intelligent Cooling, màn hình 165Hz chuẩn màu 100% sRGB.</MoTa>
@@ -99,7 +94,12 @@
     <ThongSoKyThuat>Dimensity 9300+ | RAM 12GB | 512GB | 6.67" AMOLED 144Hz | Camera Leica 50MP | Sạc 120W</ThongSoKyThuat>
     <MoTa>Cấu hình đỉnh cao trong tầm giá cận cao cấp, ống kính Leica Summilux chụp đêm xuất sắc và sạc siêu nhanh 120W.</MoTa>
     <HinhAnh>/images/products/sp06.jpg</HinhAnh>
-    <DanhSachDanhGia />
+    <DanhSachDanhGia>
+      <DanhGia Sao="5" Ngay="2026-03-21">
+        <NguoiDanhGia>Bùi Tuấn Kiệt</NguoiDanhGia>
+        <NoiDung>Ống kính Leica chụp chân dung ban đêm quá nét, sạc 120W hơn 20 phút đầy pin.</NoiDung>
+      </DanhGia>
+    </DanhSachDanhGia>
   </SanPham>
   <SanPham MaSP="SP07" MaDM="DM03" NoiBat="true">
     <TenSP>Màn hình LG UltraGear 27GR75Q 27" 2K 165Hz</TenSP>
@@ -128,7 +128,12 @@
     <ThongSoKyThuat>27 inch QHD | IPS Black 2000:1 | 120Hz | 98% DCI-P3 | ComfortView Plus | USB-C Hub</ThongSoKyThuat>
     <MoTa>Tấm nền IPS Black cho độ tương phản gấp đôi IPS thường, cực kỳ lý tưởng cho lập trình viên và nhà thiết kế.</MoTa>
     <HinhAnh>/images/products/sp08.png</HinhAnh>
-    <DanhSachDanhGia />
+    <DanhSachDanhGia>
+      <DanhGia Sao="5" Ngay="2026-03-22">
+        <NguoiDanhGia>Đỗ Thị Lan Anh</NguoiDanhGia>
+        <NoiDung>Tấm nền IPS Black hiển thị màu đen rất sâu, đọc code cả ngày dịu mắt nhờ tần số 120Hz.</NoiDung>
+      </DanhGia>
+    </DanhSachDanhGia>
   </SanPham>
   <SanPham MaSP="SP09" MaDM="DM03" NoiBat="false">
     <TenSP>Màn hình ASUS ProArt PA278QV 27" 2K IPS</TenSP>
@@ -140,7 +145,12 @@
     <ThongSoKyThuat>27 inch WQHD | 100% sRGB &amp; Rec.709 | Delta E &lt; 2 | Calman Verified | DisplayPort/HDMI</ThongSoKyThuat>
     <MoTa>Màn hình đồ họa chuyên dụng được cân màu sẵn tại nhà máy, đảm bảo độ chính xác màu sắc tuyệt đối.</MoTa>
     <HinhAnh>/images/products/sp09.png</HinhAnh>
-    <DanhSachDanhGia />
+    <DanhSachDanhGia>
+      <DanhGia Sao="5" Ngay="2026-03-19">
+        <NguoiDanhGia>Ngô Phương Linh</NguoiDanhGia>
+        <NoiDung>Mua làm thiết kế in ấn chuẩn màu ngay từ lúc mở hộp, không cần cân chỉnh lại nhiều.</NoiDung>
+      </DanhGia>
+    </DanhSachDanhGia>
   </SanPham>
   <SanPham MaSP="SP10" MaDM="DM04" NoiBat="true">
     <TenSP>Tai nghe Sony WH-1000XM5 Chống ồn chủ động</TenSP>
@@ -169,7 +179,12 @@
     <ThongSoKyThuat>Chip Apple H2 | Chống ồn thích ứng ANC | Âm thanh không gian | Hộp sạc MagSafe USB-C | IP54</ThongSoKyThuat>
     <MoTa>Chuyển đổi mượt mà giữa iPhone, iPad và MacBook với tính năng Xuyên âm thông minh và tìm kiếm chính xác.</MoTa>
     <HinhAnh>/images/products/sp11.png</HinhAnh>
-    <DanhSachDanhGia />
+    <DanhSachDanhGia>
+      <DanhGia Sao="5" Ngay="2026-03-11">
+        <NguoiDanhGia>Trần Thảo Vy</NguoiDanhGia>
+        <NoiDung>Chuyển đổi tự động giữa MacBook và iPhone cực mượt, chế độ xuyên âm nghe tự nhiên.</NoiDung>
+      </DanhGia>
+    </DanhSachDanhGia>
   </SanPham>
   <SanPham MaSP="SP12" MaDM="DM04" NoiBat="false">
     <TenSP>Loa Bluetooth Marshall Emberton II</TenSP>
@@ -181,7 +196,12 @@
     <ThongSoKyThuat>Công suất 20W True Stereophonic 360° | Pin 30 giờ | Chống nước bụi IP67 | Bluetooth 5.1</ThongSoKyThuat>
     <MoTa>Thiết kế cổ điển biểu tượng Marshall, âm thanh đa hướng giàu nội lực, gọn nhẹ mang đi mọi nơi.</MoTa>
     <HinhAnh>/images/products/sp12.jpg</HinhAnh>
-    <DanhSachDanhGia />
+    <DanhSachDanhGia>
+      <DanhGia Sao="5" Ngay="2026-03-20">
+        <NguoiDanhGia>Phan Đức Mạnh</NguoiDanhGia>
+        <NoiDung>Thiết kế đẹp bày bàn làm việc rất sang, mang đi dã ngoại không lo mưa nhẹ nhờ IP67.</NoiDung>
+      </DanhGia>
+    </DanhSachDanhGia>
   </SanPham>
   <SanPham MaSP="SP13" MaDM="DM05" NoiBat="true">
     <TenSP>Card đồ họa ASUS Dual RTX 4070 SUPER 12GB</TenSP>
@@ -210,7 +230,12 @@
     <ThongSoKyThuat>Dung lượng 2TB | Chuẩn M.2 2280 PCIe Gen4 x4 | Đọc 7450MB/s | Ghi 6900MB/s | TBW 1200TB</ThongSoKyThuat>
     <MoTa>Ổ cứng SSD NVMe tốc độ dẫn đầu cho PC gaming, workstation và nâng cấp PlayStation 5.</MoTa>
     <HinhAnh>/images/products/sp14.webp</HinhAnh>
-    <DanhSachDanhGia />
+    <DanhSachDanhGia>
+      <DanhGia Sao="5" Ngay="2026-03-09">
+        <NguoiDanhGia>Nguyễn Minh Khôi</NguoiDanhGia>
+        <NoiDung>Cài vào ROG Strix G16 copy project vài chục GB chỉ mất mấy giây, nhiệt độ ổn định.</NoiDung>
+      </DanhGia>
+    </DanhSachDanhGia>
   </SanPham>
   <SanPham MaSP="SP15" MaDM="DM06" NoiBat="false">
     <TenSP>Bàn phím cơ Keychron Q1 Pro QMK/VIA</TenSP>
@@ -222,7 +247,12 @@
     <ThongSoKyThuat>Layout 75% | Nhôm CNC nguyên khối | Gasket Mount | Hot-swap | Bluetooth 5.1 / Type-C | Switch Banana</ThongSoKyThuat>
     <MoTa>Bàn phím cơ custom cao cấp hỗ trợ lập trình phím QMK/VIA, tương thích hoàn hảo Windows và macOS.</MoTa>
     <HinhAnh>/images/products/sp15.jpg</HinhAnh>
-    <DanhSachDanhGia />
+    <DanhSachDanhGia>
+      <DanhGia Sao="5" Ngay="2026-03-17">
+        <NguoiDanhGia>Lê Quang Vinh</NguoiDanhGia>
+        <NoiDung>Khung nhôm đầm chắc tay, tiếng gõ trầm ấm không cần mod thêm nhiều.</NoiDung>
+      </DanhGia>
+    </DanhSachDanhGia>
   </SanPham>
   <SanPham MaSP="SP16" MaDM="DM06" NoiBat="true">
     <TenSP>Chuột không dây Logitech MX Master 3S</TenSP>
@@ -238,6 +268,244 @@
       <DanhGia Sao="5" Ngay="2026-03-14">
         <NguoiDanhGia>Bùi Tuấn Kiệt</NguoiDanhGia>
         <NoiDung>Con lăn vô cực MagSpeed cuộn code rất đã tay, click êm ru không làm phiền đồng nghiệp.</NoiDung>
+      </DanhGia>
+    </DanhSachDanhGia>
+  </SanPham>
+  <SanPham MaSP="SP19" MaDM="DM01" NoiBat="true">
+    <TenSP>Lenovo Legion Slim 5 Ryzen 7 RTX 4060</TenSP>
+    <HangSX>Lenovo</HangSX>
+    <DonGia>30990000</DonGia>
+    <GiaGoc>33990000</GiaGoc>
+    <SoLuongTon>12</SoLuongTon>
+    <BaoHanhThang>24</BaoHanhThang>
+    <ThongSoKyThuat>AMD Ryzen 7 8845HS | RAM 16GB DDR5 | SSD 512GB NVMe | RTX 4060 8GB | 16" WQXGA 165Hz</ThongSoKyThuat>
+    <MoTa>Laptop gaming mỏng gọn mặt lưng kim loại tinh tế, tản nhiệt ColdFront hiệu quả cùng màn hình 2K+ 165Hz sắc nét.</MoTa>
+    <HinhAnh>/images/products/sp19.jpg</HinhAnh>
+    <DanhSachDanhGia>
+      <DanhGia Sao="5" Ngay="2026-03-27">
+        <NguoiDanhGia>Đặng Quốc Hưng</NguoiDanhGia>
+        <NoiDung>Thiết kế gọn gàng mang đi họp vẫn lịch sự mà tối về chiến game 2K mượt hết nấc.</NoiDung>
+      </DanhGia>
+    </DanhSachDanhGia>
+  </SanPham>
+  <SanPham MaSP="SP20" MaDM="DM01" NoiBat="false">
+    <TenSP>HP Spectre x360 14 OLED Core Ultra 7</TenSP>
+    <HangSX>HP</HangSX>
+    <DonGia>42990000</DonGia>
+    <GiaGoc>45990000</GiaGoc>
+    <SoLuongTon>7</SoLuongTon>
+    <BaoHanhThang>24</BaoHanhThang>
+    <ThongSoKyThuat>Intel Core Ultra 7 155H | RAM 32GB LPDDR5X | SSD 1TB NVMe | Xoay gập 360° | 14" 2.8K OLED 120Hz</ThongSoKyThuat>
+    <MoTa>Ultrabook 2-trong-1 cao cấp nhất của HP với màn hình cảm ứng OLED 2.8K rực rỡ, hỗ trợ bút cảm ứng đi kèm.</MoTa>
+    <HinhAnh>/images/products/sp20.jpg</HinhAnh>
+    <DanhSachDanhGia>
+      <DanhGia Sao="5" Ngay="2026-03-25">
+        <NguoiDanhGia>Ngô Phương Linh</NguoiDanhGia>
+        <NoiDung>Gập thành máy tính bảng phác thảo ý tưởng cực kỳ tiện, RAM 32GB chạy đa nhiệm rất thoải mái.</NoiDung>
+      </DanhGia>
+    </DanhSachDanhGia>
+  </SanPham>
+  <SanPham MaSP="SP21" MaDM="DM02" NoiBat="true">
+    <TenSP>OPPO Find X8 Pro 5G Hasselblad 512GB</TenSP>
+    <HangSX>OPPO</HangSX>
+    <DonGia>24990000</DonGia>
+    <GiaGoc>27990000</GiaGoc>
+    <SoLuongTon>15</SoLuongTon>
+    <BaoHanhThang>18</BaoHanhThang>
+    <ThongSoKyThuat>Dimensity 9400 | RAM 16GB | 512GB | 6.78" LTPO AMOLED 120Hz | Camera Hasselblad 4x50MP | Sạc 80W</ThongSoKyThuat>
+    <MoTa>Flagship nhiếp ảnh hợp tác cùng Hasselblad, trang bị nút chụp nhanh chuyên dụng và pin silicon-carbon 5910mAh.</MoTa>
+    <HinhAnh>/images/products/sp21.jpg</HinhAnh>
+    <DanhSachDanhGia>
+      <DanhGia Sao="5" Ngay="2026-03-29">
+        <NguoiDanhGia>Hoàng Hải Yến</NguoiDanhGia>
+        <NoiDung>Màu trắng ngọc trai rất sang, chụp chân dung xóa phông Hasselblad đẹp không cần chỉnh app.</NoiDung>
+      </DanhGia>
+    </DanhSachDanhGia>
+  </SanPham>
+  <SanPham MaSP="SP22" MaDM="DM02" NoiBat="false">
+    <TenSP>iPhone 15 128GB Chính hãng VN/A</TenSP>
+    <HangSX>Apple</HangSX>
+    <DonGia>18990000</DonGia>
+    <GiaGoc>21990000</GiaGoc>
+    <SoLuongTon>28</SoLuongTon>
+    <BaoHanhThang>12</BaoHanhThang>
+    <ThongSoKyThuat>Chip Apple A16 Bionic | Bộ nhớ 128GB | 6.1" Super Retina XDR | Camera 48MP | Cổng USB-C</ThongSoKyThuat>
+    <MoTa>Lựa chọn iPhone chính hãng tối ưu giá nhất với màn hình Dynamic Island, mặt lưng kính pha màu thời thượng và cổng USB-C.</MoTa>
+    <HinhAnh>/images/products/sp22.jpg</HinhAnh>
+    <DanhSachDanhGia>
+      <DanhGia Sao="5" Ngay="2026-03-22">
+        <NguoiDanhGia>Huỳnh Bảo Trâm</NguoiDanhGia>
+        <NoiDung>Bản màu xanh dương nhạt cực đẹp, cầm gọn một tay rất nhẹ và dùng chung cáp Type-C với MacBook.</NoiDung>
+      </DanhGia>
+    </DanhSachDanhGia>
+  </SanPham>
+  <SanPham MaSP="SP23" MaDM="DM03" NoiBat="true">
+    <TenSP>Màn hình Samsung Odyssey G7 32" 4K 144Hz</TenSP>
+    <HangSX>Samsung</HangSX>
+    <DonGia>15490000</DonGia>
+    <GiaGoc>17990000</GiaGoc>
+    <SoLuongTon>9</SoLuongTon>
+    <BaoHanhThang>24</BaoHanhThang>
+    <ThongSoKyThuat>32 inch UHD 4K | IPS 1ms GtG | 144Hz | DisplayHDR 400 &amp; G-Sync | Tích hợp Smart TV</ThongSoKyThuat>
+    <MoTa>Màn hình 4K 144Hz đa năng vừa chiến game AAA sắc nét vừa tích hợp Smart Hub xem Netflix/YouTube độc lập không cần PC.</MoTa>
+    <HinhAnh>/images/products/sp23.jpg</HinhAnh>
+    <DanhSachDanhGia>
+      <DanhGia Sao="5" Ngay="2026-03-31">
+        <NguoiDanhGia>Phạm Trung Kiên</NguoiDanhGia>
+        <NoiDung>4K 32 inch quá đã cho vừa code vừa xem phim, kỹ thuật viên hỗ trợ cân màu tận tình.</NoiDung>
+      </DanhGia>
+    </DanhSachDanhGia>
+  </SanPham>
+  <SanPham MaSP="SP24" MaDM="DM04" NoiBat="true">
+    <TenSP>Loa Bluetooth JBL Charge 5 Wi-Fi</TenSP>
+    <HangSX>JBL</HangSX>
+    <DonGia>4890000</DonGia>
+    <GiaGoc>5490000</GiaGoc>
+    <SoLuongTon>22</SoLuongTon>
+    <BaoHanhThang>12</BaoHanhThang>
+    <ThongSoKyThuat>Công suất 40W JBL Pro Sound | Wi-Fi &amp; AirPlay 2 | Pin 20 giờ | Sạc ngược dự phòng | IP67</ThongSoKyThuat>
+    <MoTa>Phiên bản nâng cấp hỗ trợ phát nhạc chất lượng lossless qua Wi-Fi và AirPlay 2, âm bass uy lực đặc trưng của JBL.</MoTa>
+    <HinhAnh>/images/products/sp24.jpg</HinhAnh>
+    <DanhSachDanhGia>
+      <DanhGia Sao="5" Ngay="2026-03-29">
+        <NguoiDanhGia>Hoàng Hải Yến</NguoiDanhGia>
+        <NoiDung>Phát nhạc qua Wi-Fi rất ổn định không bị ngắt khi có cuộc gọi tới điện thoại.</NoiDung>
+      </DanhGia>
+    </DanhSachDanhGia>
+  </SanPham>
+  <SanPham MaSP="SP25" MaDM="DM04" NoiBat="false">
+    <TenSP>Tai nghe Sennheiser Momentum 4 Wireless</TenSP>
+    <HangSX>Sennheiser</HangSX>
+    <DonGia>7990000</DonGia>
+    <GiaGoc>9490000</GiaGoc>
+    <SoLuongTon>13</SoLuongTon>
+    <BaoHanhThang>24</BaoHanhThang>
+    <ThongSoKyThuat>Driver 42mm Audiophile | Adaptive ANC | AptX Adaptive | Pin 60 giờ | Điều khiển cảm ứng</ThongSoKyThuat>
+    <MoTa>Chất âm chuẩn Đức rộng mở chi tiết vượt trội trong phân khúc không dây cùng thời lượng pin kỷ lục lên tới 60 giờ.</MoTa>
+    <HinhAnh>/images/products/sp25.jpg</HinhAnh>
+    <DanhSachDanhGia>
+      <DanhGia Sao="5" Ngay="2026-03-28">
+        <NguoiDanhGia>Nguyễn Minh Khôi</NguoiDanhGia>
+        <NoiDung>Pin 60 tiếng dùng cả hai tuần mới phải sạc một lần, chất âm tách bạch nghe lossless rất phê.</NoiDung>
+      </DanhGia>
+    </DanhSachDanhGia>
+  </SanPham>
+  <SanPham MaSP="SP26" MaDM="DM05" NoiBat="true">
+    <TenSP>RAM Kingston Fury Beast RGB DDR5 32GB 6000MHz</TenSP>
+    <HangSX>Kingston</HangSX>
+    <DonGia>3290000</DonGia>
+    <GiaGoc>3790000</GiaGoc>
+    <SoLuongTon>26</SoLuongTon>
+    <BaoHanhThang>36</BaoHanhThang>
+    <ThongSoKyThuat>Kit 2x16GB DDR5 | Bus 6000MT/s CL30 | Intel XMP 3.0 &amp; AMD EXPO | Tản nhiệt nhôm LED RGB</ThongSoKyThuat>
+    <MoTa>Bộ nhớ RAM DDR5 hiệu năng cao độ trễ thấp CL30 tối ưu cho CPU Ryzen 7000/9000 và Intel Core thế hệ 14.</MoTa>
+    <HinhAnh>/images/products/sp26.jpg</HinhAnh>
+    <DanhSachDanhGia>
+      <DanhGia Sao="5" Ngay="2026-03-27">
+        <NguoiDanhGia>Đặng Quốc Hưng</NguoiDanhGia>
+        <NoiDung>Bật XMP lên đúng 6000MHz ngay từ lần boot đầu, LED RGB đồng bộ mượt với mainboard ASUS.</NoiDung>
+      </DanhGia>
+    </DanhSachDanhGia>
+  </SanPham>
+  <SanPham MaSP="SP27" MaDM="DM05" NoiBat="false">
+    <TenSP>Nguồn máy tính Corsair RM850e 850W 80 Plus Gold</TenSP>
+    <HangSX>Corsair</HangSX>
+    <DonGia>3690000</DonGia>
+    <GiaGoc>4190000</GiaGoc>
+    <SoLuongTon>18</SoLuongTon>
+    <BaoHanhThang>84</BaoHanhThang>
+    <ThongSoKyThuat>Công suất 850W thực | Chuẩn ATX 3.0 &amp; PCIe 5.0 | 80 Plus Gold | Full Modular | Quạt 120mm êm ái</ThongSoKyThuat>
+    <MoTa>Bộ nguồn Full Modular nhỏ gọn tích hợp sẵn dây 12VHPWR cho card đồ họa RTX 40 Series, vận hành cực kỳ yên tĩnh.</MoTa>
+    <HinhAnh>/images/products/sp27.jpg</HinhAnh>
+    <DanhSachDanhGia>
+      <DanhGia Sao="5" Ngay="2026-03-30">
+        <NguoiDanhGia>Phạm Trung Kiên</NguoiDanhGia>
+        <NoiDung>Dây dẹt mềm dễ đi dây gọn thùng máy, kéo RTX 4070 SUPER chạy êm ru không nghe tiếng quạt.</NoiDung>
+      </DanhGia>
+    </DanhSachDanhGia>
+  </SanPham>
+  <SanPham MaSP="SP28" MaDM="DM06" NoiBat="true">
+    <TenSP>Webcam Logitech MX Brio 4K Ultra HD</TenSP>
+    <HangSX>Logitech</HangSX>
+    <DonGia>4190000</DonGia>
+    <GiaGoc>4890000</GiaGoc>
+    <SoLuongTon>14</SoLuongTon>
+    <BaoHanhThang>12</BaoHanhThang>
+    <ThongSoKyThuat>Video 4K 30fps / 1080p 60fps | Cảm biến lớn Sony STARVIS | Micro kép lọc ồn | Nắp che bảo mật</ThongSoKyThuat>
+    <MoTa>Webcam đầu bảng cho họp trực tuyến, giảng dạy và livestream với cảm biến lớn gấp đôi thu sáng rõ nét trong phòng tối.</MoTa>
+    <HinhAnh>/images/products/sp28.jpg</HinhAnh>
+    <DanhSachDanhGia>
+      <DanhGia Sao="5" Ngay="2026-03-30">
+        <NguoiDanhGia>Phạm Trung Kiên</NguoiDanhGia>
+        <NoiDung>Hình ảnh 4K trong trẻo như máy ảnh, thân nhôm nguyên khối gắn lên màn hình rất chắc chắn.</NoiDung>
+      </DanhGia>
+    </DanhSachDanhGia>
+  </SanPham>
+  <SanPham MaSP="SP29" MaDM="DM07" NoiBat="true">
+    <TenSP>iPad Pro M4 11 inch Wi-Fi 256GB</TenSP>
+    <HangSX>Apple</HangSX>
+    <DonGia>27990000</DonGia>
+    <GiaGoc>29990000</GiaGoc>
+    <SoLuongTon>14</SoLuongTon>
+    <BaoHanhThang>12</BaoHanhThang>
+    <ThongSoKyThuat>Chip Apple M4 9-Core | 8GB / 256GB | 11" Tandem OLED 120Hz | Siêu mỏng 5.3mm | Hỗ trợ Pencil Pro</ThongSoKyThuat>
+    <MoTa>Chiếc iPad Pro mỏng nhất lịch sử Apple với màn hình hai lớp Tandem OLED siêu rực rỡ và sức mạnh chip M4 AI vượt trội.</MoTa>
+    <HinhAnh>/images/products/sp29.jpg</HinhAnh>
+    <DanhSachDanhGia>
+      <DanhGia Sao="5" Ngay="2026-03-25">
+        <NguoiDanhGia>Vũ Thị Minh Châu</NguoiDanhGia>
+        <NoiDung>Màn hình Tandem OLED nhìn ngoài nắng vẫn sắc nét, thân máy mỏng nhẹ cầm vẽ cả buổi không mỏi tay.</NoiDung>
+      </DanhGia>
+    </DanhSachDanhGia>
+  </SanPham>
+  <SanPham MaSP="SP30" MaDM="DM07" NoiBat="true">
+    <TenSP>Samsung Galaxy Tab S10+ 5G 256GB kèm S-Pen</TenSP>
+    <HangSX>Samsung</HangSX>
+    <DonGia>24490000</DonGia>
+    <GiaGoc>27990000</GiaGoc>
+    <SoLuongTon>11</SoLuongTon>
+    <BaoHanhThang>12</BaoHanhThang>
+    <ThongSoKyThuat>Dimensity 9300+ | RAM 12GB / 256GB | 12.4" Dynamic AMOLED 2X 120Hz | Kháng nước IP68 | Tặng S-Pen</ThongSoKyThuat>
+    <MoTa>Tablet Android cao cấp tích hợp Galaxy AI hỗ trợ tóm tắt ghi chú, chống chói màn hình và bút S-Pen độ trễ siêu thấp.</MoTa>
+    <HinhAnh>/images/products/sp30.jpg</HinhAnh>
+    <DanhSachDanhGia>
+      <DanhGia Sao="5" Ngay="2026-03-29">
+        <NguoiDanhGia>Ngô Phương Linh</NguoiDanhGia>
+        <NoiDung>Tặng sẵn bút S-Pen nên mua về dùng được ngay, chế độ Samsung DeX làm việc tiện như laptop.</NoiDung>
+      </DanhGia>
+    </DanhSachDanhGia>
+  </SanPham>
+  <SanPham MaSP="SP31" MaDM="DM07" NoiBat="false">
+    <TenSP>iPad Air M2 11 inch Wi-Fi 128GB</TenSP>
+    <HangSX>Apple</HangSX>
+    <DonGia>16490000</DonGia>
+    <GiaGoc>17990000</GiaGoc>
+    <SoLuongTon>21</SoLuongTon>
+    <BaoHanhThang>12</BaoHanhThang>
+    <ThongSoKyThuat>Chip Apple M2 8-Core | Bộ nhớ 128GB | 11" Liquid Retina | Camera ngang Center Stage | Wi-Fi 6E</ThongSoKyThuat>
+    <MoTa>Mẫu iPad cân bằng hoàn hảo nhất giữa hiệu năng chip M2 mạnh mẽ, camera đặt ngang tiện học online và mức giá dễ tiếp cận.</MoTa>
+    <HinhAnh>/images/products/sp31.jpg</HinhAnh>
+    <DanhSachDanhGia>
+      <DanhGia Sao="5" Ngay="2026-03-24">
+        <NguoiDanhGia>Trần Thảo Vy</NguoiDanhGia>
+        <NoiDung>Màu xanh dương rất tươi, chip M2 chạy ghi chú GoodNotes và dựng video CapCut mượt mà.</NoiDung>
+      </DanhGia>
+    </DanhSachDanhGia>
+  </SanPham>
+  <SanPham MaSP="SP32" MaDM="DM07" NoiBat="false">
+    <TenSP>Xiaomi Pad 7 Pro 11.2 inch 8GB/256GB</TenSP>
+    <HangSX>Xiaomi</HangSX>
+    <DonGia>12990000</DonGia>
+    <GiaGoc>14490000</GiaGoc>
+    <SoLuongTon>16</SoLuongTon>
+    <BaoHanhThang>18</BaoHanhThang>
+    <ThongSoKyThuat>Snapdragon 8s Gen 3 | RAM 8GB / 256GB | 11.2" 3.2K 144Hz | 4 Loa Dolby Atmos | Sạc nhanh 67W</ThongSoKyThuat>
+    <MoTa>Máy tính bảng hiệu năng cao trong tầm giá 12 triệu với màn hình tỷ lệ 3:2 độ phân giải 3.2K 144Hz sắc nét và 4 loa sống động.</MoTa>
+    <HinhAnh>/images/products/sp32.jpg</HinhAnh>
+    <DanhSachDanhGia>
+      <DanhGia Sao="5" Ngay="2026-03-26">
+        <NguoiDanhGia>Lê Quang Vinh</NguoiDanhGia>
+        <NoiDung>Màn hình 144Hz siêu mượt, tỷ lệ 3:2 đọc tài liệu PDF và sách kỹ thuật rất rộng rãi.</NoiDung>
       </DanhGia>
     </DanhSachDanhGia>
   </SanPham>

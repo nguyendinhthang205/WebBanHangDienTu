@@ -231,7 +231,8 @@ namespace WebBanHangDienTu.Services
         /// </summary>
         public (bool ok, string message, HoaDonModel hoaDon, KhachHangModel khachHang, List<HoaDonLineViewModel> lines) CreateOnlineOrder(
             CheckoutRequest req,
-            List<(string maSP, int soLuong)> items)
+            List<(string maSP, int soLuong)> items,
+            string preferredMaKH = null)
         {
             if (req == null)
                 return (false, "Thiếu thông tin đặt hàng.", null, null, null);
@@ -263,10 +264,21 @@ namespace WebBanHangDienTu.Services
                 if (!stockOk)
                     return (false, stockErr, null, null, null);
 
-                // Tồn kho hợp lệ 100% -> lúc này mới tìm hoặc tạo Khách hàng
-                var (custOk, custMsg, customer) = _danhMucService.FindOrCreateCustomer(req.HoTen, req.SoDT, req.Email, req.DiaChiGiao);
-                if (!custOk || customer == null)
-                    return (false, custMsg, null, null, null);
+                // Tồn kho hợp lệ 100% -> ưu tiên gắn vào hồ sơ khách hàng đang đăng nhập (nếu có), ngược lại tìm/tạo theo SĐT
+                KhachHangModel customer = null;
+                if (!string.IsNullOrWhiteSpace(preferredMaKH))
+                {
+                    customer = _danhMucService.GetAllKhachHang()
+                        .FirstOrDefault(k => string.Equals(k.MaKH, preferredMaKH.Trim(), StringComparison.OrdinalIgnoreCase));
+                }
+
+                if (customer == null)
+                {
+                    var (custOk, custMsg, createdOrFound) = _danhMucService.FindOrCreateCustomer(req.HoTen, req.SoDT, req.Email, req.DiaChiGiao);
+                    if (!custOk || createdOrFound == null)
+                        return (false, custMsg, null, null, null);
+                    customer = createdOrFound;
+                }
 
                 var (ok, message, hoaDon, lines) = CreateOrder(
                     customer.MaKH,
@@ -630,32 +642,32 @@ namespace WebBanHangDienTu.Services
         public (string fileName, string url) ExportXElementHtmlReport()
         {
             var analytics = BuildAnalyticsViewModel();
-            const string outFile = "BaoCaoDoanhThu_XElement.html";
+            const string outFile = "BaoCaoDoanhThu.html";
 
             var html = new XElement("html",
                 new XAttribute("lang", "vi"),
                 new XElement("head",
                     new XElement("meta", new XAttribute("charset", "utf-8")),
-                    new XElement("title", "Báo cáo Doanh thu & Danh mục (XElement -> HTML)"),
+                    new XElement("title", "Báo cáo Doanh thu & Danh mục — NovaTech Store"),
                     new XElement("style",
-                        "body{font-family:'Segoe UI',Arial,sans-serif;background:#f8fafc;color:#0f172a;padding:24px;margin:0}" +
-                        ".box{max-width:1040px;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px}" +
-                        "h1{margin:0 0 6px;font-size:21px;color:#1e3a8a} h2{margin:22px 0 10px;font-size:16px;color:#0f766e}" +
+                        "body{font-family:'Segoe UI',Arial,sans-serif;background:#f7f6f2;color:#111113;padding:24px;margin:0}" +
+                        ".box{max-width:1040px;margin:0 auto;background:#fff;border:1px solid #e4e2da;border-radius:12px;padding:24px}" +
+                        "h1{margin:0 0 6px;font-size:21px;color:#111113} h2{margin:22px 0 10px;font-size:16px;color:#c2410c}" +
                         "table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}" +
-                        "th{background:#0f172a;color:#fff;text-align:left;padding:9px 12px} td{padding:9px 12px;border-bottom:1px solid #e2e8f0}" +
+                        "th{background:#111113;color:#fff;text-align:left;padding:9px 12px} td{padding:9px 12px;border-bottom:1px solid #e4e2da}" +
                         ".num{text-align:right} .kpis{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0}" +
-                        ".kpi{flex:1;min-width:180px;background:#eff6ff;border-radius:8px;padding:12px 14px}")),
+                        ".kpi{flex:1;min-width:180px;background:#fff7ed;border-left:4px solid #ea580c;border-radius:8px;padding:12px 14px}")),
                 new XElement("body",
                     new XElement("div", new XAttribute("class", "box"),
-                        new XElement("h1", "BÁO CÁO PHÂN TÍCH DOANH THU ĐIỆN TỬ (XElement → HTML)"),
-                        new XElement("p", $"Khởi tạo bằng cây đối tượng XElement (LINQ to XML) lúc {DateTime.Now:dd/MM/yyyy HH:mm:ss} — NovaTech Store"),
+                        new XElement("h1", "BÁO CÁO PHÂN TÍCH DOANH THU ĐIỆN TỬ"),
+                        new XElement("p", $"Thời gian xuất báo cáo: {DateTime.Now:dd/MM/yyyy HH:mm:ss} — NovaTech Store"),
                         new XElement("div", new XAttribute("class", "kpis"),
-                            new XElement("div", new XAttribute("class", "kpi"), new XElement("small", "Tổng doanh thu (Sum)"), new XElement("div", new XElement("strong", VietnameseHelper.FormatMoney(analytics.TongDoanhThu)))),
-                            new XElement("div", new XAttribute("class", "kpi"), new XElement("small", "Trung bình đơn (Avg)"), new XElement("div", new XElement("strong", VietnameseHelper.FormatMoney(analytics.DonHangTrungBinh)))),
-                            new XElement("div", new XAttribute("class", "kpi"), new XElement("small", "Đơn cao nhất (Max)"), new XElement("div", new XElement("strong", VietnameseHelper.FormatMoney(analytics.DonHangCaoNhat)))),
-                            new XElement("div", new XAttribute("class", "kpi"), new XElement("small", "Đơn thấp nhất (Min)"), new XElement("div", new XElement("strong", VietnameseHelper.FormatMoney(analytics.DonHangThapNhat))))
+                            new XElement("div", new XAttribute("class", "kpi"), new XElement("small", "Tổng doanh thu"), new XElement("div", new XElement("strong", VietnameseHelper.FormatMoney(analytics.TongDoanhThu)))),
+                            new XElement("div", new XAttribute("class", "kpi"), new XElement("small", "Giá trị đơn trung bình"), new XElement("div", new XElement("strong", VietnameseHelper.FormatMoney(analytics.DonHangTrungBinh)))),
+                            new XElement("div", new XAttribute("class", "kpi"), new XElement("small", "Đơn hàng cao nhất"), new XElement("div", new XElement("strong", VietnameseHelper.FormatMoney(analytics.DonHangCaoNhat)))),
+                            new XElement("div", new XAttribute("class", "kpi"), new XElement("small", "Đơn hàng thấp nhất"), new XElement("div", new XElement("strong", VietnameseHelper.FormatMoney(analytics.DonHangThapNhat))))
                         ),
-                        new XElement("h2", "1. Tổng hợp doanh thu theo Danh mục (GroupBy + Join)"),
+                        new XElement("h2", "1. Tổng hợp doanh thu theo Danh mục"),
                         new XElement("table",
                             new XElement("thead",
                                 new XElement("tr",
@@ -672,7 +684,7 @@ namespace WebBanHangDienTu.Services
                                         new XElement("td", new XAttribute("class", "num"), d.SoSanPham),
                                         new XElement("td", new XAttribute("class", "num"), d.TongSoLuongBan),
                                         new XElement("td", new XAttribute("class", "num"), VietnameseHelper.FormatMoney(d.DoanhThu)))))),
-                        new XElement("h2", "2. Bảng chi tiết Hóa đơn liên kết 5 tệp XML"),
+                        new XElement("h2", "2. Danh sách Hóa đơn chi tiết"),
                         new XElement("table",
                             new XElement("thead",
                                 new XElement("tr",
@@ -692,7 +704,7 @@ namespace WebBanHangDienTu.Services
                                         new XElement("td", h.TrangThai),
                                         new XElement("td", new XAttribute("class", "num"), VietnameseHelper.FormatMoney(h.TongTien)))))),
                         new XElement("p", new XAttribute("style", "margin-top:18px;font-size:12.5px;color:#64748b"),
-                            $"Hãng sản xuất hiện có (Distinct): {string.Join(", ", analytics.CacHangSXDistinct)}"))));
+                            $"Thương hiệu phân phối: {string.Join(", ", analytics.CacHangSXDistinct)}"))));
 
             string fullHtml = "<!DOCTYPE html>\n" + html.ToString();
             _store.SaveExportText(fullHtml, outFile);

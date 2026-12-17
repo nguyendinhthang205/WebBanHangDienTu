@@ -68,6 +68,7 @@ namespace WebBanHangDienTu.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public IActionResult Xoa(string maHD)
         {
             var (ok, message) = _hoaDonService.DeleteOrder(maHD);
@@ -76,10 +77,11 @@ namespace WebBanHangDienTu.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public IActionResult XuatBaoCaoHtml()
         {
             var (fileName, url) = _hoaDonService.ExportXElementHtmlReport();
-            TempData["Success"] = $"Đã kết xuất báo cáo HTML bằng cây đối tượng XElement → {fileName}.";
+            TempData["Success"] = $"Đã xuất báo cáo doanh thu → {fileName}.";
             return RedirectToAction(nameof(Index), new { exportedUrl = url });
         }
     }

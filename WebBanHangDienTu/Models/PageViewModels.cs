@@ -36,6 +36,7 @@ namespace WebBanHangDienTu.Models
         public List<CartItemModel> Items { get; set; } = new List<CartItemModel>();
         public decimal TongTien { get; set; }
         public int TongSoLuong { get; set; }
+        public CheckoutRequest Prefill { get; set; } = new CheckoutRequest();
     }
 
     public class CheckoutRequest
@@ -195,23 +196,6 @@ namespace WebBanHangDienTu.Models
         public string ActiveOutputUrl { get; set; } = string.Empty;
         public string ActiveSecondaryUrl { get; set; } = string.Empty;
         public XsdValidationResult ValidationResult { get; set; }
-        public List<string> AvailableExports { get; set; } = new List<string>();
-    }
-
-    public class DomInspectViewModel
-    {
-        public string FileName { get; set; } = "SanPham.xml";
-        public string RootName { get; set; } = string.Empty;
-        public int ElementCount { get; set; }
-        public int AttributeCount { get; set; }
-        public int MaxDepth { get; set; }
-        public List<string> DomTreeLines { get; set; } = new List<string>();
-        public string XPathExpression { get; set; } = "//SanPham[@NoiBat='true']";
-        public string XPathResultKind { get; set; } = "NodeSet";
-        public string XPathScalarResult { get; set; } = string.Empty;
-        public List<string> XPathMatches { get; set; } = new List<string>();
-        public string Error { get; set; } = string.Empty;
-        public bool AccessDenied { get; set; }
     }
 
     public class XsltBrowserViewModel
@@ -257,5 +241,38 @@ namespace WebBanHangDienTu.Models
         public List<TinTucRssModel> TinTucs { get; set; } = new List<TinTucRssModel>();
         public string RssPreviewXml { get; set; } = string.Empty;
         public string ApiSanPhamPreviewXml { get; set; } = string.Empty;
+    }
+
+    public class CustomerOrdersViewModel
+    {
+        public KhachHangModel KhachHang { get; set; }
+        public List<HoaDonJoinedViewModel> DonHangs { get; set; } = new List<HoaDonJoinedViewModel>();
+    }
+
+    public class CustomerInvoicePrintViewModel
+    {
+        public HoaDonJoinedViewModel HoaDon { get; set; }
+        public KhachHangModel KhachHang { get; set; }
+        public string XsltItemsHtml { get; set; } = string.Empty;
+        public string BackUrl { get; set; } = "/";
+    }
+
+    public class NewsListViewModel
+    {
+        public string ActiveCategory { get; set; } = string.Empty;
+        public List<TinTucRssModel> TinTucs { get; set; } = new List<TinTucRssModel>();
+        public Dictionary<string, string> Thumbnails { get; set; } = new Dictionary<string, string>();
+    }
+
+    public class RegisterViewModel
+    {
+        public string TenDangNhap { get; set; } = string.Empty;
+        public string MatKhau { get; set; } = string.Empty;
+        public string XacNhanMatKhau { get; set; } = string.Empty;
+        public string HoTen { get; set; } = string.Empty;
+        public string SoDT { get; set; } = string.Empty;
+        public string Email { get; set; } = string.Empty;
+        public string DiaChi { get; set; } = string.Empty;
+        public string ReturnUrl { get; set; } = string.Empty;
     }
 }

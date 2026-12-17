@@ -14,24 +14,33 @@
 <div class="grid-2" style="align-items:start;">
     <section class="card">
         <div class="card-header"><h3>Thông tin Khách hàng &amp; Giao nhận</h3></div>
+        @if (!User.Identity.IsAuthenticated)
+        {
+            <div style="background:#fff7ed; border:1px solid #fed7aa; border-radius:9px; padding:10px 12px; font-size:13px; color:#9a3412; margin-bottom:14px;">
+                Bạn muốn lưu đơn hàng vào hồ sơ cá nhân?
+                <a asp-controller="TaiKhoan" asp-action="DangNhap" asp-route-returnUrl="/GioHang/ThanhToan" style="font-weight:700;">Đăng nhập</a>
+                hoặc
+                <a asp-controller="TaiKhoan" asp-action="DangKy" asp-route-returnUrl="/GioHang/ThanhToan" style="font-weight:700;">Đăng ký ngay</a>.
+            </div>
+        }
         <form asp-action="DatHang" method="post">
             <div class="form-group">
                 <label>Họ và tên người nhận *</label>
-                <input type="text" name="HoTen" class="form-control" required maxlength="100" placeholder="Nguyễn Văn A" />
+                <input type="text" name="HoTen" value="@Model.Prefill.HoTen" class="form-control" required maxlength="100" placeholder="Nguyễn Văn A" />
             </div>
             <div class="grid-2">
                 <div class="form-group">
                     <label>Số điện thoại * (0xxxxxxxxx)</label>
-                    <input type="text" name="SoDT" class="form-control" required maxlength="12" pattern="0[0-9]{8,11}" placeholder="0905123456" />
+                    <input type="text" name="SoDT" value="@Model.Prefill.SoDT" class="form-control" required maxlength="12" pattern="0[0-9]{8,11}" placeholder="0905123456" />
                 </div>
                 <div class="form-group">
                     <label>Email nhận thông báo</label>
-                    <input type="email" name="Email" class="form-control" maxlength="100" placeholder="email@example.com" />
+                    <input type="email" name="Email" value="@Model.Prefill.Email" class="form-control" maxlength="100" placeholder="email@example.com" />
                 </div>
             </div>
             <div class="form-group">
                 <label>Địa chỉ giao hàng chi tiết *</label>
-                <input type="text" name="DiaChiGiao" class="form-control" required maxlength="250" placeholder="48 Cao Thắng, Hải Châu, Đà Nẵng" />
+                <input type="text" name="DiaChiGiao" value="@Model.Prefill.DiaChiGiao" class="form-control" required maxlength="250" placeholder="48 Cao Thắng, Hải Châu, Đà Nẵng" />
             </div>
             <div class="form-group">
                 <label>Phương thức thanh toán</label>

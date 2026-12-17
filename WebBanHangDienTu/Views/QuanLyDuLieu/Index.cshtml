@@ -1,22 +1,24 @@
 @model MasterDataViewModel
 @{
-    ViewData["Title"] = "Quản lý Danh mục, Nhân viên, Khách hàng & Tài khoản";
+    Layout = "_AdminLayout";
+    bool isAdmin = User.IsInRole("Admin");
+    ViewData["Title"] = isAdmin ? "Danh mục, Nhân sự & Tài khoản" : "Danh mục & Khách hàng";
     var tab = Model.ActiveTab;
 }
 
 <div class="page-header">
     <div>
-        <h1>Quản lý Dữ liệu Danh mục, Nhân sự, Khách hàng &amp; Tài khoản</h1>
-        <p>Thao tác Thêm / Sửa / Xóa trực tiếp trên <code>DanhMuc.xml</code>, <code>NhanVien.xml</code>, <code>KhachHang.xml</code> và <code>TaiKhoan.xml</code></p>
+        <h1>@(isAdmin ? "Quản lý Danh mục, Nhân sự, Khách hàng & Tài khoản" : "Quản lý Danh mục & Khách hàng")</h1>
+        <p>@(isAdmin ? "Quản lý danh mục thiết bị, hồ sơ nhân viên showroom, thông tin khách hàng và tài khoản phân quyền" : "Quản lý danh mục sản phẩm và thông tin khách hàng mua sắm")</p>
     </div>
 </div>
 
 <div class="tabs">
     <a asp-action="Index" asp-route-tab="danhmuc" class="tab-link @(tab == "danhmuc" ? "active" : "")">Danh mục (@Model.DanhMucs.Count)</a>
-    <a asp-action="Index" asp-route-tab="nhanvien" class="tab-link @(tab == "nhanvien" ? "active" : "")">Nhân viên (@Model.NhanViens.Count)</a>
     <a asp-action="Index" asp-route-tab="khachhang" class="tab-link @(tab == "khachhang" ? "active" : "")">Khách hàng (@Model.KhachHangs.Count)</a>
-    @if (User.IsInRole("Admin"))
+    @if (isAdmin)
     {
+        <a asp-action="Index" asp-route-tab="nhanvien" class="tab-link @(tab == "nhanvien" ? "active" : "")">Nhân viên (@Model.NhanViens.Count)</a>
         <a asp-action="Index" asp-route-tab="taikhoan" class="tab-link @(tab == "taikhoan" ? "active" : "")">Tài khoản (@Model.TaiKhoans.Count)</a>
     }
 </div>
@@ -38,11 +40,11 @@
                 <div class="form-group"><label>Tên danh mục *</label><input name="TenDM" class="form-control" required maxlength="100" placeholder="Thiết bị mạng &amp; Router" /></div>
                 <div class="form-group"><label>Mô tả</label><textarea name="MoTa" class="form-control" maxlength="300"></textarea></div>
                 <div class="form-group"><label>Icon</label><input name="Icon" value="box" maxlength="50" class="form-control" /></div>
-                <button type="submit" class="btn btn-primary btn-block">Lưu DanhMuc.xml</button>
+                <button type="submit" class="btn btn-primary btn-block">Lưu danh mục</button>
             </form>
         </section>
         <section class="card">
-            <div class="card-header"><h3>Danh sách Danh mục (<code>DanhMuc.xml</code>)</h3></div>
+            <div class="card-header"><h3>Danh sách Danh mục (@Model.DanhMucs.Count)</h3></div>
             <div class="table-wrap">
                 <table class="data-table">
                     <thead><tr><th>Mã DM</th><th>Tên danh mục</th><th>Mô tả</th><th class="num">Thao tác</th></tr></thead>
@@ -73,7 +75,7 @@
         </section>
     </div>
 }
-else if (tab == "nhanvien")
+else if (tab == "nhanvien" && isAdmin)
 {
     <div class="grid-sidebar">
         <section class="card">
@@ -110,13 +112,13 @@ else if (tab == "nhanvien")
                     <div class="form-group"><label>Ngày sinh</label><input name="NgaySinh" type="date" value="1999-05-10" class="form-control" /></div>
                     <div class="form-group"><label>Ngày vào làm</label><input name="NgayVaoLam" type="date" value="@DateTime.Today.ToString("yyyy-MM-dd")" class="form-control" /></div>
                 </div>
-                <button type="submit" class="btn btn-primary btn-block">Lưu NhanVien.xml</button>
+                <button type="submit" class="btn btn-primary btn-block">Lưu nhân viên</button>
             </form>
         </section>
         <section class="card">
             <div class="card-header">
-                <h3>Danh sách Nhân viên (<code>NhanVien.xml</code>)</h3>
-                <a asp-controller="Xslt" asp-action="Index" asp-route-template="nhanvien" class="btn btn-outline btn-sm">Xem qua XSLT →</a>
+                <h3>Danh sách Nhân viên (@Model.NhanViens.Count)</h3>
+                <a asp-controller="Xslt" asp-action="Index" asp-route-template="nhanvien" class="btn btn-outline btn-sm">Mẫu in nhân sự →</a>
             </div>
             <div class="table-wrap">
                 <table class="data-table">
@@ -185,11 +187,11 @@ else if (tab == "khachhang")
                     <div class="form-group"><label>Email</label><input name="Email" type="email" maxlength="100" class="form-control" /></div>
                 </div>
                 <div class="form-group"><label>Địa chỉ</label><input name="DiaChi" maxlength="250" class="form-control" /></div>
-                <button type="submit" class="btn btn-primary btn-block">Lưu KhachHang.xml</button>
+                <button type="submit" class="btn btn-primary btn-block">Lưu khách hàng</button>
             </form>
         </section>
         <section class="card">
-            <div class="card-header"><h3>Danh sách Khách hàng (<code>KhachHang.xml</code>)</h3></div>
+            <div class="card-header"><h3>Danh sách Khách hàng (@Model.KhachHangs.Count)</h3></div>
             <div class="table-wrap">
                 <table class="data-table">
                     <thead><tr><th>Mã KH</th><th>Họ tên</th><th>Hạng</th><th>Liên hệ &amp; Địa chỉ</th><th class="num">Thao tác</th></tr></thead>
@@ -236,7 +238,7 @@ else if (tab == "taikhoan" && User.IsInRole("Admin"))
                         <option value="true">Cập nhật tài khoản có sẵn</option>
                     </select>
                 </div>
-                <div class="form-group"><label>Tên đăng nhập *</label><input name="TenDangNhap" class="form-control" required maxlength="50" pattern="[A-Za-z0-9._-]{3,50}" /></div>
+                <div class="form-group"><label>Tên đăng nhập *</label><input name="TenDangNhap" class="form-control" required maxlength="50" pattern="[A-Za-z0-9._\-]{3,50}" /></div>
                 <div class="form-group"><label>Mật khẩu *</label><input name="MatKhau" type="password" autocomplete="new-password" maxlength="100" class="form-control" placeholder="Để trống nếu giữ nguyên khi sửa" /></div>
                 <div class="form-group"><label>Họ tên hiển thị *</label><input name="HoTenHienThi" class="form-control" required maxlength="100" /></div>
                 <div class="grid-2">
@@ -257,11 +259,11 @@ else if (tab == "taikhoan" && User.IsInRole("Admin"))
                         <span>Kích hoạt tài khoản (bỏ chọn để khóa)</span>
                     </label>
                 </div>
-                <button type="submit" class="btn btn-primary btn-block">Lưu TaiKhoan.xml</button>
+                <button type="submit" class="btn btn-primary btn-block">Lưu tài khoản</button>
             </form>
         </section>
         <section class="card">
-            <div class="card-header"><h3>Danh sách Tài khoản (<code>TaiKhoan.xml</code>)</h3></div>
+            <div class="card-header"><h3>Danh sách Tài khoản (@Model.TaiKhoans.Count)</h3></div>
             <div class="table-wrap">
                 <table class="data-table">
                     <thead><tr><th>Tài khoản</th><th>Họ tên hiển thị</th><th>Vai trò</th><th>Mã LK</th><th>Trạng thái</th><th class="num">Thao tác</th></tr></thead>

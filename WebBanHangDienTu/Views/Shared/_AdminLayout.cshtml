@@ -1,0 +1,111 @@
+@using Microsoft.AspNetCore.Http
+@{
+    var ctrl = (ViewContext.RouteData.Values["controller"]?.ToString() ?? "").ToLowerInvariant();
+    var act = (ViewContext.RouteData.Values["action"]?.ToString() ?? "").ToLowerInvariant();
+    var tab = (Context.Request.Query["tab"].ToString() ?? "").ToLowerInvariant();
+    var fullName = User.FindFirst("FullName")?.Value ?? User.Identity.Name;
+    var roleName = User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value ?? "";
+    var isAdmin = User.IsInRole("Admin");
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@(ViewData["Title"] ?? "Quản trị") — NovaTech Portal</title>
+    <link rel="icon" type="image/svg+xml" href="~/images/logo-novatech.svg" asp-append-version="true" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="admin-body">
+    <div class="admin-shell">
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="admin-brand-wrap">
+                <a asp-controller="Admin" asp-action="Index" class="admin-brand">
+                    <img src="~/images/logo-novatech.svg" alt="NovaTech" class="brand-svg" style="width:34px; height:34px;" asp-append-version="true" />
+                    <div>
+                        <div class="admin-brand-title">NovaTech Portal</div>
+                        <div class="admin-brand-sub">@(isAdmin ? "Quản trị Hệ thống" : "Nhân viên Bán hàng")</div>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="admin-nav">
+                <div class="admin-nav-group">Vận hành bán hàng</div>
+                <a asp-controller="Admin" asp-action="Index" class="admin-nav-item @(ctrl == "admin" ? "active" : "")">
+                    <span>Tổng quan</span>
+                </a>
+                <a asp-controller="SanPhamAdmin" asp-action="Index" class="admin-nav-item @(ctrl == "sanphamadmin" ? "active" : "")">
+                    <span>Sản phẩm &amp; Tồn kho</span>
+                </a>
+                <a asp-controller="HoaDon" asp-action="Index" class="admin-nav-item @(ctrl == "hoadon" ? "active" : "")">
+                    <span>@(isAdmin ? "Đơn hàng & Doanh thu" : "Xử lý Đơn hàng")</span>
+                </a>
+                <a asp-controller="QuanLyDuLieu" asp-action="Index" asp-route-tab="danhmuc" class="admin-nav-item @(ctrl == "quanlydulieu" && (tab == "" || tab == "danhmuc" || tab == "khachhang") ? "active" : "")">
+                    <span>Danh mục &amp; Khách hàng</span>
+                </a>
+                <a asp-controller="Xslt" asp-action="Index" asp-route-template="@(isAdmin ? "baocaodoanhthu" : "sanpham")" class="admin-nav-item @(ctrl == "xslt" ? "active" : "")">
+                    <span>@(isAdmin ? "Hóa đơn & Mẫu in" : "Bảng giá & Phiếu đơn")</span>
+                </a>
+
+                @if (isAdmin)
+                {
+                    <div class="admin-nav-group">Quản trị &amp; Hệ thống</div>
+                    <a asp-controller="QuanLyDuLieu" asp-action="Index" asp-route-tab="nhanvien" class="admin-nav-item @(ctrl == "quanlydulieu" && (tab == "nhanvien" || tab == "taikhoan") ? "active" : "")">
+                        <span>Nhân sự &amp; Tài khoản</span>
+                    </a>
+                    <a asp-controller="SqlXml" asp-action="Index" class="admin-nav-item @(ctrl == "sqlxml" ? "active" : "")">
+                        <span>Nhập hàng &amp; Đồng bộ CSDL</span>
+                    </a>
+                    <a asp-controller="RssApi" asp-action="Index" class="admin-nav-item @(ctrl == "rssapi" ? "active" : "")">
+                        <span>Tích hợp Đối tác &amp; API</span>
+                    </a>
+                }
+            </nav>
+
+            <div class="admin-sidebar-footer">
+                <a asp-controller="Home" asp-action="Index" class="btn btn-outline btn-sm btn-block" style="background:rgba(255,255,255,.08); color:#e2e8f0; border-color:rgba(255,255,255,.16);">
+                    ← Về trang cửa hàng
+                </a>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <div class="admin-topbar-left">
+                    <button type="button" id="adminMenuToggle" class="btn btn-outline btn-sm admin-mobile-toggle" aria-label="Mở menu quản trị">☰</button>
+                    <div class="admin-topbar-title">@(ViewData["Title"] ?? "Quản trị hệ thống")</div>
+                </div>
+                <div class="admin-topbar-right">
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-outline btn-sm">Xem cửa hàng ↗</a>
+                    <span class="admin-user-pill">
+                        <strong>@fullName</strong>
+                        <span class="badge @(isAdmin ? "badge-red" : "badge-blue")">@roleName</span>
+                    </span>
+                    <form asp-controller="TaiKhoan" asp-action="DangXuat" method="post" style="display:inline;">
+                        <button type="submit" class="btn btn-outline btn-sm">Đăng xuất</button>
+                    </form>
+                </div>
+            </header>
+
+            <main class="admin-content">
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success">✓ @TempData["Success"]</div>
+                }
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-error">⚠ @TempData["Error"]</div>
+                }
+
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

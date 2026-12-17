@@ -1,6 +1,7 @@
 @model ProductCrudViewModel
 @{
-    ViewData["Title"] = "Quản lý Sản phẩm (XDocument CRUD)";
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Quản lý Sản phẩm";
     var sp = Model.DangChon;
     int total = Model.DanhSach.Count;
     int prevIdx = Math.Max(0, Model.CurrentIndex - 1);
@@ -9,15 +10,15 @@
 
 <div class="page-header">
     <div>
-        <h1>Quản lý Sản phẩm Điện tử (<code>XDocument</code> CRUD)</h1>
-        <p>Thêm, sửa, xóa trên <code>SanPham.xml</code> kèm <code>SortByCode()</code>, điều hướng bản ghi Trước/Sau và ghi nguyên tử Atomic Save</p>
+        <h1>Quản lý Sản phẩm</h1>
+        <p>Thêm mới, cập nhật giá bán, thông số kỹ thuật và tồn kho thiết bị</p>
     </div>
     <div class="toolbar">
         <a asp-action="Index" asp-route-themMoi="true" class="btn btn-teal">+ Thêm sản phẩm mới</a>
         <form asp-action="SapXepTheoMa" method="post" style="display:inline;">
-            <button type="submit" class="btn btn-outline">⇅ Sắp xếp XML theo mã (SortByCode)</button>
+            <button type="submit" class="btn btn-outline">⇅ Sắp xếp theo mã</button>
         </form>
-        <a asp-controller="Xslt" asp-action="Index" asp-route-template="sanpham" class="btn btn-outline">Xem XSLT</a>
+        <a asp-controller="Xslt" asp-action="Index" asp-route-template="sanpham" class="btn btn-outline">In bảng giá sản phẩm</a>
     </div>
 </div>
 
@@ -114,7 +115,12 @@
                             "/images/products/sp07.webp", "/images/products/sp08.png", "/images/products/sp09.png",
                             "/images/products/sp10.webp", "/images/products/sp11.png", "/images/products/sp12.jpg",
                             "/images/products/sp13.png", "/images/products/sp14.webp", "/images/products/sp15.jpg",
-                            "/images/products/sp16.webp", "/images/products/sp17.webp", "/images/products/sp18.webp"
+                            "/images/products/sp16.webp", "/images/products/sp17.webp", "/images/products/sp18.webp",
+                            "/images/products/sp19.jpg", "/images/products/sp20.jpg", "/images/products/sp21.jpg",
+                            "/images/products/sp22.jpg", "/images/products/sp23.jpg", "/images/products/sp24.jpg",
+                            "/images/products/sp25.jpg", "/images/products/sp26.jpg", "/images/products/sp27.jpg",
+                            "/images/products/sp28.jpg", "/images/products/sp29.jpg", "/images/products/sp30.jpg",
+                            "/images/products/sp31.jpg", "/images/products/sp32.jpg"
                         };
                         bool isCustomImg = !string.IsNullOrWhiteSpace(sp.HinhAnh) && !presetImgs.Contains(sp.HinhAnh);
                     }
@@ -125,13 +131,14 @@
                         }
                         @foreach (var img in presetImgs)
                         {
+                            var imgName = System.IO.Path.GetFileName(img);
                             if (sp.HinhAnh == img)
                             {
-                                <option value="@img" selected>@img</option>
+                                <option value="@img" selected>@imgName</option>
                             }
                             else
                             {
-                                <option value="@img">@img</option>
+                                <option value="@img">@imgName</option>
                             }
                         }
                     </select>
@@ -159,13 +166,13 @@
                         <input type="checkbox" name="NoiBat" value="true" />
                     }
                     <input type="hidden" name="NoiBat" value="false" />
-                    <span>Đánh dấu sản phẩm Nổi bật (hiển thị trang chủ &amp; RSS)</span>
+                    <span>Đánh dấu sản phẩm Nổi bật (hiển thị trang chủ)</span>
                 </label>
             </div>
 
             <div class="toolbar">
                 <button type="submit" class="btn btn-primary" style="flex:1;">
-                    @(Model.IsEditMode ? "Lưu cập nhật (XDocument)" : "Thêm mới vào XML")
+                    @(Model.IsEditMode ? "Lưu thay đổi" : "Thêm sản phẩm")
                 </button>
                 <a asp-action="Index" asp-route-themMoi="true" class="btn btn-outline">Nhập mới</a>
             </div>
@@ -175,8 +182,8 @@
     <section class="card">
         <div class="card-header">
             <div>
-                <h3>Danh sách Sản phẩm trong <code>SanPham.xml</code> (@total sản phẩm)</h3>
-                <p>Nhấn vào từng dòng để nạp lên biểu mẫu chỉnh sửa hoặc điều hướng bằng nút Trước / Sau</p>
+                <h3>Danh sách sản phẩm (@total sản phẩm)</h3>
+                <p>Chọn "Sửa" để nạp thông tin sản phẩm lên biểu mẫu hoặc dùng nút Trước / Sau để duyệt nhanh</p>
             </div>
         </div>
 
@@ -233,7 +240,7 @@
                             <td class="num">@item.SoLuongTon</td>
                             <td class="num">
                                 <a asp-action="Index" asp-route-idx="@i" asp-route-tuKhoa="@Model.TuKhoa" asp-route-maDM="@Model.MaDM" class="btn btn-outline btn-sm">Sửa</a>
-                                <form asp-action="Xoa" method="post" style="display:inline;" onsubmit="return confirm('Xóa sản phẩm @item.MaSP khỏi SanPham.xml?');">
+                                <form asp-action="Xoa" method="post" style="display:inline;" onsubmit="return confirm('Xóa sản phẩm @item.MaSP khỏi hệ thống?');">
                                     <input type="hidden" name="maSP" value="@item.MaSP" />
                                     <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
                                 </form>

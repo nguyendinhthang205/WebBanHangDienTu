@@ -56,4 +56,39 @@
     <DiaChiGiao>48 Cao Thắng, Hải Châu, Đà Nẵng</DiaChiGiao>
     <GhiChu>Khách VIP ưu tiên giao nhanh 2h</GhiChu>
   </HoaDon>
+  <HoaDon MaHD="HD010" MaKH="KH10" MaNV="NV07" TrangThai="Hoàn thành">
+    <NgayLap>2026-03-24</NgayLap>
+    <PhuongThucTT>Chuyển khoản</PhuongThucTT>
+    <TongTien>33680000</TongTien>
+    <DiaChiGiao>55 Nguyễn Công Trứ, Sơn Trà, Đà Nẵng</DiaChiGiao>
+    <GhiChu>Tặng kèm bao da chống sốc iPad</GhiChu>
+  </HoaDon>
+  <HoaDon MaHD="HD011" MaKH="KH11" MaNV="NV08" TrangThai="Hoàn thành">
+    <NgayLap>2026-03-26</NgayLap>
+    <PhuongThucTT>Thẻ tín dụng</PhuongThucTT>
+    <TongTien>37570000</TongTien>
+    <DiaChiGiao>138 Nguyễn Thị Minh Khai, Quận 3, TP.HCM</DiaChiGiao>
+    <GhiChu>Lắp đặt sẵn RAM và test máy tại showroom</GhiChu>
+  </HoaDon>
+  <HoaDon MaHD="HD012" MaKH="KH12" MaNV="NV02" TrangThai="Đang giao">
+    <NgayLap>2026-03-28</NgayLap>
+    <PhuongThucTT>Ví MoMo</PhuongThucTT>
+    <TongTien>29880000</TongTien>
+    <DiaChiGiao>215 Xuân Thủy, Cầu Giấy, Hà Nội</DiaChiGiao>
+    <GhiChu>Giao giờ hành chính tại văn phòng</GhiChu>
+  </HoaDon>
+  <HoaDon MaHD="HD013" MaKH="KH13" MaNV="NV08" TrangThai="Hoàn thành">
+    <NgayLap>2026-03-30</NgayLap>
+    <PhuongThucTT>Chuyển khoản</PhuongThucTT>
+    <TongTien>23370000</TongTien>
+    <DiaChiGiao>90 Lê Văn Hiến, Ngũ Hành Sơn, Đà Nẵng</DiaChiGiao>
+    <GhiChu>Hỗ trợ cân màu màn hình 4K trước khi giao</GhiChu>
+  </HoaDon>
+  <HoaDon MaHD="HD014" MaKH="KH08" MaNV="NV07" TrangThai="Chờ xác nhận">
+    <NgayLap>2026-04-02</NgayLap>
+    <PhuongThucTT>COD</PhuongThucTT>
+    <TongTien>32480000</TongTien>
+    <DiaChiGiao>14 Võ Nguyên Giáp, Ngũ Hành Sơn, Đà Nẵng</DiaChiGiao>
+    <GhiChu>Khách VIP kiểm tra seal trước khi thanh toán</GhiChu>
+  </HoaDon>
 </DanhSachHoaDon>

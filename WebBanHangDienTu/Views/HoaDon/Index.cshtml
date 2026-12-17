@@ -1,104 +1,111 @@
 @model HoaDonAnalyticsViewModel
 @{
-    ViewData["Title"] = "Quản lý Hóa đơn & Phân tích LINQ to XML 5 tệp";
+    Layout = "_AdminLayout";
+    bool isAdmin = User.IsInRole("Admin");
+    ViewData["Title"] = isAdmin ? "Đơn hàng & Doanh thu" : "Xử lý Đơn hàng";
 }
 
 <div class="page-header">
     <div>
-        <h1>Hóa đơn &amp; Phân tích LINQ to XML Đa tệp (5 tệp XML)</h1>
-        <p>Join đồng thời <code>HoaDon.xml</code> + <code>CTHoaDon.xml</code> + <code>SanPham.xml</code> + <code>KhachHang.xml</code> + <code>NhanVien.xml</code> cùng 6 phép truy vấn LINQ &amp; kết xuất <code>XElement → HTML</code></p>
+        <h1>@(isAdmin ? "Quản lý Đơn hàng & Doanh thu" : "Xử lý Đơn hàng & Bán tại quầy")</h1>
+        <p>@(isAdmin ? "Theo dõi tình trạng xử lý đơn hàng, thống kê doanh thu theo danh mục và xuất báo cáo" : "Lập đơn hàng mới cho khách tại showroom và cập nhật trạng thái giao nhận")</p>
     </div>
     <div class="toolbar">
-        <form asp-action="XuatBaoCaoHtml" method="post" style="display:inline;">
-            <button type="submit" class="btn btn-teal">Xuất Báo cáo XElement → HTML</button>
-        </form>
+        @if (isAdmin)
+        {
+            <form asp-action="XuatBaoCaoHtml" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-teal">Xuất báo cáo HTML</button>
+            </form>
+        }
         @if (!string.IsNullOrEmpty(Model.ExportedHtmlUrl))
         {
-            <a href="@Model.ExportedHtmlUrl" target="_blank" class="btn btn-primary">Mở báo cáo HTML vừa xuất ↗</a>
+            <a href="@Model.ExportedHtmlUrl" target="_blank" class="btn btn-primary">Mở báo cáo vừa xuất ↗</a>
         }
-        <a asp-controller="Xslt" asp-action="Index" asp-route-template="hoadon" class="btn btn-outline">Xem XSLT Hóa đơn</a>
+        <a asp-controller="Xslt" asp-action="Index" asp-route-template="hoadon" class="btn btn-outline">Xem mẫu in hóa đơn</a>
     </div>
 </div>
 
-<section class="kpi-grid">
-    <div class="kpi-card">
-        <div class="kpi-label">Tổng Doanh thu (LINQ Sum)</div>
-        <div class="kpi-value" style="color:#dc2626;">@VietnameseHelper.FormatMoney(Model.TongDoanhThu)</div>
-        <div class="kpi-sub">Không tính đơn đã hủy</div>
-    </div>
-    <div class="kpi-card">
-        <div class="kpi-label">Trung bình Đơn (LINQ Average)</div>
-        <div class="kpi-value">@VietnameseHelper.FormatMoney(Model.DonHangTrungBinh)</div>
-        <div class="kpi-sub">Giá trị giỏ hàng TB</div>
-    </div>
-    <div class="kpi-card">
-        <div class="kpi-label">Đơn hàng Cao nhất (LINQ Max)</div>
-        <div class="kpi-value" style="color:#0f766e;">@VietnameseHelper.FormatMoney(Model.DonHangCaoNhat)</div>
-        <div class="kpi-sub">Đơn thấp nhất (Min): @VietnameseHelper.FormatMoney(Model.DonHangThapNhat)</div>
-    </div>
-    <div class="kpi-card">
-        <div class="kpi-label">Hãng SX (LINQ Distinct)</div>
-        <div class="kpi-value">@Model.CacHangSXDistinct.Count hãng</div>
-        <div class="kpi-sub">@string.Join(", ", Model.CacHangSXDistinct)</div>
-    </div>
-</section>
-
-<div class="grid-2">
-    <section class="card">
-        <div class="card-header">
-            <h3>Doanh thu theo Danh mục (LINQ <code>GroupBy</code> + <code>Join</code>)</h3>
+@if (isAdmin)
+{
+    <section class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-label">Tổng Doanh thu</div>
+            <div class="kpi-value" style="color:#dc2626;">@VietnameseHelper.FormatMoney(Model.TongDoanhThu)</div>
+            <div class="kpi-sub">Không tính đơn đã hủy</div>
         </div>
-        <div class="table-wrap">
-            <table class="data-table">
-                <thead>
-                    <tr><th>Mã DM</th><th>Tên danh mục</th><th class="num">SL bán</th><th class="num">Doanh thu</th></tr>
-                </thead>
-                <tbody>
-                    @foreach (var d in Model.DoanhThuTheoDanhMuc)
-                    {
-                        <tr>
-                            <td class="mono">@d.MaDM</td>
-                            <td><strong>@d.TenDM</strong> (@d.SoSanPham SP)</td>
-                            <td class="num">@d.TongSoLuongBan</td>
-                            <td class="num" style="font-weight:700; color:#dc2626;">@VietnameseHelper.FormatMoney(d.DoanhThu)</td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
+        <div class="kpi-card">
+            <div class="kpi-label">Giá trị Đơn trung bình</div>
+            <div class="kpi-value">@VietnameseHelper.FormatMoney(Model.DonHangTrungBinh)</div>
+            <div class="kpi-sub">Trung bình trên mỗi hóa đơn</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Đơn hàng Cao nhất</div>
+            <div class="kpi-value" style="color:#0f766e;">@VietnameseHelper.FormatMoney(Model.DonHangCaoNhat)</div>
+            <div class="kpi-sub">Thấp nhất: @VietnameseHelper.FormatMoney(Model.DonHangThapNhat)</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Thương hiệu phân phối</div>
+            <div class="kpi-value">@Model.CacHangSXDistinct.Count hãng</div>
+            <div class="kpi-sub">@string.Join(", ", Model.CacHangSXDistinct)</div>
         </div>
     </section>
 
-    <section class="card">
-        <div class="card-header">
-            <h3>Top Khách hàng Chi tiêu (LINQ <code>GroupBy</code> + <code>OrderByDescending</code>)</h3>
-        </div>
-        <div class="table-wrap">
-            <table class="data-table">
-                <thead>
-                    <tr><th>Khách hàng</th><th>Hạng</th><th class="num">Số HĐ</th><th class="num">Tổng chi tiêu</th></tr>
-                </thead>
-                <tbody>
-                    @foreach (var kh in Model.TopKhachHang.Take(6))
-                    {
-                        <tr>
-                            <td><strong>@kh.TenKH</strong> <span class="mono" style="font-size:12px;">(@kh.MaKH)</span></td>
-                            <td><span class="badge badge-blue">@kh.HangThanhVien</span></td>
-                            <td class="num">@kh.SoHoaDon</td>
-                            <td class="num" style="font-weight:700; color:#0f766e;">@VietnameseHelper.FormatMoney(kh.TongChiTieu)</td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
-    </section>
-</div>
+    <div class="grid-2">
+        <section class="card">
+            <div class="card-header">
+                <h3>Doanh thu theo Danh mục</h3>
+            </div>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Mã DM</th><th>Tên danh mục</th><th class="num">SL bán</th><th class="num">Doanh thu</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var d in Model.DoanhThuTheoDanhMuc)
+                        {
+                            <tr>
+                                <td class="mono">@d.MaDM</td>
+                                <td><strong>@d.TenDM</strong> (@d.SoSanPham SP)</td>
+                                <td class="num">@d.TongSoLuongBan</td>
+                                <td class="num" style="font-weight:700; color:#dc2626;">@VietnameseHelper.FormatMoney(d.DoanhThu)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
-<section class="card">
-    <div class="card-header">
-        <div>
-            <h3>Lập Hóa đơn bán hàng mới tại Quầy (Cập nhật <code>HoaDon.xml</code>, <code>CTHoaDon.xml</code> &amp; trừ tồn kho)</h3>
-        </div>
+        <section class="card">
+            <div class="card-header">
+                <h3>Khách hàng chi tiêu nhiều nhất</h3>
+            </div>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Khách hàng</th><th>Hạng</th><th class="num">Số HĐ</th><th class="num">Tổng chi tiêu</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var kh in Model.TopKhachHang.Take(6))
+                        {
+                            <tr>
+                                <td><strong>@kh.TenKH</strong> <span class="mono" style="font-size:12px;">(@kh.MaKH)</span></td>
+                                <td><span class="badge badge-blue">@kh.HangThanhVien</span></td>
+                                <td class="num">@kh.SoHoaDon</td>
+                                <td class="num" style="font-weight:700; color:#0f766e;">@VietnameseHelper.FormatMoney(kh.TongChiTieu)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
     </div>
+}
+
+<details class="card collapsible-card">
+    <summary>
+        <span>+ Lập hóa đơn bán hàng mới tại quầy</span>
+        <span class="btn btn-outline btn-sm">Mở / Thu gọn</span>
+    </summary>
     <form asp-action="TaoMoi" method="post">
         <div class="form-grid" style="margin-bottom:10px;">
             <div class="form-group">
@@ -166,13 +173,13 @@
             <button type="submit" class="btn btn-primary">Lưu Hóa đơn mới</button>
         </div>
     </form>
-</section>
+</details>
 
 <section class="card">
     <div class="card-header">
         <div>
-            <h3>Danh sách Hóa đơn chi tiết (Join 5 tệp XML — @Model.DanhSachHoaDon.Count hóa đơn)</h3>
-            <p>Lọc bằng LINQ <code>Where</code> theo trạng thái, khách hàng hoặc từ khóa sản phẩm</p>
+            <h3>Danh sách Đơn hàng (@Model.DanhSachHoaDon.Count hóa đơn)</h3>
+            <p>Tra cứu và cập nhật trạng thái xử lý đơn hàng (hủy đơn tự động hoàn tồn kho)</p>
         </div>
     </div>
 
@@ -192,7 +199,7 @@
                 if (Model.FilterMaKH == k.MaKH) { <option value="@k.MaKH" selected>@k.MaKH — @k.HoTen</option> } else { <option value="@k.MaKH">@k.MaKH — @k.HoTen</option> }
             }
         </select>
-        <button type="submit" class="btn btn-primary btn-sm">Lọc LINQ</button>
+        <button type="submit" class="btn btn-primary btn-sm">Lọc đơn hàng</button>
         <a asp-action="Index" class="btn btn-outline btn-sm">Đặt lại</a>
     </form>
 
@@ -202,7 +209,7 @@
                 <tr>
                     <th>Mã HĐ &amp; Ngày</th>
                     <th>Khách hàng &amp; Nhân viên</th>
-                    <th>Chi tiết Mặt hàng (CTHoaDon + SanPham)</th>
+                    <th>Chi tiết Mặt hàng</th>
                     <th class="num">Tổng tiền</th>
                     <th>Trạng thái &amp; Thao tác</th>
                 </tr>
@@ -241,10 +248,13 @@
                                 </select>
                                 <button type="submit" class="btn btn-outline btn-sm">Lưu</button>
                             </form>
-                            <form asp-action="Xoa" method="post" onsubmit="return confirm('Xóa hóa đơn @hd.MaHD cùng chi tiết?');">
-                                <input type="hidden" name="maHD" value="@hd.MaHD" />
-                                <button type="submit" class="btn btn-danger btn-sm">Xóa HĐ</button>
-                            </form>
+                            @if (isAdmin)
+                            {
+                                <form asp-action="Xoa" method="post" onsubmit="return confirm('Xóa hóa đơn @hd.MaHD cùng chi tiết?');">
+                                    <input type="hidden" name="maHD" value="@hd.MaHD" />
+                                    <button type="submit" class="btn btn-danger btn-sm">Xóa HĐ</button>
+                                </form>
+                            }
                         </td>
                     </tr>
                 }

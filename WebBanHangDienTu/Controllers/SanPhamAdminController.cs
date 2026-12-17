@@ -132,7 +132,7 @@ namespace WebBanHangDienTu.Controllers
         public IActionResult SapXepTheoMa()
         {
             int count = _sanPhamService.SortByCode();
-            TempData["Success"] = $"Đã sắp xếp lại {count} phần tử <SanPham> trong SanPham.xml theo mã tăng dần (SortByCode bằng XDocument).";
+            TempData["Success"] = $"Đã sắp xếp lại {count} sản phẩm theo mã tăng dần.";
             return RedirectToAction(nameof(Index));
         }
     }

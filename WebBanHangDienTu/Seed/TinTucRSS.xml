@@ -42,4 +42,32 @@
     <NgayDang>2026-03-24T11:00:00+07:00</NgayDang>
     <TacGia>NovaTech Editorial</TacGia>
   </TinTuc>
+  <TinTuc MaTin="TT07" Loai="SanPhamMoi">
+    <TieuDe>Trên tay iPad Pro M4 Tandem OLED &amp; Galaxy Tab S10+ chính hãng tại NovaTech</TieuDe>
+    <MoTa>Đặt mua máy tính bảng cao cấp tại hệ thống được giảm thêm 1.000.000đ khi mua kèm bút cảm ứng hoặc bàn phím rời.</MoTa>
+    <DuongDan>/Home/ChiTiet/SP29</DuongDan>
+    <NgayDang>2026-03-26T09:30:00+07:00</NgayDang>
+    <TacGia>Hoàng Thu Trang</TacGia>
+  </TinTuc>
+  <TinTuc MaTin="TT08" Loai="TuVan">
+    <TieuDe>So sánh Laptop Gaming 30 triệu: ASUS ROG Strix G16 hay Lenovo Legion Slim 5?</TieuDe>
+    <MoTa>Phân tích hiệu năng thực tế giữa Intel Core i7-13650HX và AMD Ryzen 7 8845HS cùng GPU RTX 4060 khi chơi game và render.</MoTa>
+    <DuongDan>/Home/ChiTiet/SP19</DuongDan>
+    <NgayDang>2026-03-28T15:10:00+07:00</NgayDang>
+    <TacGia>Lý Nhật Minh</TacGia>
+  </TinTuc>
+  <TinTuc MaTin="TT09" Loai="SanPhamMoi">
+    <TieuDe>OPPO Find X8 Pro 5G Hasselblad chính thức lên kệ — Trợ giá thu cũ 2.5 triệu</TieuDe>
+    <MoTa>Cụm 4 camera 50MP tinh chỉnh màu sắc Hasselblad cùng chip Dimensity 9400 và viên pin bền bỉ cả ngày dài.</MoTa>
+    <DuongDan>/Home/ChiTiet/SP21</DuongDan>
+    <NgayDang>2026-03-30T10:00:00+07:00</NgayDang>
+    <TacGia>NovaTech Review Lab</TacGia>
+  </TinTuc>
+  <TinTuc MaTin="TT10" Loai="KhuyenMai">
+    <TieuDe>Tuần lễ Nâng cấp Góc Làm Việc &amp; Gaming 4K: Giảm đến 15% Màn hình &amp; RAM DDR5</TieuDe>
+    <MoTa>Ưu đãi áp dụng cho màn hình Samsung Odyssey G7 4K, RAM Kingston Fury Beast DDR5 và nguồn Corsair 850W Gold.</MoTa>
+    <DuongDan>/Home/ChiTiet/SP23</DuongDan>
+    <NgayDang>2026-04-01T08:45:00+07:00</NgayDang>
+    <TacGia>NovaTech Editorial</TacGia>
+  </TinTuc>
 </DanhSachTinTuc>

@@ -6,11 +6,11 @@
     <html lang="vi">
       <head>
         <meta charset="utf-8" />
-        <title>Báo cáo 1–N Danh mục &amp; Doanh thu NovaTech Store (XSLT)</title>
+        <title>Báo cáo Doanh thu theo Danh mục — NovaTech Store</title>
         <style>
           body { font-family: 'Segoe UI', Arial, sans-serif; color: #0f172a; background: #f1f5f9; margin: 0; padding: 24px; }
           .report { max-width: 1140px; margin: 0 auto; background: #fff; border-radius: 14px; padding: 28px; box-shadow: 0 8px 28px rgba(15,23,42,.08); }
-          .banner { background: linear-gradient(135deg, #0f172a, #1d4ed8); color: #fff; padding: 22px 26px; border-radius: 12px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+          .banner { background: linear-gradient(135deg, #111113 0%, #3a120d 55%, #ea580c 100%); color: #fff; padding: 22px 26px; border-radius: 12px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
           .banner h1 { margin: 0 0 6px; font-size: 22px; }
           .banner p { margin: 0; opacity: .88; font-size: 13px; }
           .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 24px; }
@@ -18,14 +18,14 @@
           .kpi span { font-size: 12px; color: #64748b; text-transform: uppercase; font-weight: 700; display: block; }
           .kpi strong { font-size: 21px; color: #0f172a; display: block; margin-top: 4px; }
           .cat-card { border: 1px solid #cbd5e1; border-radius: 12px; margin-bottom: 18px; overflow: hidden; break-inside: avoid; }
-          .cat-head { background: #eff6ff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #bfdbfe; flex-wrap: wrap; gap: 8px; }
-          .cat-head h2 { margin: 0; font-size: 16px; color: #1e3a8a; }
-          .cat-stats { font-size: 12.5px; color: #1d4ed8; font-weight: 700; }
+          .cat-head { background: #fff7ed; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #fed7aa; flex-wrap: wrap; gap: 8px; }
+          .cat-head h2 { margin: 0; font-size: 16px; color: #111113; }
+          .cat-stats { font-size: 12.5px; color: #c2410c; font-weight: 700; }
           table { width: 100%; border-collapse: collapse; font-size: 13px; }
           th { background: #f8fafc; color: #334155; text-align: left; padding: 9px 12px; border-bottom: 1px solid #e2e8f0; }
           td { padding: 9px 12px; border-bottom: 1px solid #f1f5f9; }
           .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-          .code { font-family: Consolas, monospace; font-weight: 700; color: #1d4ed8; }
+          .code { font-family: Consolas, monospace; font-weight: 700; color: #c2410c; }
           .footer { margin-top: 22px; text-align: right; font-size: 12.5px; color: #64748b; border-top: 1px dashed #cbd5e1; padding-top: 12px; }
           @media print { body { background: #fff; padding: 0; } .report { box-shadow: none; padding: 0; } }
         </style>
@@ -34,8 +34,8 @@
         <div class="report">
           <div class="banner">
             <div>
-              <h1>BÁO CÁO QUAN HỆ 1–N DANH MỤC, SẢN PHẨM &amp; DOANH THU</h1>
-              <p>Sinh tự động từ CSDL SQL Server / XML bằng <strong>LINQ to XML</strong> và biến đổi qua <strong>XslCompiledTransform (BaoCaoDoanhThu.xslt)</strong></p>
+              <h1>BÁO CÁO TỔNG HỢP DANH MỤC, SẢN PHẨM &amp; DOANH THU</h1>
+              <p>Thống kê sản lượng bán, tồn kho và doanh thu chi tiết theo từng nhóm ngành hàng tại NovaTech Store</p>
             </div>
             <div style="text-align:right; font-size:13px;">
               <div>Ngày xuất: <strong><xsl:value-of select="@NgayXuat" /></strong></div>
@@ -103,7 +103,7 @@
           </xsl:for-each>
 
           <div class="footer">
-            NovaTech Store • Học phần Công nghệ XML — Sinh viên: [Họ tên SV] ([Mã SV]) • Lớp: [Lớp] • GVHD: [GVHD]
+            NovaTech Store • Hệ thống Bán lẻ Điện máy &amp; Công nghệ Chính hãng
           </div>
         </div>
       </body>

@@ -187,7 +187,12 @@
       const code = btn.getAttribute('data-compare-code');
       const active = list.some(x => x.code === code);
       btn.classList.toggle('active', active);
-      btn.textContent = active ? '✓ Đã chọn so sánh' : '+ So sánh';
+      if (btn.getAttribute('data-compact') === 'true') {
+        btn.textContent = active ? '✓' : '⇄';
+        btn.title = active ? 'Bỏ chọn so sánh' : 'So sánh sản phẩm';
+      } else {
+        btn.textContent = active ? '✓ Đã chọn so sánh' : '+ So sánh';
+      }
     });
 
     const tray = document.getElementById('compareTray');
@@ -538,6 +543,21 @@
         cur.push(this.value);
       }
       location.href = '/SoSanh?ids=' + encodeURIComponent(cur.join(','));
+    });
+  }
+
+  // 10. Admin Sidebar Mobile Drawer Toggle
+  const adminToggle = document.getElementById('adminMenuToggle');
+  const adminSidebar = document.getElementById('adminSidebar');
+  if (adminToggle && adminSidebar) {
+    adminToggle.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      adminSidebar.classList.toggle('open');
+    });
+    document.addEventListener('click', function (ev) {
+      if (adminSidebar.classList.contains('open') && !ev.target.closest('#adminSidebar') && !ev.target.closest('#adminMenuToggle')) {
+        adminSidebar.classList.remove('open');
+      }
     });
   }
 

@@ -56,4 +56,32 @@
     <DiaChi>14 Võ Nguyên Giáp, Ngũ Hành Sơn, Đà Nẵng</DiaChi>
     <NgayDangKy>2026-01-09</NgayDangKy>
   </KhachHang>
+  <KhachHang MaKH="KH10" HangThanhVien="Thân thiết">
+    <HoTen>Vũ Thị Minh Châu</HoTen>
+    <SoDT>0915112288</SoDT>
+    <Email>chau.vtm@gmail.com</Email>
+    <DiaChi>55 Nguyễn Công Trứ, Sơn Trà, Đà Nẵng</DiaChi>
+    <NgayDangKy>2026-02-10</NgayDangKy>
+  </KhachHang>
+  <KhachHang MaKH="KH11" HangThanhVien="VIP">
+    <HoTen>Đặng Quốc Hưng</HoTen>
+    <SoDT>0903778899</SoDT>
+    <Email>hung.dq@gmail.com</Email>
+    <DiaChi>138 Nguyễn Thị Minh Khai, Quận 3, TP.HCM</DiaChi>
+    <NgayDangKy>2025-09-18</NgayDangKy>
+  </KhachHang>
+  <KhachHang MaKH="KH12" HangThanhVien="Thường">
+    <HoTen>Hoàng Hải Yến</HoTen>
+    <SoDT>0966445577</SoDT>
+    <Email>yen.hh@gmail.com</Email>
+    <DiaChi>215 Xuân Thủy, Cầu Giấy, Hà Nội</DiaChi>
+    <NgayDangKy>2026-03-01</NgayDangKy>
+  </KhachHang>
+  <KhachHang MaKH="KH13" HangThanhVien="Thân thiết">
+    <HoTen>Phạm Trung Kiên</HoTen>
+    <SoDT>0934881122</SoDT>
+    <Email>kien.pt@gmail.com</Email>
+    <DiaChi>90 Lê Văn Hiến, Ngũ Hành Sơn, Đà Nẵng</DiaChi>
+    <NgayDangKy>2026-03-14</NgayDangKy>
+  </KhachHang>
 </DanhSachKhachHang>

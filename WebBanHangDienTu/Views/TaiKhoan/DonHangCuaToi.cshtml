@@ -1,0 +1,104 @@
+@model CustomerOrdersViewModel
+@{
+    ViewData["Title"] = "Tài khoản & Đơn hàng của tôi";
+    var kh = Model.KhachHang;
+}
+
+<div class="page-header">
+    <div>
+        <h1>Tài khoản &amp; Đơn hàng của tôi</h1>
+        <p>Theo dõi lịch sử mua hàng, trạng thái giao nhận và tải hóa đơn điện tử cá nhân</p>
+    </div>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-outline">← Tiếp tục mua sắm</a>
+</div>
+
+<div class="grid-sidebar">
+    <section class="card">
+        <div class="card-header">
+            <h3>Hồ sơ thành viên</h3>
+            @if (kh != null)
+            {
+                <span class="badge @(kh.HangThanhVien == "VIP" ? "badge-yellow" : kh.HangThanhVien == "Thân thiết" ? "badge-blue" : "badge-slate")">@kh.HangThanhVien</span>
+            }
+        </div>
+        @if (kh != null)
+        {
+            <div style="font-size:13.5px; display:flex; flex-direction:column; gap:8px;">
+                <div><span style="color:#64748b;">Họ và tên:</span><br /><strong>@kh.HoTen</strong></div>
+                <div><span style="color:#64748b;">Mã khách hàng:</span><br /><span class="mono">@kh.MaKH</span></div>
+                <div><span style="color:#64748b;">Số điện thoại:</span><br /><strong>@kh.SoDT</strong></div>
+                <div><span style="color:#64748b;">Email:</span><br /><span>@(string.IsNullOrWhiteSpace(kh.Email) ? "-" : kh.Email)</span></div>
+                <div><span style="color:#64748b;">Địa chỉ mặc định:</span><br /><span>@(string.IsNullOrWhiteSpace(kh.DiaChi) ? "-" : kh.DiaChi)</span></div>
+                <div><span style="color:#64748b;">Ngày tham gia:</span><br /><span>@kh.NgayDangKy</span></div>
+            </div>
+        }
+        else
+        {
+            <p style="font-size:13px; color:#64748b; margin:0;">
+                Tài khoản <strong>@User.Identity.Name</strong> chưa liên kết mã hồ sơ khách hàng.
+            </p>
+        }
+    </section>
+
+    <section class="card">
+        <div class="card-header">
+            <div>
+                <h3>Lịch sử đơn hàng (@Model.DonHangs.Count đơn)</h3>
+                <p>Chỉ hiển thị các đơn hàng thuộc tài khoản của bạn</p>
+            </div>
+        </div>
+
+        @if (Model.DonHangs.Count == 0)
+        {
+            <div style="text-align:center; padding:26px 12px; color:#64748b;">
+                <p style="margin:0 0 12px;">Bạn chưa có đơn hàng nào tại NovaTech Store.</p>
+                <a asp-controller="Home" asp-action="Index" class="btn btn-primary btn-sm">Mua sắm ngay</a>
+            </div>
+        }
+        else
+        {
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Mã đơn &amp; Ngày</th>
+                            <th>Sản phẩm đã mua</th>
+                            <th>Trạng thái</th>
+                            <th class="num">Tổng tiền</th>
+                            <th class="num">Hóa đơn</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var hd in Model.DonHangs)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="mono">@hd.MaHD</div>
+                                    <div style="font-size:12px; color:#64748b;">@hd.NgayLap</div>
+                                    <div style="font-size:11.5px; color:#64748b;">@hd.PhuongThucTT</div>
+                                </td>
+                                <td>
+                                    <ul style="margin:0; padding-left:16px; font-size:12.5px;">
+                                        @foreach (var ct in hd.ChiTiets)
+                                        {
+                                            <li><strong>@ct.TenSP</strong> × @ct.SoLuong</li>
+                                        }
+                                    </ul>
+                                </td>
+                                <td>
+                                    <span class="badge @(hd.TrangThai == "Hoàn thành" ? "badge-green" : hd.TrangThai == "Đang giao" ? "badge-blue" : hd.TrangThai == "Đã hủy" ? "badge-red" : "badge-yellow")">
+                                        @hd.TrangThai
+                                    </span>
+                                </td>
+                                <td class="num" style="font-weight:800; color:#dc2626;">@VietnameseHelper.FormatMoney(hd.TongTien)</td>
+                                <td class="num">
+                                    <a asp-action="InHoaDon" asp-route-maHD="@hd.MaHD" class="btn btn-outline btn-sm">In hóa đơn</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+</div>

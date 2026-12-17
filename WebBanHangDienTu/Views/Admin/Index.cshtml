@@ -1,34 +1,48 @@
 @model AdminDashboardViewModel
 @{
-    ViewData["Title"] = "Tổng quan Quản trị Hệ thống";
+    Layout = "_AdminLayout";
+    bool isAdmin = User.IsInRole("Admin");
+    ViewData["Title"] = isAdmin ? "Tổng quan vận hành" : "Không gian làm việc Nhân viên";
 }
 
 <div class="page-header">
     <div>
-        <h1>Bảng điều khiển Quản trị — NovaTech Store</h1>
-        <p>Theo dõi doanh thu, tồn kho sản phẩm, đơn hàng và trạng thái đồng bộ dữ liệu hệ thống</p>
+        <h1>@(isAdmin ? "Tổng quan vận hành cửa hàng" : "Không gian làm việc Bán hàng & Kho")</h1>
+        <p>@(isAdmin ? "Theo dõi doanh thu, tồn kho sản phẩm, đơn hàng mới nhất và trạng thái đồng bộ CSDL" : "Theo dõi đơn hàng cần xử lý và các sản phẩm sắp hết tồn kho tại cửa hàng")</p>
     </div>
-    <div class="toolbar">
-        <a asp-controller="SqlXml" asp-action="Index" class="btn btn-primary">Đồng bộ SQL &amp; XML</a>
-        @if (User.IsInRole("Admin"))
-        {
-            <form asp-action="ResetSeed" method="post" onsubmit="return confirm('Khôi phục dữ liệu gốc về trạng thái mặc định ban đầu?');">
-                <button type="submit" class="btn btn-warn">↺ Khôi phục dữ liệu gốc</button>
-            </form>
-        }
-    </div>
+    @if (isAdmin)
+    {
+        <div class="toolbar">
+            <a asp-controller="SqlXml" asp-action="Index" class="btn btn-primary">Nhập hàng &amp; Đồng bộ CSDL</a>
+            <a asp-controller="SanPhamAdmin" asp-action="Index" asp-route-themMoi="true" class="btn btn-teal">+ Thêm sản phẩm mới</a>
+        </div>
+    }
 </div>
 
-<div class="alert @(Model.SqlConnected ? "alert-success" : "alert-warn")">
-    @(Model.SqlConnected ? "✓ " : "⚠ ") @Model.SqlStatusMessage
-</div>
+@if (isAdmin)
+{
+    <div class="alert @(Model.SqlConnected ? "alert-success" : "alert-warn")">
+        @(Model.SqlConnected ? "✓ " : "⚠ ") @Model.SqlStatusMessage
+    </div>
+}
 
 <section class="kpi-grid">
-    <div class="kpi-card">
-        <div class="kpi-label">Tổng Doanh thu</div>
-        <div class="kpi-value" style="color:#dc2626;">@VietnameseHelper.FormatMoney(Model.TongDoanhThu)</div>
-        <div class="kpi-sub">@Model.TongHoaDon đơn hàng phát sinh</div>
-    </div>
+    @if (isAdmin)
+    {
+        <div class="kpi-card">
+            <div class="kpi-label">Tổng Doanh thu</div>
+            <div class="kpi-value" style="color:#dc2626;">@VietnameseHelper.FormatMoney(Model.TongDoanhThu)</div>
+            <div class="kpi-sub">@Model.TongHoaDon đơn hàng phát sinh</div>
+        </div>
+    }
+    else
+    {
+        <div class="kpi-card">
+            <div class="kpi-label">Đơn hàng hệ thống</div>
+            <div class="kpi-value" style="color:#ea580c;">@Model.TongHoaDon</div>
+            <div class="kpi-sub">Đơn hàng chờ xác nhận &amp; giao hàng</div>
+        </div>
+    }
     <div class="kpi-card">
         <div class="kpi-label">Sản phẩm Điện tử</div>
         <div class="kpi-value">@Model.TongSanPham</div>
@@ -39,11 +53,14 @@
         <div class="kpi-value">@Model.TongKhachHang</div>
         <div class="kpi-sub">Khách hàng thành viên</div>
     </div>
-    <div class="kpi-card">
-        <div class="kpi-label">Đội ngũ Nhân viên</div>
-        <div class="kpi-value">@Model.TongNhanVien</div>
-        <div class="kpi-sub">Nhân sự vận hành showroom</div>
-    </div>
+    @if (isAdmin)
+    {
+        <div class="kpi-card">
+            <div class="kpi-label">Đội ngũ Nhân viên</div>
+            <div class="kpi-value">@Model.TongNhanVien</div>
+            <div class="kpi-sub">Nhân sự vận hành showroom</div>
+        </div>
+    }
 </section>
 
 <div class="grid-2">

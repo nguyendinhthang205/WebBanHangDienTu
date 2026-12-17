@@ -60,4 +60,24 @@
     <LuongCoBan>12500000</LuongCoBan>
     <NgayVaoLam>2023-10-12</NgayVaoLam>
   </NhanVien>
+  <NhanVien MaNV="NV07">
+    <HoTen>Hoàng Thu Trang</HoTen>
+    <GioiTinh>Nữ</GioiTinh>
+    <NgaySinh>1999-03-12</NgaySinh>
+    <SoDT>0905778899</SoDT>
+    <Email>trang.ht@novatech.vn</Email>
+    <ChucVu>Chuyên viên iPad &amp; Apple</ChucVu>
+    <LuongCoBan>13000000</LuongCoBan>
+    <NgayVaoLam>2024-05-10</NgayVaoLam>
+  </NhanVien>
+  <NhanVien MaNV="NV08">
+    <HoTen>Lý Nhật Minh</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>1997-08-25</NgaySinh>
+    <SoDT>0905889900</SoDT>
+    <Email>minh.ln@novatech.vn</Email>
+    <ChucVu>Kỹ thuật Build PC &amp; Gear</ChucVu>
+    <LuongCoBan>14500000</LuongCoBan>
+    <NgayVaoLam>2024-09-01</NgayVaoLam>
+  </NhanVien>
 </DanhSachNhanVien>

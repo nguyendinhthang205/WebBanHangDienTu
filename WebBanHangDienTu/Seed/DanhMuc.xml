@@ -27,7 +27,12 @@
   </DanhMuc>
   <DanhMuc MaDM="DM06">
     <TenDM>Phụ kiện thông minh</TenDM>
-    <MoTa>Bàn phím cơ custom, chuột công thái học, phụ kiện làm việc</MoTa>
+    <MoTa>Bàn phím cơ custom, chuột công thái học, webcam &amp; phụ kiện làm việc</MoTa>
     <Icon>accessory</Icon>
+  </DanhMuc>
+  <DanhMuc MaDM="DM07">
+    <TenDM>Máy tính bảng &amp; iPad</TenDM>
+    <MoTa>iPad Pro M4, iPad Air và tablet Android màn hình tần số quét cao chính hãng</MoTa>
+    <Icon>tablet</Icon>
   </DanhMuc>
 </DanhSachDanhMuc>

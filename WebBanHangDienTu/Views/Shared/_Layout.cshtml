@@ -27,8 +27,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@(ViewData["Title"] ?? "Trang chủ") — NovaTech Store</title>
-    <link rel="icon" type="image/svg+xml" href="~/images/logo-novatech.svg" />
-    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="icon" type="image/svg+xml" href="~/images/logo-novatech.svg" asp-append-version="true" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="alternate" type="application/rss+xml" title="NovaTech Store RSS 2.0" href="/rss.xml" />
 </head>
 <body>
@@ -40,7 +43,7 @@
             <div class="utility-links">
                 <a asp-controller="TraCuuDonHang" asp-action="Index">Tra cứu đơn hàng</a>
                 <a asp-controller="SoSanh" asp-action="Index">So sánh sản phẩm</a>
-                <a href="/#tech-news">Tin công nghệ</a>
+                <a asp-controller="Home" asp-action="TinTuc">Tin công nghệ</a>
                 <span>Hotline: <strong style="color:#fff;">1900 6868</strong></span>
             </div>
         </div>
@@ -50,7 +53,7 @@
         <div class="topbar-wrap">
             <div class="topbar-inner">
                 <a asp-controller="Home" asp-action="Index" class="brand">
-                    <img src="~/images/logo-novatech.svg" alt="NovaTech Store" class="brand-svg" />
+                    <img src="~/images/logo-novatech.svg" alt="NovaTech Store" class="brand-svg" asp-append-version="true" />
                     <span class="brand-name">
                         <span>NovaTech</span>
                         <small>Điện máy &amp; Công nghệ</small>
@@ -77,7 +80,7 @@
 
                 <nav class="nav-links">
                     <a asp-controller="SoSanh" asp-action="Index" class="icon-pill" title="So sánh sản phẩm">
-                        ⇄ So sánh <span id="compareNavCount" class="cart-badge">0</span>
+                        ⇄ <span id="compareNavCount" class="cart-badge">0</span>
                     </a>
                     <div class="wishlist-wrap" style="position:relative;">
                         <button type="button" id="wishlistToggleBtn" class="icon-pill" title="Sản phẩm yêu thích">
@@ -92,17 +95,23 @@
                     {
                         if (isStaff)
                         {
-                            <a asp-controller="Admin" asp-action="Index" class="nav-link @(ctrl == "admin" ? "active" : "")" style="background:#0f766e; color:#fff;">Quản trị</a>
+                            <a asp-controller="Admin" asp-action="Index" class="nav-link" style="background:#27272a; border:1px solid rgba(251,146,60,.45); color:#fed7aa;">Trang quản trị</a>
+                        }
+                        else
+                        {
+                            <a asp-controller="TaiKhoan" asp-action="DonHangCuaToi" class="nav-link @(ctrl == "taikhoan" ? "active" : "")" style="background:#27272a; border:1px solid rgba(251,146,60,.45); color:#fed7aa;">Đơn hàng của tôi</a>
                         }
                         <form asp-controller="TaiKhoan" asp-action="DangXuat" method="post" style="display:inline;">
-                            <button type="submit" class="nav-link" title="@fullName (@roleName)" style="background:none; border:1px solid rgba(255,255,255,.22); cursor:pointer;">
-                                @User.Identity.Name (@roleName) • Thoát
+                            <button type="submit" class="nav-link" title="Đăng xuất @fullName (@roleName)" style="background:none; border:1px solid rgba(255,255,255,.22); cursor:pointer;">
+                                @User.Identity.Name • Thoát
                             </button>
                         </form>
                     }
                     else
                     {
-                        <a asp-controller="TaiKhoan" asp-action="DangNhap" class="nav-link @(ctrl == "taikhoan" ? "active" : "")" style="border:1px solid rgba(255,255,255,.25);">Đăng nhập</a>
+                        var act = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+                        <a asp-controller="TaiKhoan" asp-action="DangKy" class="nav-link @(ctrl == "taikhoan" && string.Equals(act, "DangKy", System.StringComparison.OrdinalIgnoreCase) ? "active" : "")">Đăng ký</a>
+                        <a asp-controller="TaiKhoan" asp-action="DangNhap" class="nav-link @(ctrl == "taikhoan" && !string.Equals(act, "DangKy", System.StringComparison.OrdinalIgnoreCase) ? "active" : "")" style="border:1px solid rgba(255,255,255,.25);">Đăng nhập</a>
                     }
                 </nav>
             </div>
@@ -124,7 +133,8 @@
                             <li><a asp-controller="Home" asp-action="Index" asp-route-maDM="DM02" asp-route-hangSX="Apple">iPhone 16 Pro Max Chính hãng VN/A</a></li>
                             <li><a asp-controller="Home" asp-action="Index" asp-route-maDM="DM02" asp-route-hangSX="Samsung">Samsung Galaxy S25 Ultra 5G</a></li>
                             <li><a asp-controller="Home" asp-action="Index" asp-route-maDM="DM02" asp-route-hangSX="Xiaomi">Xiaomi 14T Pro Leica</a></li>
-                            <li><a asp-controller="Home" asp-action="Index" asp-route-maDM="DM03">Màn hình 2K 165Hz &amp; Dell UltraSharp</a></li>
+                            <li><a asp-controller="Home" asp-action="Index" asp-route-maDM="DM07">iPad Pro M4 &amp; Galaxy Tab S10+</a></li>
+                            <li><a asp-controller="Home" asp-action="Index" asp-route-maDM="DM03">Màn hình 2K/4K Gaming &amp; Đồ họa</a></li>
                         </ul>
                     </div>
                     <div class="mega-cat-box">
@@ -138,38 +148,7 @@
                     </div>
                 </div>
             </div>
-
-            <div class="trending-strip">
-                <div class="trending-strip-inner">
-                    <span>Xu hướng tìm kiếm:</span>
-                    <a asp-controller="Home" asp-action="ChiTiet" asp-route-id="SP04" class="trend-chip">iPhone 16 Pro Max</a>
-                    <a asp-controller="Home" asp-action="ChiTiet" asp-route-id="SP05" class="trend-chip">Galaxy S25 Ultra</a>
-                    <a asp-controller="Home" asp-action="ChiTiet" asp-route-id="SP02" class="trend-chip">MacBook Air M3</a>
-                    <a asp-controller="Home" asp-action="ChiTiet" asp-route-id="SP01" class="trend-chip">ASUS ROG Strix G16</a>
-                    <a asp-controller="Home" asp-action="ChiTiet" asp-route-id="SP10" class="trend-chip">Sony WH-1000XM5</a>
-                    <a asp-controller="Home" asp-action="ChiTiet" asp-route-id="SP13" class="trend-chip">RTX 4070 SUPER</a>
-                    <a asp-controller="TimKiem" asp-action="Index" class="trend-chip">Tìm nâng cao →</a>
-                </div>
-            </div>
         </div>
-
-        @if (isStaff)
-        {
-            <div class="admin-subnav">
-                <div class="admin-subnav-inner">
-                    <span class="admin-tag">Quản trị Hệ thống NovaTech</span>
-                    <div class="nav-links">
-                        <a asp-controller="Admin" asp-action="Index" class="nav-link @(ctrl == "admin" ? "active" : "")">Tổng quan</a>
-                        <a asp-controller="SanPhamAdmin" asp-action="Index" class="nav-link @(ctrl == "sanphamadmin" ? "active" : "")">Sản phẩm</a>
-                        <a asp-controller="QuanLyDuLieu" asp-action="Index" class="nav-link @(ctrl == "quanlydulieu" ? "active" : "")">Danh mục &amp; Nhân sự</a>
-                        <a asp-controller="HoaDon" asp-action="Index" class="nav-link @(ctrl == "hoadon" ? "active" : "")">Đơn hàng</a>
-                        <a asp-controller="SqlXml" asp-action="Index" class="nav-link @(ctrl == "sqlxml" ? "active" : "")">Đồng bộ SQL &amp; XML</a>
-                        <a asp-controller="Xslt" asp-action="Index" asp-route-template="baocaodoanhthu" class="nav-link @(ctrl == "xslt" ? "active" : "")">Báo cáo Doanh thu</a>
-                        <a asp-controller="CongNgheXml" asp-action="Index" class="nav-link @(ctrl == "congnghexml" ? "active" : "")">Kỹ thuật XML</a>
-                    </div>
-                </div>
-            </div>
-        }
     </header>
 
     <main class="container">
@@ -202,7 +181,7 @@
         <div class="footer-grid">
             <div class="footer-col">
                 <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
-                    <img src="~/images/logo-novatech.svg" alt="NovaTech" style="width:32px; height:32px; border-radius:8px;" />
+                    <img src="~/images/logo-novatech.svg" alt="NovaTech" style="width:32px; height:32px; border-radius:8px;" asp-append-version="true" />
                     <strong style="font-size:16px; color:#fff;">NovaTech Store</strong>
                 </div>
                 <p>Chuỗi bán lẻ Laptop, Smartphone, Màn hình đồ họa và Linh kiện PC chính hãng tại Việt Nam.</p>
@@ -230,26 +209,29 @@
                     <li><a asp-controller="SoSanh" asp-action="Index">So sánh thông số sản phẩm</a></li>
                     <li><a asp-controller="Home" asp-action="Index" asp-route-maDM="DM02">Thu cũ đổi mới — Trợ giá 2.5 triệu</a></li>
                     <li><a asp-controller="TimKiem" asp-action="Index">Tìm kiếm sản phẩm nâng cao</a></li>
-                    <li><a asp-controller="TaiKhoan" asp-action="DangNhap">Tài khoản thành viên / Nhân viên</a></li>
+                    <li><a asp-controller="TaiKhoan" asp-action="DangKy">Đăng ký thành viên mới</a></li>
+                    <li><a asp-controller="TaiKhoan" asp-action="DangNhap">Đăng nhập thành viên / Nhân viên</a></li>
                 </ul>
             </div>
             <div class="footer-col">
-                <h4>Danh mục &amp; Cổng dữ liệu</h4>
+                <h4>Danh mục sản phẩm</h4>
                 <ul class="footer-links">
                     <li><a asp-controller="Home" asp-action="Index" asp-route-maDM="DM01">Laptop &amp; Máy tính xách tay</a></li>
-                    <li><a asp-controller="Xslt" asp-action="Index">Bảng giá &amp; Tra cứu XSLT</a></li>
-                    <li><a href="/rss.xml" target="_blank">Kênh tin công nghệ RSS 2.0</a></li>
-                    <li><a asp-controller="RssApi" asp-action="Index">Cổng dữ liệu XML Web API</a></li>
-                    <li><a asp-controller="CongNgheXml" asp-action="Index">Tra cứu kỹ thuật DOM &amp; XPath</a></li>
+                    <li><a asp-controller="Home" asp-action="Index" asp-route-maDM="DM02">Điện thoại thông minh 5G</a></li>
+                    <li><a asp-controller="Home" asp-action="Index" asp-route-maDM="DM07">Máy tính bảng &amp; iPad chính hãng</a></li>
+                    <li><a asp-controller="Home" asp-action="Index" asp-route-maDM="DM03">Màn hình Gaming &amp; Đồ họa</a></li>
+                    <li><a asp-controller="Home" asp-action="Index" asp-route-maDM="DM04">Âm thanh &amp; Phụ kiện chính hãng</a></li>
+                    <li><a asp-controller="Home" asp-action="TinTuc">Tin tức Công nghệ &amp; Khuyến mãi</a></li>
                 </ul>
             </div>
         </div>
         <div class="site-footer-bottom">
-            <div>© 2026 <strong>NovaTech Store</strong> — Thiết bị Điện tử Chính hãng • Đã xác thực hóa đơn VAT điện tử</div>
-            <div>SV: <strong>[Họ tên SV]</strong> • MSSV: <strong>[Mã SV]</strong> • Lớp: <strong>[Lớp]</strong> • GVHD: <strong>[GVHD]</strong></div>
+            <div>© 2026 <strong>NovaTech Store</strong> — Hệ thống Bán lẻ Thiết bị Điện tử Chính hãng</div>
+            <div>Hóa đơn VAT điện tử • Bảo hành chính hãng toàn quốc</div>
         </div>
     </footer>
 
     <script src="~/js/site.js"></script>
+    @RenderSection("Scripts", required: false)
 </body>
 </html>

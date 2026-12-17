@@ -21,7 +21,7 @@
     }
     <a asp-action="Index" asp-route-hangSX="@sp.HangSX">@sp.HangSX</a>
     <span>›</span>
-    <strong style="color:#0b132b;">@sp.TenSP</strong>
+    <strong style="color:#111113;">@sp.TenSP</strong>
 </nav>
 
 <section id="pdpPricingRoot" class="card" data-base-price="@Math.Round(sp.DonGia, 0)" data-base-old="@Math.Round(sp.GiaGoc, 0)">
@@ -49,7 +49,7 @@
             {
                 <div style="margin-top:16px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:14px 16px;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                        <strong style="font-size:14.5px; color:#0b132b;">@m.SpecGroups[0].GroupTitle</strong>
+                        <strong style="font-size:14.5px; color:#111113;">@m.SpecGroups[0].GroupTitle</strong>
                         <button type="button" class="btn btn-outline btn-sm" data-open-modal="specModal">Xem tất cả thông số ↗</button>
                     </div>
                     <table class="data-table" style="font-size:13px;">
@@ -68,7 +68,7 @@
 
             <div style="margin-top:14px; border:1px solid #e2e8f0; border-radius:12px; padding:14px 16px; background:#fff;">
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
-                    <strong style="font-size:14px; color:#0b132b;">📍 Kiểm tra cửa hàng có hàng</strong>
+                    <strong style="font-size:14px; color:#111113;">📍 Kiểm tra cửa hàng có hàng</strong>
                     <select id="pdpBranchProvince" class="form-control" style="max-width:170px; padding:5px 8px; font-size:12.5px;">
                         <option value="Tất cả">Tất cả khu vực</option>
                         <option value="Đà Nẵng">Đà Nẵng</option>
@@ -101,7 +101,7 @@
                 <button type="button" class="btn-tool" data-wish-code="@sp.MaSP" data-wish-name="@sp.TenSP" data-wish-price="@VietnameseHelper.FormatMoney(sp.DonGia)" data-wish-img="@sp.HinhAnh">♡</button>
             </div>
 
-            <h1 style="margin:0 0 8px; font-size:25px; color:#0b132b; line-height:1.28;">@sp.TenSP</h1>
+            <h1 style="margin:0 0 8px; font-size:25px; color:#111113; line-height:1.28;">@sp.TenSP</h1>
             <div style="font-size:13px; color:#64748b; margin-bottom:14px;">
                 <a href="#reviewsSection" style="color:#d97706; font-weight:700;">★ @sp.DiemTrungBinh.ToString("0.0") / 5.0 (@sp.DanhGias.Count đánh giá)</a> •
                 Bảo hành <strong>@sp.BaoHanhThang tháng</strong> •
@@ -120,7 +120,7 @@
                     </div>
                     <div style="text-align:right; font-size:12px;">
                         <span style="color:#64748b; display:block;">Trả góp 0% chỉ từ</span>
-                        <strong style="color:#1d4ed8;" data-pdp-installment>@VietnameseHelper.FormatMoney(Math.Round(sp.DonGia / 12m, 0))/tháng</strong>
+                        <strong style="color:#c2410c;" data-pdp-installment>@VietnameseHelper.FormatMoney(Math.Round(sp.DonGia / 12m, 0))/tháng</strong>
                     </div>
                 </div>
             </div>
@@ -172,17 +172,17 @@
                 </div>
             </div>
 
-            <div style="border:1px solid #bfdbfe; background:#f8fbff; border-radius:12px; padding:12px 14px; margin-bottom:14px;">
-                <div style="font-weight:800; font-size:13px; color:#1e40af; margin-bottom:6px;">💳 Ưu đãi thanh toán &amp; Thu cũ lên đời</div>
+            <div style="border:1px solid #fed7aa; background:#fffaf6; border-radius:12px; padding:12px 14px; margin-bottom:14px;">
+                <div style="font-weight:800; font-size:13px; color:#c2410c; margin-bottom:6px;">💳 Ưu đãi thanh toán &amp; Thu cũ lên đời</div>
                 <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; font-size:12px; margin-bottom:10px;">
                     @foreach (var bo in m.BankOffers)
                     {
-                        <div style="background:#fff; border:1px solid #dbeafe; border-radius:8px; padding:7px 9px;">
-                            <strong style="color:#1d4ed8;">@bo.Title:</strong> @bo.Desc
+                        <div style="background:#fff; border:1px solid #ffedd5; border-radius:8px; padding:7px 9px;">
+                            <strong style="color:#ea580c;">@bo.Title:</strong> @bo.Desc
                         </div>
                     }
                 </div>
-                <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; border-top:1px dashed #bfdbfe; padding-top:9px; font-size:12.5px;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; border-top:1px dashed #fed7aa; padding-top:9px; font-size:12.5px;">
                     <div>
                         <strong>Ước tính Thu cũ lên đời:</strong>
                         <select id="tradeInDeviceSelect" class="form-control" style="display:inline-block; width:auto; padding:4px 8px; font-size:12px; margin-left:4px;">
@@ -210,7 +210,7 @@
                     <button type="submit" class="btn btn-primary" style="font-size:13.5px;" @(sp.SoLuongTon <= 0 ? "disabled" : "")>
                         + Thêm vào giỏ
                     </button>
-                    <button type="button" class="btn btn-outline" style="border-color:#2563eb; color:#1d4ed8;" data-open-modal="installmentModal">
+                    <button type="button" class="btn btn-outline" style="border-color:#ea580c; color:#c2410c;" data-open-modal="installmentModal">
                         Trả góp 0%
                     </button>
                 </div>
@@ -237,7 +237,7 @@
                         <input type="checkbox" name="maSPs" value="@acc.Product.MaSP" checked style="width:18px; height:18px;" />
                         <img src="@acc.Product.HinhAnh" alt="@acc.Product.TenSP" style="width:56px; height:56px; object-fit:contain; background:#fff; border-radius:8px; border:1px solid #e2e8f0; padding:3px;" />
                         <div style="min-width:0; flex:1;">
-                            <div style="font-size:13px; font-weight:700; color:#0b132b;">@acc.Product.TenSP</div>
+                            <div style="font-size:13px; font-weight:700; color:#111113;">@acc.Product.TenSP</div>
                             <div style="font-size:12px;">
                                 <strong style="color:#dc2626;">@VietnameseHelper.FormatMoney(acc.ComboPrice)</strong>
                                 <span style="text-decoration:line-through; color:#94a3b8; margin-left:4px;">@VietnameseHelper.FormatMoney(acc.Product.DonGia)</span>
@@ -384,7 +384,7 @@
         <div style="display:flex; align-items:center; gap:10px;">
             <img src="@sp.HinhAnh" alt="@sp.TenSP" style="width:40px; height:40px; object-fit:contain; border:1px solid #e2e8f0; border-radius:6px; padding:2px;" />
             <div>
-                <strong style="font-size:14px; color:#0b132b;">@sp.TenSP</strong>
+                <strong style="font-size:14px; color:#111113;">@sp.TenSP</strong>
                 <div style="font-size:12px; color:#64748b;">Bảo hành @sp.BaoHanhThang tháng • Chính hãng VN/A</div>
             </div>
         </div>
@@ -409,7 +409,7 @@
         </div>
         @foreach (var grp in m.SpecGroups)
         {
-            <h4 style="margin:12px 0 6px; color:#1d4ed8; font-size:14px;">@grp.GroupTitle</h4>
+            <h4 style="margin:12px 0 6px; color:#c2410c; font-size:14px;">@grp.GroupTitle</h4>
             <table class="data-table" style="margin-bottom:10px;">
                 <tbody>
                     @foreach (var r in grp.Rows)

@@ -21,7 +21,7 @@ namespace WebBanHangDienTu.Controllers
         public IActionResult Index(string tab = "danhmuc")
         {
             string normalizedTab = string.IsNullOrWhiteSpace(tab) ? "danhmuc" : tab.Trim().ToLowerInvariant();
-            if (normalizedTab == "taikhoan" && !User.IsInRole("Admin"))
+            if ((normalizedTab == "taikhoan" || normalizedTab == "nhanvien") && !User.IsInRole("Admin"))
             {
                 return Forbid();
             }
@@ -31,13 +31,14 @@ namespace WebBanHangDienTu.Controllers
                 normalizedTab = "danhmuc";
             }
 
+            bool isAdmin = User.IsInRole("Admin");
             var vm = new MasterDataViewModel
             {
                 ActiveTab = normalizedTab,
                 DanhMucs = _danhMucService.GetAllDanhMuc(),
-                NhanViens = _danhMucService.GetAllNhanVien(),
+                NhanViens = isAdmin ? _danhMucService.GetAllNhanVien() : new System.Collections.Generic.List<NhanVienModel>(),
                 KhachHangs = _danhMucService.GetAllKhachHang(),
-                TaiKhoans = User.IsInRole("Admin") ? _authService.GetAll() : new System.Collections.Generic.List<TaiKhoanModel>()
+                TaiKhoans = isAdmin ? _authService.GetAll() : new System.Collections.Generic.List<TaiKhoanModel>()
             };
             return View(vm);
         }
@@ -59,8 +60,9 @@ namespace WebBanHangDienTu.Controllers
             return RedirectToAction(nameof(Index), new { tab = "danhmuc" });
         }
 
-        // --- Nhân viên ---
+        // --- Nhân viên (Admin only) ---
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public IActionResult LuuNhanVien(NhanVienModel model, bool isUpdate)
         {
             if (!ModelState.IsValid)
@@ -75,6 +77,7 @@ namespace WebBanHangDienTu.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public IActionResult XoaNhanVien(string maNV)
         {
             var (ok, message) = _danhMucService.DeleteNhanVien(maNV);

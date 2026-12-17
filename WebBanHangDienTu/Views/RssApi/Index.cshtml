@@ -1,71 +1,72 @@
 @model RssApiExplorerViewModel
 @{
-    ViewData["Title"] = "RSS 2.0 Feed & XML Web Service API";
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Tích hợp Đối tác & API";
 }
 
 <div class="page-header">
     <div>
-        <h1>Kênh RSS 2.0 &amp; Dịch vụ Web XML API</h1>
-        <p>Đáp ứng yêu cầu Web Service / RSS của học phần Công nghệ XML — cung cấp dữ liệu chuẩn XML &amp; RSS 2.0 cho ứng dụng bên thứ ba</p>
+        <h1>Tích hợp Đối tác, Kênh Tin &amp; Nguồn dữ liệu Sản phẩm</h1>
+        <p>Quản lý nguồn cấp tin tức RSS và các điểm kết nối dữ liệu phục vụ sàn so sánh giá, đối tác quảng cáo và ứng dụng nội bộ</p>
     </div>
     <div class="toolbar">
-        <a href="/rss.xml" target="_blank" class="btn btn-warn">Mở trực tiếp /rss.xml</a>
-        <a href="/api/xml/sanpham" target="_blank" class="btn btn-primary">Mở /api/xml/sanpham</a>
+        <a href="/rss.xml" target="_blank" class="btn btn-warn">Mở Kênh tin RSS ↗</a>
+        <a href="/api/xml/sanpham" target="_blank" class="btn btn-primary">Mở API Sản phẩm ↗</a>
     </div>
 </div>
 
 <section class="card">
     <div class="card-header">
         <div>
-            <h3>Danh mục các Endpoint RSS &amp; XML Web Service đang hoạt động</h3>
-            <p>Nhấn trực tiếp vào từng đường dẫn để kiểm tra dữ liệu XML gốc trả về trên trình duyệt</p>
+            <h3>Danh mục Kênh kết nối &amp; API đang hoạt động</h3>
+            <p>Nhấn trực tiếp vào từng đường dẫn để kiểm tra dữ liệu trả về theo thời gian thực</p>
         </div>
     </div>
     <div class="table-wrap">
         <table class="data-table">
             <thead>
                 <tr>
-                    <th>Dịch vụ</th>
+                    <th>Dịch vụ kết nối</th>
                     <th>Đường dẫn (GET)</th>
-                    <th>Content-Type</th>
-                    <th>Mô tả chức năng</th>
+                    <th>Định dạng</th>
+                    <th>Mục đích sử dụng</th>
                     <th class="num">Kiểm thử</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td><strong>RSS 2.0 Feed</strong></td>
+                    <td><strong>Kênh Tin công nghệ RSS</strong></td>
                     <td class="mono">/rss.xml</td>
                     <td><code>application/rss+xml</code></td>
-                    <td>Tổng hợp Tin công nghệ (<code>TinTucRSS.xml</code>) &amp; Sản phẩm nổi bật theo chuẩn RSS 2.0</td>
+                    <td>Nguồn cấp tin tức &amp; sản phẩm nổi bật tự động cho đối tác đọc tin và SEO</td>
                     <td class="num"><a href="/rss.xml" target="_blank" class="btn btn-outline btn-sm">Mở →</a></td>
                 </tr>
                 <tr>
-                    <td><strong>XML API Danh sách SP</strong></td>
+                    <td><strong>Data Feed Sản phẩm</strong></td>
                     <td class="mono">/api/xml/sanpham</td>
                     <td><code>application/xml</code></td>
-                    <td>Trả về danh mục sản phẩm điện tử dạng XML (hỗ trợ lọc <code>?maDM=DM01&amp;tuKhoa=asus</code>)</td>
+                    <td>Nguồn danh sách sản phẩm đầy đủ cho sàn so sánh giá (hỗ trợ lọc <code>?maDM=DM01&amp;tuKhoa=asus</code>)</td>
                     <td class="num"><a href="/api/xml/sanpham" target="_blank" class="btn btn-outline btn-sm">Mở →</a></td>
                 </tr>
                 <tr>
-                    <td><strong>XML API Chi tiết SP</strong></td>
+                    <td><strong>API Chi tiết Sản phẩm</strong></td>
                     <td class="mono">/api/xml/sanpham/SP01</td>
                     <td><code>application/xml</code></td>
-                    <td>Trả về chi tiết 1 sản phẩm điện tử kèm danh sách đánh giá khách hàng dạng XML</td>
+                    <td>Truy xuất thông số chi tiết 1 thiết bị kèm đánh giá khách hàng</td>
                     <td class="num"><a href="/api/xml/sanpham/SP01" target="_blank" class="btn btn-outline btn-sm">Mở →</a></td>
                 </tr>
                 <tr>
-                    <td><strong>XML API Danh mục</strong></td>
+                    <td><strong>API Nhóm ngành hàng</strong></td>
                     <td class="mono">/api/xml/danhmuc</td>
                     <td><code>application/xml</code></td>
-                    <td>Trả về toàn bộ danh mục thiết bị điện tử từ <code>DanhMuc.xml</code></td>
+                    <td>Đồng bộ toàn bộ danh mục ngành hàng điện tử hiện có</td>
                     <td class="num"><a href="/api/xml/danhmuc" target="_blank" class="btn btn-outline btn-sm">Mở →</a></td>
                 </tr>
                 <tr>
-                    <td><strong>XML API Hóa đơn</strong></td>
+                    <td><strong>API Đơn hàng nội bộ</strong> <span class="badge badge-yellow">Nội bộ</span></td>
                     <td class="mono">/api/xml/hoadon</td>
                     <td><code>application/xml</code></td>
-                    <td>Trả về danh sách hóa đơn đã liên kết 5 tệp XML (gồm dòng chi tiết mặt hàng)</td>
+                    <td>Trích xuất danh sách hóa đơn liên kết chi tiết cho hệ thống kế toán (yêu cầu quyền <code>Admin</code> / <code>NhanVien</code>)</td>
                     <td class="num"><a href="/api/xml/hoadon" target="_blank" class="btn btn-outline btn-sm">Mở →</a></td>
                 </tr>
             </tbody>
@@ -77,8 +78,8 @@
     <section class="card">
         <div class="card-header">
             <div>
-                <h3>Xem trước mã nguồn RSS 2.0 (<code>/rss.xml</code>)</h3>
-                <p>Sinh động bởi <code>RssFeedService.BuildRss20Xml()</code></p>
+                <h3>Xem trước Kênh tin RSS (<code>/rss.xml</code>)</h3>
+                <p>Dữ liệu cập nhật tự động theo danh sách bài viết &amp; sản phẩm nổi bật</p>
             </div>
         </div>
         <pre class="xml-box">@Model.RssPreviewXml</pre>
@@ -87,8 +88,8 @@
     <section class="card">
         <div class="card-header">
             <div>
-                <h3>Xem trước XML Web API (<code>/api/xml/sanpham</code>)</h3>
-                <p>Sinh động bởi <code>RssFeedService.BuildProductsXmlApi()</code></p>
+                <h3>Xem trước Data Feed Sản phẩm (<code>/api/xml/sanpham</code>)</h3>
+                <p>Cấu trúc dữ liệu chuẩn xuất cho sàn so sánh giá và đối tác</p>
             </div>
         </div>
         <pre class="xml-box">@Model.ApiSanPhamPreviewXml</pre>

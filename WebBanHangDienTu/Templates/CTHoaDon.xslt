@@ -11,27 +11,27 @@
     <html lang="vi">
       <head>
         <meta charset="utf-8" />
-        <title>Chi tiết Hóa đơn — Biến đổi XSLT</title>
+        <title>Chi tiết Hóa đơn Bán hàng — NovaTech Store</title>
         <style>
           body { font-family: 'Segoe UI', Arial, sans-serif; color: #0f172a; background: #f8fafc; margin: 0; padding: 20px; }
           .xslt-sheet { max-width: 980px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; }
           h1 { margin: 0 0 6px; font-size: 20px; }
           p { margin: 0 0 16px; color: #475569; font-size: 13px; }
           table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-          th { background: #1e293b; color: #fff; text-align: left; padding: 10px 12px; }
+          th { background: #111113; color: #fff; text-align: left; padding: 10px 12px; }
           td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; }
           tr:nth-child(even) td { background: #f8fafc; }
           .num { text-align: right; font-variant-numeric: tabular-nums; }
-          .code { font-family: Consolas, monospace; font-weight: 700; color: #1d4ed8; }
+          .code { font-family: Consolas, monospace; font-weight: 700; color: #c2410c; }
           .total { margin-top: 14px; text-align: right; font-size: 15px; background: #f1f5f9; padding: 12px 16px; border-radius: 8px; }
         </style>
       </head>
       <body>
         <xsl:variable name="rows" select="DanhSachCTHoaDon/CTHoaDon[$hdNorm = '' or normalize-space(translate(@MaHD, $upper, $lower)) = $hdNorm]" />
         <div class="xslt-sheet">
-          <h1>BẢNG CHI TIẾT HÓA ĐƠN BÁN HÀNG (XSLT 1.0)</h1>
+          <h1>CHI TIẾT MẶT HÀNG HÓA ĐƠN</h1>
           <p>
-            Nguồn: <code>CTHoaDon.xml</code> • Bộ lọc Mã HĐ:
+            Mã hóa đơn:
             <strong><xsl:choose><xsl:when test="$maHD != ''"><xsl:value-of select="$maHD" /></xsl:when><xsl:otherwise>Tất cả hóa đơn</xsl:otherwise></xsl:choose></strong>
           </p>
           <table>

@@ -1,12 +1,13 @@
 @model SqlXmlViewModel
 @{
-    ViewData["Title"] = "Cầu nối SQL Server ⇄ XML & Kiểm định XSD";
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Nhập hàng & Đồng bộ CSDL";
 }
 
 <div class="page-header">
     <div>
-        <h1>Trung tâm Cầu nối SQL Server ⇄ XML &amp; Kiểm định Lược đồ XSD</h1>
-        <p>Đáp ứng trọn vẹn các yêu cầu CSDL Quan hệ, Lược đồ XSD, Chuyển đổi CSDL → XML, Kiểm định <code>XmlSchemaSet</code>, Upload XML Upsert và Đồng bộ XML → SQL Server (<code>SqlTransaction</code>)</p>
+        <h1>Trung tâm Nhập hàng Nhà cung cấp &amp; Đồng bộ CSDL</h1>
+        <p>Nhập lô hàng, cập nhật bảng giá từ tệp dữ liệu nhà cung cấp (tự động kiểm tra quy chuẩn) và đối chiếu đồng bộ dữ liệu cửa hàng với SQL Server</p>
     </div>
 </div>
 
@@ -23,149 +24,49 @@
 <section class="card">
     <div class="card-header">
         <div>
-            <h3>Đối chiếu trạng thái 7 Bảng SQL Server (<code>QLBanHangDienTu</code>) vs 7 Tệp XML (<code>App_Data/xml</code>)</h3>
-            <p>Kiểm tra nhanh độ đồng bộ bản ghi giữa hai tầng lưu trữ trước và sau khi thực hiện đồng bộ</p>
-        </div>
-        <div class="toolbar">
-            <form asp-action="ExportDbToXml" method="post" style="display:inline;">
-                <button type="submit" class="btn btn-primary btn-sm">⬇ Xuất 7 bảng SQL → XML</button>
-            </form>
-            <form asp-action="SyncXmlToSql" method="post" style="display:inline;">
-                <button type="submit" class="btn btn-teal btn-sm">⬆ Đồng bộ 7 tệp XML → SQL Server (SqlTransaction)</button>
-            </form>
-        </div>
-    </div>
-    <div class="table-wrap">
-        <table class="data-table">
-            <thead>
-                <tr>
-                    <th>Bảng SQL Server</th>
-                    <th>Tệp XML tương ứng</th>
-                    <th class="num">Số dòng SQL</th>
-                    <th class="num">Số nút XML</th>
-                    <th>Trạng thái</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var st in Model.TableStatuses)
-                {
-                    <tr>
-                        <td class="mono">dbo.@st.TableName</td>
-                        <td><code>@st.XmlFile</code></td>
-                        <td class="num">@(st.SqlRows >= 0 ? st.SqlRows.ToString() : "N/A")</td>
-                        <td class="num">@st.XmlNodes</td>
-                        <td>
-                            <span class="badge @(st.SqlRows == st.XmlNodes ? "badge-green" : "badge-yellow")">
-                                @(st.SqlRows < 0 ? "Chưa kết nối SQL" : st.Status)
-                            </span>
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<div class="grid-2">
-    <section class="card">
-        <div class="card-header">
-            <div>
-                <h3>1. Kết xuất SQL Server → XML &amp; XSD</h3>
-                <p>Thực thi truy vấn <code>FOR XML AUTO</code>, <code>FOR XML AUTO, ELEMENTS</code> và <code>DataSet.WriteXml / WriteXmlSchema</code></p>
-            </div>
-        </div>
-        <div class="toolbar" style="margin-bottom:12px;">
-            <form asp-action="ExportForXmlAuto" method="post">
-                <button type="submit" class="btn btn-outline">FOR XML AUTO</button>
-            </form>
-            <form asp-action="ExportForXmlElements" method="post">
-                <button type="submit" class="btn btn-outline">FOR XML AUTO, ELEMENTS</button>
-            </form>
-            <form asp-action="ExportDataSet" method="post">
-                <button type="submit" class="btn btn-primary">DataSet.WriteXml + WriteXmlSchema (.xsd)</button>
-            </form>
-        </div>
-        <p style="font-size:12.5px; color:#64748b; margin:0;">
-            Các tệp xuất được lưu tại <code>wwwroot/exports/</code> để tải về hoặc mở trực tiếp trên trình duyệt.
-        </p>
-    </section>
-
-    <section class="card">
-        <div class="card-header">
-            <div>
-                <h3>2. Kiểm định Hợp lệ Dữ liệu XML bằng <code>XmlSchemaSet</code> (XSD)</h3>
-                <p>Chặn XXE (<code>DtdProcessing.Prohibit</code>) và báo chính xác dòng/cột khi sai lược đồ XSD</p>
-            </div>
-        </div>
-        <div class="toolbar" style="margin-bottom:10px;">
-            <form asp-action="ValidateValid" method="post">
-                <input type="hidden" name="target" value="SanPham" />
-                <button type="submit" class="btn btn-teal btn-sm">✓ Kiểm định SanPham.xml</button>
-            </form>
-            <form asp-action="ValidateValid" method="post">
-                <input type="hidden" name="target" value="HoaDon" />
-                <button type="submit" class="btn btn-outline btn-sm">✓ HoaDon.xml</button>
-            </form>
-            <form asp-action="ValidateValid" method="post">
-                <input type="hidden" name="target" value="NhanVien" />
-                <button type="submit" class="btn btn-outline btn-sm">✓ NhanVien.xml</button>
-            </form>
-            <form asp-action="ValidateInvalid" method="post">
-                <button type="submit" class="btn btn-danger btn-sm">✗ Thử mẫu CỐ Ý LỖI XSD</button>
-            </form>
-        </div>
-        <p style="font-size:12.5px; color:#64748b; margin:0;">
-            Lược đồ XSD tại <code>Schemas/SanPham.xsd</code>, <code>HoaDon.xsd</code>, <code>NhanVien.xsd</code> và <code>QLBanHangDienTu.xsd</code>.
-        </p>
-    </section>
-</div>
-
-<section class="card">
-    <div class="card-header">
-        <div>
-            <h3>3. Tải lên tệp XML Sản phẩm (Validate XSD → Upsert vào <code>SanPham.xml</code> &amp; SQL Server)</h3>
-            <p>Tự động kiểm định cấu trúc theo <code>SanPham.xsd</code> trước khi thêm mới hoặc cập nhật sản phẩm</p>
+            <h3>1. Nhập lô hàng &amp; Cập nhật bảng giá từ Nhà cung cấp</h3>
+            <p>Hệ thống tự động kiểm tra tính hợp lệ của mã sản phẩm, danh mục, giá bán và tồn kho trước khi cập nhật vào cửa hàng và SQL Server</p>
         </div>
     </div>
     <div class="grid-2" style="align-items:end;">
         <form asp-action="UploadXml" method="post" enctype="multipart/form-data">
             <div class="form-group">
-                <label>Chọn tệp <code>.xml</code> sản phẩm từ máy tính</label>
+                <label>Chọn tệp bảng giá / lô hàng (<code>.xml</code>) từ nhà cung cấp</label>
                 <input type="file" name="xmlFile" accept=".xml" class="form-control" />
             </div>
             <div class="toolbar">
                 <label style="font-size:13px;">
                     <input type="checkbox" name="alsoSyncSql" value="true" checked />
                     <input type="hidden" name="alsoSyncSql" value="false" />
-                    Đồng bộ luôn vào SQL Server
+                    Đồng bộ trực tiếp vào SQL Server
                 </label>
-                <button type="submit" class="btn btn-primary">Upload &amp; Upsert XML</button>
+                <button type="submit" class="btn btn-primary">Kiểm tra &amp; Nhập kho</button>
             </div>
         </form>
 
         <form asp-action="UploadXml" method="post" style="background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px; padding:14px;">
             <input type="hidden" name="useBuiltInSample" value="true" />
             <input type="hidden" name="alsoSyncSql" value="true" />
-            <div style="font-weight:700; font-size:13.5px; margin-bottom:4px;">Chạy thử nhanh với tệp mẫu <code>Seed/SanPham_ImportMau.xml</code></div>
+            <div style="font-weight:700; font-size:13.5px; margin-bottom:4px;">Nhập nhanh lô hàng mẫu từ nhà cung cấp</div>
             <p style="font-size:12.5px; color:#475569; margin:0 0 10px;">
-                Gồm 3 sản phẩm hợp lệ XSD: <strong>1 cập nhật</strong> (<code>SP01</code>) và <strong>2 thêm mới</strong> (<code>SP17</code>, <code>SP18</code>).
+                Nạp dữ liệu lô hàng mẫu: cập nhật giá <code>SP01</code> và bổ sung 2 thiết bị mới (<code>SP17</code>, <code>SP18</code>).
             </p>
-            <button type="submit" class="btn btn-teal btn-sm">Chạy Import mẫu (SanPham_ImportMau.xml) →</button>
+            <button type="submit" class="btn btn-teal btn-sm">Nhập lô hàng mẫu →</button>
         </form>
     </div>
 </section>
 
-@if (Model.ValidationResult != null)
+@if (Model.ValidationResult != null && !Model.ValidationResult.IsValid)
 {
     var vr = Model.ValidationResult;
     <section class="card">
         <div class="card-header">
             <div>
-                <h3>@vr.Title</h3>
-                <p>Nguồn XML: <code>@vr.XmlSourceName</code> • Lược đồ XSD: <code>Schemas/@vr.XsdSchemaName</code></p>
+                <h3>Chi tiết lỗi định dạng trong tệp nhập hàng vừa tải lên</h3>
+                <p>Tệp kiểm tra: <code>@vr.XmlSourceName</code></p>
             </div>
-            <span class="badge @(vr.IsValid ? "badge-green" : "badge-red")" style="font-size:13px; padding:5px 12px;">
-                @(vr.IsValid ? "HỢP LỆ (0 lỗi)" : $"KHÔNG HỢP LỆ ({vr.Errors.Count} lỗi)")
+            <span class="badge badge-red" style="font-size:13px; padding:5px 12px;">
+                KHÔNG HỢP LỆ (@vr.Errors.Count lỗi)
             </span>
         </div>
 
@@ -174,7 +75,7 @@
             <div class="table-wrap" style="margin-bottom:14px;">
                 <table class="data-table">
                     <thead>
-                        <tr><th>Mức độ</th><th class="num">Dòng</th><th class="num">Cột</th><th>Chi tiết lỗi từ XmlSchemaSet</th></tr>
+                        <tr><th>Mức độ</th><th class="num">Dòng</th><th class="num">Cột</th><th>Mô tả lỗi cần chỉnh sửa</th></tr>
                     </thead>
                     <tbody>
                         @foreach (var err in vr.Errors)
@@ -192,43 +93,75 @@
         }
 
         <label style="font-size:12.5px; font-weight:700; color:#475569; display:block; margin-bottom:6px;">
-            Nội dung XML kiểm định (đánh số dòng đối chiếu lỗi):
+            Nội dung tệp tải lên (đánh số dòng để đối chiếu sửa lỗi):
         </label>
-        <pre class="xml-box" style="max-height:300px;">@vr.SampleXmlWithLines</pre>
+        <pre class="xml-box" style="max-height:280px;">@vr.SampleXmlWithLines</pre>
     </section>
 }
+
+<section class="card">
+    <div class="card-header">
+        <div>
+            <h3>2. Đối chiếu &amp; Đồng bộ Dữ liệu Cửa hàng ⇄ SQL Server (<code>QLBanHangDienTu</code>)</h3>
+            <p>Kiểm tra số bản ghi thực tế giữa hệ thống bán hàng trên web và CSDL SQL Server để bảo đảm dữ liệu khớp nhau</p>
+        </div>
+        <div class="toolbar">
+            <form asp-action="ExportDbToXml" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-primary btn-sm" onclick="return confirm('Lấy dữ liệu hiện tại từ SQL Server ghi đè về kho dữ liệu web?');">⬇ Lấy dữ liệu SQL → Web</button>
+            </form>
+            <form asp-action="SyncXmlToSql" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-teal btn-sm">⬆ Đồng bộ Web → SQL Server</button>
+            </form>
+        </div>
+    </div>
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Bảng SQL Server</th>
+                    <th>Phân hệ dữ liệu cửa hàng</th>
+                    <th class="num">Bản ghi SQL</th>
+                    <th class="num">Bản ghi Web</th>
+                    <th>Trạng thái</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var st in Model.TableStatuses)
+                {
+                    var label = st.TableName switch
+                    {
+                        "DanhMuc" => "Danh mục sản phẩm",
+                        "SanPham" => "Sản phẩm & Tồn kho",
+                        "NhanVien" => "Hồ sơ nhân viên",
+                        "KhachHang" => "Khách hàng thành viên",
+                        "TaiKhoan" => "Tài khoản phân quyền",
+                        "HoaDon" => "Đơn hàng / Hóa đơn",
+                        "CTHoaDon" => "Chi tiết mặt hàng đơn",
+                        _ => st.TableName
+                    };
+                    <tr>
+                        <td class="mono">dbo.@st.TableName</td>
+                        <td><strong>@label</strong></td>
+                        <td class="num">@(st.SqlRows >= 0 ? st.SqlRows.ToString() : "N/A")</td>
+                        <td class="num">@st.XmlNodes</td>
+                        <td>
+                            <span class="badge @(st.SqlRows == st.XmlNodes ? "badge-green" : "badge-yellow")">
+                                @(st.SqlRows < 0 ? "Chưa kết nối SQL" : st.Status)
+                            </span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
 
 @if (!string.IsNullOrEmpty(Model.ActiveOutputContent))
 {
     <section class="card">
         <div class="card-header">
             <div><h3>@Model.ActiveOutputTitle</h3></div>
-            <div class="toolbar">
-                @if (!string.IsNullOrEmpty(Model.ActiveOutputUrl))
-                {
-                    <a href="@Model.ActiveOutputUrl" target="_blank" class="btn btn-primary btn-sm">Mở tệp XML xuất ↗</a>
-                }
-                @if (!string.IsNullOrEmpty(Model.ActiveSecondaryUrl))
-                {
-                    <a href="@Model.ActiveSecondaryUrl" target="_blank" class="btn btn-teal btn-sm">Mở tệp XSD xuất ↗</a>
-                }
-            </div>
         </div>
         <pre class="xml-box">@Model.ActiveOutputContent</pre>
-    </section>
-}
-
-@if (Model.AvailableExports.Count > 0)
-{
-    <section class="card">
-        <div class="card-header">
-            <h3>Các tệp đã kết xuất trong <code>wwwroot/exports/</code> (@Model.AvailableExports.Count tệp)</h3>
-        </div>
-        <div class="toolbar">
-            @foreach (var f in Model.AvailableExports)
-            {
-                <a href="/exports/@f" target="_blank" class="btn btn-outline btn-sm">📄 @f</a>
-            }
-        </div>
     </section>
 }

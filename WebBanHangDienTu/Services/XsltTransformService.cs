@@ -108,6 +108,32 @@ namespace WebBanHangDienTu.Services
             return (rendered, exportHtmlUrl, exportXmlUrl);
         }
 
+        /// <summary>
+        /// Biến đổi XSLT (CTHoaDon.xslt) cho DUY NHẤT một mã hóa đơn đã xác thực quyền sở hữu.
+        /// </summary>
+        public string RenderSingleOrderItemsHtml(string maHD)
+        {
+            string target = (maHD ?? string.Empty).Trim();
+            if (string.IsNullOrWhiteSpace(target)) return string.Empty;
+
+            XDocument ctDoc;
+            lock (_store.SyncRoot)
+            {
+                ctDoc = _store.LoadXDoc("CTHoaDon.xml");
+            }
+
+            var scopedDoc = new XDocument(
+                new XDeclaration("1.0", "utf-8", null),
+                new XElement("DanhSachCTHoaDon",
+                    ctDoc.Root?.Elements("CTHoaDon")
+                        .Where(x => string.Equals((string)x.Attribute("MaHD"), target, StringComparison.OrdinalIgnoreCase))));
+
+            string xsltPath = _store.TemplatePath("CTHoaDon.xslt");
+            var args = new XsltArgumentList();
+            args.AddParam("maHD", "", target);
+            return TransformXmlContent(SerializeXDoc(scopedDoc), xsltPath, args);
+        }
+
         private static string TransformXmlContent(string xmlContent, string xsltPath, XsltArgumentList args)
         {
             var xslt = new XslCompiledTransform();
@@ -248,7 +274,7 @@ ORDER BY sp.MaDM, DoanhThuDaBan DESC, sp.MaSP";
                 new XDeclaration("1.0", "utf-8", null),
                 new XElement("BaoCaoHeThong",
                     new XAttribute("NgayXuat", DateTime.Now.ToString("dd/MM/yyyy HH:mm")),
-                    new XAttribute("NguonDuLieu", "Kho XML hiện hành (App_Data/xml)"),
+                    new XAttribute("NguonDuLieu", "Hệ thống Cửa hàng NovaTech"),
                     orderedCats.Select(dm =>
                     {
                         string maDM = (string)dm.Attribute("MaDM") ?? "";

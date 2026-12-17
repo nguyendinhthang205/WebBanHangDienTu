@@ -225,6 +225,27 @@ namespace WebBanHangDienTu.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
+
+            if (User.Identity.IsAuthenticated)
+            {
+                string linkedCode = (User.FindFirst("LinkedCode")?.Value ?? string.Empty).Trim();
+                if (!string.IsNullOrWhiteSpace(linkedCode))
+                {
+                    var kh = _danhMucService.GetAllKhachHang()
+                        .FirstOrDefault(k => string.Equals(k.MaKH, linkedCode, StringComparison.OrdinalIgnoreCase));
+                    if (kh != null)
+                    {
+                        vm.Prefill = new CheckoutRequest
+                        {
+                            HoTen = kh.HoTen,
+                            SoDT = kh.SoDT,
+                            Email = kh.Email,
+                            DiaChiGiao = kh.DiaChi
+                        };
+                    }
+                }
+            }
+
             return View(vm);
         }
 
@@ -252,8 +273,12 @@ namespace WebBanHangDienTu.Controllers
 
             var orderLines = cart.Select(c => (c.MaSP, c.SoLuong)).ToList();
 
+            string preferredMaKH = User.Identity.IsAuthenticated && User.IsInRole("KhachHang")
+                ? User.FindFirst("LinkedCode")?.Value
+                : null;
+
             // Kiểm tra thông tin + tồn kho nguyên tử trước khi tạo KhachHang mới (tránh bản ghi mồ côi khi lỗi tồn kho)
-            var (ok, message, hoaDon, _, _) = _hoaDonService.CreateOnlineOrder(req, orderLines);
+            var (ok, message, hoaDon, _, _) = _hoaDonService.CreateOnlineOrder(req, orderLines, preferredMaKH);
 
             if (!ok)
             {

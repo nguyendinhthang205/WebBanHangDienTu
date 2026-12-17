@@ -366,11 +366,11 @@ namespace WebBanHangDienTu.Services
                     _store.SaveXDoc(new XDocument(new XDeclaration("1.0", "utf-8", null), ctRoot), "CTHoaDon.xml");
                 }
 
-                return (true, "Đã kết xuất đồng bộ toàn bộ 7 bảng từ SQL Server (QLBanHangDienTu) ra kho App_Data/xml/*.xml.");
+                return (true, "Đã đồng bộ dữ liệu toàn bộ 7 phân hệ từ SQL Server về cửa hàng.");
             }
             catch (Exception ex)
             {
-                return (false, $"Lỗi xuất SQL Server → XML: {ex.Message}");
+                return (false, $"Lỗi đồng bộ SQL Server → Web: {ex.Message}");
             }
         }
 
@@ -482,10 +482,10 @@ namespace WebBanHangDienTu.Services
             bool alsoSyncSql)
         {
             // Bước 1: Kiểm tra hợp lệ bắt buộc theo SanPham.xsd (chặn XXE & sai cấu trúc)
-            var validation = ValidateRawXml(xmlContent, "SanPham.xsd", sourceName, $"Kiểm định tệp tải lên '{sourceName}' theo SanPham.xsd");
+            var validation = ValidateRawXml(xmlContent, "SanPham.xsd", sourceName, $"Kiểm tra cấu trúc '{sourceName}'");
             if (!validation.IsValid)
             {
-                return (false, $"Tệp XML '{sourceName}' không hợp lệ theo lược đồ SanPham.xsd ({validation.Errors.Count} lỗi). Đã từ chối nhập dữ liệu.", validation);
+                return (false, $"Tệp '{sourceName}' không đúng định dạng quy chuẩn ({validation.Errors.Count} lỗi). Đã từ chối nhập dữ liệu.", validation);
             }
 
             int inserted = 0, updated = 0;
@@ -502,7 +502,7 @@ namespace WebBanHangDienTu.Services
                 var incoming = importDoc.Root.Elements("SanPham").Select(SanPhamXmlService.Map).ToList();
                 if (incoming.Count == 0)
                 {
-                    return (false, "Tệp XML hợp lệ nhưng không chứa phần tử <SanPham> nào.", validation);
+                    return (false, "Tệp tải lên hợp lệ nhưng không có dữ liệu sản phẩm nào.", validation);
                 }
 
                 // Kiểm tra độ dài trường khớp ràng buộc cột SQL Server trước khi ghi
@@ -526,7 +526,7 @@ namespace WebBanHangDienTu.Services
                     {
                         if (!validCats.Contains(sp.MaDM))
                         {
-                            return (false, $"Sản phẩm {sp.MaSP} tham chiếu mã danh mục '{sp.MaDM}' chưa tồn tại trong DanhMuc.xml.", validation);
+                            return (false, $"Sản phẩm {sp.MaSP} tham chiếu mã danh mục '{sp.MaDM}' chưa tồn tại trong hệ thống.", validation);
                         }
                     }
 
@@ -569,20 +569,20 @@ namespace WebBanHangDienTu.Services
                             UpsertSanPhamSql(conn, tx, sp);
                         }
                         tx.Commit();
-                        sqlNote = " và đã Upsert đồng thời vào SQL Server (SqlTransaction).";
+                        sqlNote = " và đã cập nhật đồng bộ vào SQL Server.";
                     }
                     catch (Exception sqlex)
                     {
                         tx.Rollback();
-                        sqlNote = $" (Lưu ý: đã lưu vào XML nhưng chưa ghi được SQL Server: {sqlex.Message})";
+                        sqlNote = $" (Lưu ý: đã lưu vào kho dữ liệu web nhưng chưa cập nhật được SQL Server: {sqlex.Message})";
                     }
                 }
 
-                return (true, $"Upload XML thành công từ '{sourceName}': Thêm mới {inserted} SP, Cập nhật {updated} SP{sqlNote}", validation);
+                return (true, $"Nhập lô hàng thành công từ '{sourceName}': Thêm mới {inserted} SP, Cập nhật {updated} SP{sqlNote}", validation);
             }
             catch (Exception ex)
             {
-                return (false, $"Lỗi xử lý Upload XML: {ex.Message}", validation);
+                return (false, $"Lỗi xử lý tệp nhập hàng: {ex.Message}", validation);
             }
         }
 
@@ -643,7 +643,7 @@ ELSE
                         cmd.ExecuteNonQuery();
                         nDm++;
                     }
-                    log.AppendLine($"[1/7] DanhMuc.xml → dbo.DanhMuc: {nDm} bản ghi đã Upsert.");
+                    log.AppendLine($"[1/7] Danh mục sản phẩm → dbo.DanhMuc: {nDm} bản ghi.");
 
                     // 2. SanPham
                     foreach (var x in spDoc.Root.Elements("SanPham"))
@@ -653,7 +653,7 @@ ELSE
                         UpsertSanPhamSql(conn, tx, sp);
                         nSp++;
                     }
-                    log.AppendLine($"[2/7] SanPham.xml → dbo.SanPham: {nSp} bản ghi đã Upsert.");
+                    log.AppendLine($"[2/7] Sản phẩm & Tồn kho → dbo.SanPham: {nSp} bản ghi.");
 
                     // 3. NhanVien
                     foreach (var x in nvDoc.Root.Elements("NhanVien"))
@@ -679,7 +679,7 @@ ELSE
                         cmd.ExecuteNonQuery();
                         nNv++;
                     }
-                    log.AppendLine($"[3/7] NhanVien.xml → dbo.NhanVien: {nNv} bản ghi đã Upsert.");
+                    log.AppendLine($"[3/7] Hồ sơ nhân viên → dbo.NhanVien: {nNv} bản ghi.");
 
                     // 4. KhachHang
                     foreach (var x in khDoc.Root.Elements("KhachHang"))
@@ -703,7 +703,7 @@ ELSE
                         cmd.ExecuteNonQuery();
                         nKh++;
                     }
-                    log.AppendLine($"[4/7] KhachHang.xml → dbo.KhachHang: {nKh} bản ghi đã Upsert.");
+                    log.AppendLine($"[4/7] Khách hàng thành viên → dbo.KhachHang: {nKh} bản ghi.");
 
                     // 5. TaiKhoan
                     foreach (var x in tkDoc.Root.Elements("TaiKhoan"))
@@ -727,7 +727,7 @@ ELSE
                         cmd.ExecuteNonQuery();
                         nTk++;
                     }
-                    log.AppendLine($"[5/7] TaiKhoan.xml → dbo.TaiKhoan: {nTk} bản ghi đã Upsert.");
+                    log.AppendLine($"[5/7] Tài khoản phân quyền → dbo.TaiKhoan: {nTk} bản ghi.");
 
                     // 6. HoaDon
                     foreach (var x in hdDoc.Root.Elements("HoaDon"))
@@ -754,7 +754,7 @@ ELSE
                         cmd.ExecuteNonQuery();
                         nHd++;
                     }
-                    log.AppendLine($"[6/7] HoaDon.xml → dbo.HoaDon: {nHd} bản ghi đã Upsert.");
+                    log.AppendLine($"[6/7] Đơn hàng / Hóa đơn → dbo.HoaDon: {nHd} bản ghi.");
 
                     // 7. CTHoaDon
                     foreach (var x in ctDoc.Root.Elements("CTHoaDon"))
@@ -777,7 +777,7 @@ ELSE
                         cmd.ExecuteNonQuery();
                         nCt++;
                     }
-                    log.AppendLine($"[7/7] CTHoaDon.xml → dbo.CTHoaDon: {nCt} bản ghi đã Upsert.");
+                    log.AppendLine($"[7/7] Chi tiết mặt hàng → dbo.CTHoaDon: {nCt} bản ghi.");
 
                     // ===== PHA 2: ĐỒNG BỘ XÓA (PRUNE) BẢN GHI ĐÃ BỊ GỠ KHỎI XML THEO THỨ TỰ CON -> CHA =====
                     int dCt = PruneDeletedOrderLines(conn, tx, ctKeys);
@@ -791,23 +791,23 @@ ELSE
                     int totalDeleted = dCt + dHd + dTk + dKh + dNv + dSp + dDm;
                     if (totalDeleted > 0)
                     {
-                        log.AppendLine($"[Prune] Đã dọn bản ghi đã xóa khỏi XML (con→cha): CTHĐ={dCt}, HĐ={dHd}, TK={dTk}, KH={dKh}, NV={dNv}, SP={dSp}, DM={dDm}.");
+                        log.AppendLine($"[Dọn dẹp] Đã gỡ bản ghi đã xóa khỏi web (con→cha): CTHĐ={dCt}, HĐ={dHd}, TK={dTk}, KH={dKh}, NV={dNv}, SP={dSp}, DM={dDm}.");
                     }
                     else
                     {
-                        log.AppendLine("[Prune] Không có bản ghi dư thừa cần xóa ở SQL Server.");
+                        log.AppendLine("[Dọn dẹp] Không có bản ghi dư thừa cần gỡ bỏ ở SQL Server.");
                     }
 
                     tx.Commit();
-                    log.AppendLine("==> COMMIT SqlTransaction thành công toàn bộ 7 bảng!");
+                    log.AppendLine("==> Hoàn tất cập nhật toàn bộ 7 bảng lên SQL Server!");
                     string delNote = totalDeleted > 0 ? $" (đã dọn {totalDeleted} bản ghi đã xóa)" : string.Empty;
-                    return (true, $"Đồng bộ XML → SQL Server thành công (SqlTransaction): {nDm} DM, {nSp} SP, {nNv} NV, {nKh} KH, {nTk} TK, {nHd} HĐ, {nCt} CTHĐ{delNote}.", log.ToString());
+                    return (true, $"Đồng bộ dữ liệu Cửa hàng → SQL Server thành công: {nDm} DM, {nSp} SP, {nNv} NV, {nKh} KH, {nTk} TK, {nHd} HĐ, {nCt} CTHĐ{delNote}.", log.ToString());
                 }
                 catch (Exception innerEx)
                 {
                     tx.Rollback();
-                    log.AppendLine($"==> ROLLBACK SqlTransaction do lỗi: {innerEx.Message}");
-                    return (false, $"Đồng bộ thất bại (đã Rollback an toàn): {innerEx.Message}", log.ToString());
+                    log.AppendLine($"==> Đã hoàn tác giao dịch do lỗi: {innerEx.Message}");
+                    return (false, $"Đồng bộ thất bại (đã hoàn tác an toàn): {innerEx.Message}", log.ToString());
                 }
             }
             catch (Exception ex)

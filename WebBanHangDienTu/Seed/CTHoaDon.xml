@@ -80,4 +80,59 @@
     <DonGiaBan>38990000</DonGiaBan>
     <ThanhTien>38990000</ThanhTien>
   </CTHoaDon>
+  <CTHoaDon MaHD="HD010" MaSP="SP29">
+    <SoLuong>1</SoLuong>
+    <DonGiaBan>27990000</DonGiaBan>
+    <ThanhTien>27990000</ThanhTien>
+  </CTHoaDon>
+  <CTHoaDon MaHD="HD010" MaSP="SP11">
+    <SoLuong>1</SoLuong>
+    <DonGiaBan>5690000</DonGiaBan>
+    <ThanhTien>5690000</ThanhTien>
+  </CTHoaDon>
+  <CTHoaDon MaHD="HD011" MaSP="SP19">
+    <SoLuong>1</SoLuong>
+    <DonGiaBan>30990000</DonGiaBan>
+    <ThanhTien>30990000</ThanhTien>
+  </CTHoaDon>
+  <CTHoaDon MaHD="HD011" MaSP="SP26">
+    <SoLuong>2</SoLuong>
+    <DonGiaBan>3290000</DonGiaBan>
+    <ThanhTien>6580000</ThanhTien>
+  </CTHoaDon>
+  <CTHoaDon MaHD="HD012" MaSP="SP21">
+    <SoLuong>1</SoLuong>
+    <DonGiaBan>24990000</DonGiaBan>
+    <ThanhTien>24990000</ThanhTien>
+  </CTHoaDon>
+  <CTHoaDon MaHD="HD012" MaSP="SP24">
+    <SoLuong>1</SoLuong>
+    <DonGiaBan>4890000</DonGiaBan>
+    <ThanhTien>4890000</ThanhTien>
+  </CTHoaDon>
+  <CTHoaDon MaHD="HD013" MaSP="SP23">
+    <SoLuong>1</SoLuong>
+    <DonGiaBan>15490000</DonGiaBan>
+    <ThanhTien>15490000</ThanhTien>
+  </CTHoaDon>
+  <CTHoaDon MaHD="HD013" MaSP="SP28">
+    <SoLuong>1</SoLuong>
+    <DonGiaBan>4190000</DonGiaBan>
+    <ThanhTien>4190000</ThanhTien>
+  </CTHoaDon>
+  <CTHoaDon MaHD="HD013" MaSP="SP27">
+    <SoLuong>1</SoLuong>
+    <DonGiaBan>3690000</DonGiaBan>
+    <ThanhTien>3690000</ThanhTien>
+  </CTHoaDon>
+  <CTHoaDon MaHD="HD014" MaSP="SP30">
+    <SoLuong>1</SoLuong>
+    <DonGiaBan>24490000</DonGiaBan>
+    <ThanhTien>24490000</ThanhTien>
+  </CTHoaDon>
+  <CTHoaDon MaHD="HD014" MaSP="SP25">
+    <SoLuong>1</SoLuong>
+    <DonGiaBan>7990000</DonGiaBan>
+    <ThanhTien>7990000</ThanhTien>
+  </CTHoaDon>
 </DanhSachCTHoaDon>
